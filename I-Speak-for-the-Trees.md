@@ -16,11 +16,11 @@ Rather than suffer these difficult choices, ideally we would have a data structu
 
 Thinking about this problem, I started to wonder if perhaps trees could be the solution. So after playing a bit with the idea and doing some research, reading about binary search trees (BSTs) and red-black tress and b-trees, I was able to zero in on potential solution. The idea is fairly simple. Take a node with two links (as opposed to a list node that has only one), any node on its left branch comes before it and any node on its right branch comes after it. So, for example, to represent a 3-node list we would have a 3-node tree:
 
-       b
-      / \
-     a   c
+           b
+          / \
+         a   c
 
-    (a b c)
+        (a b c)
 
 A large example of seven elements would be:
 
