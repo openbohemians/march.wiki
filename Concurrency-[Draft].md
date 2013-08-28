@@ -1,4 +1,4 @@
-What makes concurrency so difficult is shared memory.
+What makes concurrency such a difficult? In a nutshell: sharing. Just like little kids, our programs are much for the whole sharing idea. They are just not very good at it all. But multi-core processors are growing year after year. It is the new manifestation of Moore's law, at least for the time being. So aour programs need to grow up. 
 
 # CSP - Communicating Sequential Processes
 
