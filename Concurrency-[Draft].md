@@ -1,8 +1,12 @@
 What makes concurrency so difficult is shared memory.
 
-A number of programming languages are moving the direction of CSP based concurrency, most notably Go and Erlang. These system work via message passing between processes. There is no shared memory. The programmer uses specifically defined channel or a per process channel given to them to share data. This means the programmer has to consciously code the sending of messages.
+# CSP - Communicating Sequential Processes
+
+A number of programming languages are moving the direction of [CSP](http://en.wikipedia.org/wiki/Communicating_sequential_processes) based concurrency, most notably Go and Erlang. These system work via message passing between processes. There is no shared memory. The programmer uses specifically defined channel or a per process channel given to them to share data. This means the programmer has to consciously code the sending of messages.
 
     ... example here ...
+
+# TM - Transactional Memory
 
 Another approach is Transactional Memory (TM). TM is basically a sophisticated way to hide thread locking behind the scenes. The idea stems, at least in part, from database transactions. Coding a transaction is a simple matter of encasing a block of code in an atomic transaction start/stop clause. e.g. it might be a simple as:
 
@@ -14,7 +18,7 @@ Basically the computer keeps track of all the variables that the block code acce
 
 As you might imagine there is a lot of overhead involved with TM. Slow downs on order of magnitude are not unexpected. However it scales well. So if you have 100 processing cores, the TM will preform very well against a more traditional program which simply could not take advantage of that many processing cores at all. In addition chip makers are starting to add transactional memory support in hardware. This will have a huge performance benefit, reducing the gap even further.
 
-# The Old Fashion Way
+# TOFW - The Old Fashion Way
 
 When I think of concurrency, I think of cooperation. If I want my program to run different procedures concurrently then I need to break the program down into little programs that can go off and do their thing. When they are finished they can come back with their results, and it is up to the main program to coordinate the results into the whole. In this respect my concept of concurrency if like CSP which was described above. However, this does exclude the possibility that the different procedures might share some common resource.
 
