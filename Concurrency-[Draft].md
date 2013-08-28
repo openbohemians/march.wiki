@@ -18,26 +18,25 @@ Basically the computer keeps track of all the variables that the block code acce
 
 As you might imagine there is a lot of overhead involved with TM. Slow downs on order of magnitude are not unexpected. However it scales well. So if you have 100 processing cores, the TM will preform very well against a more traditional program which simply could not take advantage of that many processing cores at all. In addition chip makers are starting to add transactional memory support in hardware. This will have a huge performance benefit, reducing the gap even further.
 
-# TOFW - The Old Fashion Way
+# SQ - Simple Queue
 
-When I think of concurrency, I think of cooperation. If I want my program to run different procedures concurrently then I need to break the program down into little programs that can go off and do their thing. When they are finished they can come back with their results, and it is up to the main program to coordinate the results into the whole. In this respect my concept of concurrency if like CSP which was described above. However, this does exclude the possibility that the different procedures might share some common resource.
+When I think of concurrency, I think of cooperation. If I want my program to run different procedures concurrently then I need to break the program down into little programs that can go off and do their thing. When they are finished they can come back with their results, and it is up to the main program to coordinate the results into a whole. In this respect my concept of concurrency if like CSP described above. However, this **does not** exclude the possibility that the parallel procedures might share some common resource.
 
-Now if two processes both happen to need the same piece of data, there is no issue if they just need to read the data. It is only a problem if either of them is instructed to *change the data*. One procedure might have been depending on the original value of that data, but just hadn't gotten to that part of it's procedure yet. Thus a conflict ensues. Lets look at a classic example.
+Now if two processes both happen to need the same piece of data, there is no issue if they just need to read the data. There is only a problem if either of them is instructed to *change the data*. Lets look at the classic example.
 
 ```ruby
     $counter = 0
 
     def unique_number
       $counter = $counter + 1
-      return $counter
     end
 ```
 
-The little program is very simple. Every time `unique_number` is called, `$counter` is incremented and its value returned. This works perfectly well for a single sequential process, but if two parallel processes called the method at the same time, then they could get the same number --not a unique number at all.
+The little program is very simple. Every time `unique_number` is called, `$counter` is incremented and its value returned. This works perfectly well for a single sequential process, but if two parallel processes called the method at the same time, then `$counter` will look the same to them and they will get the same number --not a unique number at all.
 
-I am not so sure it is unreasonable to argue that this is simply a mistake on the programmers part. The two process should not have been allowed to run concurrently in the first place if such a conflict could arise. What we have is a procedure that is *inherently non-concurrent*. 
+In a certain sense it is not unreasonable to argue that this is simply a mistake on the programmers part. The two process should not have been allowed to both call this procedure and run concurrently in the first place, for the simple reason that the procedure is *inherently non-concurrent*. But what if our programmer insists that it needs to be concurrent. What is required to make it work?
 
-So what is required to make this work is a way for parallel process to be funneled into a queue. After all, that's how we work when more than one of us once to do something at the same time. We wait our turn.
+As think about the problem, it occurs to me that real life offers a very simple solution. What we do we humans do when more than one of us wants to do something at the same time? As our mothers told us again and again, "wait your turn". So could we devise the same strategy for our parallel processes? We simply need a way to funnel our parallel process to be into a queue. 
 
 ```ruby
     $counter = 0
@@ -46,4 +45,8 @@ So what is required to make this work is a way for parallel process to be funnel
     end
 ```
 
-How exactly the queue method works under the hood is left to a future inquiry. But what it does conceptually is quite simple to understand, it says "Get in line, buddy!"
+How this queue method works under the hood we will leave to a future inquiry. But what it does conceptually is quite simple to understand, it says "Get in line, buddy!" This approach is not unlike TM in that it creates a kind of protected transactional compute space, but unlike TM it doesn't have to handle all the overhead of ensure all the variables the procedure touches are clean, or rollback state and restart the procedure if the transaction fails. Instead it simply manages the process it an orderly fashion.
+
+It might be argued that this is not necessarily the most efficient approach because processes could end up waiting in line when they don't really have to. But that problem is simply left to the programmer to ensure he judiciously uses queues only where needed. In either case, it is certainly a lot easier to use then setting up channels, passing them around and coordinating there messages. And it is also certainly less cumbersome than all the overhead involved with ensuring atomicity via trial and error.
+
+Unless I have missed some vital aspect to the issue of concurrency, I think this concept is really all that is needed.
