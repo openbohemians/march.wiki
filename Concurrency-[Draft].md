@@ -42,6 +42,8 @@ A number of new programming languages are moving the direction of [CSP](http://e
 
 The example is rather trivial. The important thing to take away from the example is that `<-c` reads the channel and will *wait* for the channel to provide a message. It this case it never has to wait since we already primed the channel and `uniqueNumber()` function adds the next number, ready for the next call.
 
+(I have been informed this is not actually how one would do this in a production Go program. The problem is considered too simplistic for goroutines and channels. Instead you would you a traditional mutex lock.)
+
 
 # TM - Transactional Memory
 
@@ -83,12 +85,11 @@ Transactional memory has some very helpful side benefits as well, in the same fa
 Notice that we actually deposited the money first. But thanks to the atomicity of the transaction it doesn't matter which is done first. If the withdraw account doesn't have enough money the whole transaction will be null-and-void. For this reason I suspect there is a good change transactional memory will become a standard feature programming in the not too distant future. But only so *if* enough progress is made in keeping the overhead down. Otherwise TM will at best become a niche feature used when atomicity is critical despite the overhead, such as banking transactions.
 
 
-# DQ - Dumb Queue
+# FtQ - Funnel to Queue
 
-When I think of concurrency, I think of cooperation. If I want my program to run different procedures concurrently then I need to break the program down into little programs that can go off and do their thing. When they are finished they can come back with their results, and it is up to the main program to coordinate the results into a whole. In this respect my concept of concurrency if not unlike CSP. However, this **does not** exclude the possibility that the parallel procedures might share some common state.
-Now if two processes both happen to need the same piece of data, there is no issue if they just need to read the data. There is only a problem if either of them is instructed to *change the data*.
+When I think of concurrency, I think of cooperation. If I want my program to run different procedures concurrently then I need to break the program down into little programs that can go off and do their thing. When they are finished they can come back with their results, and it is up to the main program to coordinate the results into a whole. In this respect my concept of concurrency if not unlike CSP. However, this **does not** exclude the possibility that the parallel procedures might need to share some common state. Now if two processes both happen to need the same piece of data, there is no issue if they only read the data. There is only a problem if either of them is instructed to *change the data*.
 
-As I think about the problem, it occurs to me that real life offers a very simple solution. What do we humans do when more than one of us wants to play with the same toy at the same time? As our mothers told us again and again, "wait your turn". So could we devise the same strategy for our parallel processes? We simply need a way to funnel our parallel process into a processing queue. 
+As I think about the problem, it occurs to me that real life offers a very simple solution. What do we humans do when more than one of us wants to play with the same toy at the same time? As our mothers told us again and again, "wait your turn". So we could devise the same strategy for our parallel processes. We simply need a way to funnel our parallel process into a processing queue. 
 
 ```ruby
     $counter = 0
@@ -100,8 +101,8 @@ As I think about the problem, it occurs to me that real life offers a very simpl
     end
 ```
 
-How this queue method works under the hood we will leave to a future inquiry. But what it does conceptually is quite simple to understand, it says "Get in line, buddy!" This approach is not unlike TM in that it creates a kind of protected transactional compute space, but unlike TM it doesn't have to handle all the overhead of ensuring all the variables the procedure touches are clean, or rollback state and restart the procedure if the transaction fails. Instead it simply manages the processing it an orderly single-file fashion.
+How this queue method works under the hood we will leave to a future inquiry. But what it does conceptually is quite simple to understand, it says "Get in line, buddy!" This approach is not unlike TM in that it creates a kind of protected transactional compute space, but unlike TM it doesn't have to handle all the overhead of ensuring all the variables the procedure touches are clean, or rollback state and restart the procedure if they are not. Instead it simply manages the processing it an orderly single-file fashion.
 
-It might be argued that this is not necessarily the most efficient approach because processes could end up waiting in line when they don't really have to. But that problem is simply left to the programmer to ensure he judiciously uses queues only where needed. In either case, it is certainly a lot easier to use then setting up channels, passing them around and coordinating there messages. And it is also certainly less cumbersome than all the overhead involved with ensuring atomicity via trial and error.
+Of course, like most things, this has been thought of before in one variation or another. See (Funnels)[], , and ()[]. The most noted argument against the idea is that it is not fine-grained enough. That is to say, it is not necessarily the most efficient approach because processes could end up waiting in line when they don't really have to. But I counter that the problem is really that of the programmers to ensure judicious uses of queues. Moreover both CSP and TM have there own forms of *waiting*. And in any case, it is certainly a lot easier to use then setting up channels, passing them around and coordinating there messages. And it is also certainly less cumbersome than all the overhead involved with ensuring atomicity via trial and error.
 
 Unless I have missed some vital aspect to the issue of concurrency, I think this concept is really all that is needed.
