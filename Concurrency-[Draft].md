@@ -19,7 +19,7 @@ There are a number of approaches to addressing the issue of concurrency, among t
 
 # CSP - Communicating Sequential Processes
 
-A number of new programming languages are moving the direction of [CSP](http://en.wikipedia.org/wiki/Communicating_sequential_processes) based concurrency, most notably Go and Erlang. These systems work via message passing between processes. There is no shared memory. The programmer uses channels to send and receive data. This means the programmer has to design his or her code specifically to send and receive messages. Lets take our example and convert it to a CSP module using [Go](http://tour.golang.org/):
+A number of new programming languages are moving the direction of [CSP](http://en.wikipedia.org/wiki/Communicating_sequential_processes) based concurrency, most notably Go and Erlang. These systems work via message passing between processes. There is no shared memory. The programmer uses channels to send and receive data. This means the programmer has to design his or her code specifically to send and receive messages. Lets take our example and convert it to a CSP model using [Go](http://tour.golang.org/):
 
 ```go
     func uniqueNumber(c chan int) int {
@@ -47,14 +47,15 @@ The example is rather trivial. The important thing to take away from the example
 
 Another approach is Transactional Memory (TM). TM is basically a sophisticated way to hide thread locking behind the scenes. The idea stems, at least in part, from database transactions. Coding a transaction is a simple matter of encasing a block of code in an atomic transaction start/stop clause. e.g. it might be a simple as:
 
+```ruby
     $counter = 0
 
     def unique_number
       atomic do
-        $counter += 1
+        $counter = $counter + 1
       end
     end
-
+```
 Basically the computer keeps track of all the variables that the block could mutate. As long as no other process has mucked with them during the execution of the block of code, everything proceeds as usual However, if there were changes to one or more of the variables, then the transaction if rolled back, meaning that anything that the block had changed is restored to its original value. It will then try to run the block again and it will keep trying until it succeeds. But the transaction is smart, it *waits* until the mutable variables that caused the transaction to abort are "in the clear", before retrying the block.
 
 As you might imagine there is a lot of overhead involved with TM. Slow downs of an order of magnitude are not unexpected. However it scales well. So if you have 100 processing cores, the TM will preform very well against a more traditional program which simply could not take advantage of that many processing cores at all. In addition chip makers are starting to add transactional memory support in hardware. This will have a significance performance benefit, reducing the gap even further.
@@ -91,8 +92,11 @@ As I think about the problem, it occurs to me that real life offers a very simpl
 
 ```ruby
     $counter = 0
+
     def unique_number
-      queue{ $counter = $counter + 1 }
+      queue do
+        $counter = $counter + 1
+      end
     end
 ```
 
