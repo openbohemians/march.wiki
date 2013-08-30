@@ -1,4 +1,23 @@
-Just like Forth our new derivative uses [Reverse Polish Notation](). Unlike Forth it adds a few notational differences. 
+Just like Forth our new derivative uses [Reverse Polish Notation](), also known as Postfix Notation. Postfix notation is very convenient because it simplifies the rules of precedence. Consider the typical mathematical notation:
+
+    3 * 2 + 5    -> 11
+
+But what if we really want to add `2` and `5` first and get `21`? In that case we have to add parenthesis to indicate precedence because by default the `*` operator always take precedence over `+`. Even if you swapped the positions of the two operations it would not matter.
+
+    2 + 5 * 3    -> 30
+
+So we have to add the parenthesis:
+
+    3 * (2 + 5)  -> 21
+    (2 + 5) * 3  -> 21
+
+With postfix notation this is not necessary. There is one logical way to do it, and only one, and no ancillary punctuation is required.
+
+    2 3 + 5 *    -> 21
+
+This is not to say there are no downsides to postfix notation. Let's be honest here. In most languages `2 + 3` can be stripped of spaces to just `2+3`, that's nice, but not so beneficial to outweigh the benefits of postfix notation. No, the worse downside is simply that our mathematical education has shown us infix notation day after day after day. We simply aren't used to it, and it does take a while to "acclimate* to, to be sure.
+
+While our language is like Forth in the use of postfix notation, it differs from Forth on a few significant accounts.
 
 ### Indention
 
@@ -24,37 +43,3 @@ The spaces before and after brackets are not necessary. We do this because we ne
 Another notation you will see much less of is mixed alphanumeric-with-punctuation words. Words like `0=` would instead have a more readable form such as `zero?`. As of yet there are no hard rules about this, and it may just remain a matter convention only. In time we may make some more stringent rules. At the very least trailing punctuation of `?` and `!` will always be allowed.
 
 
-
-Types
-
-The language is strongly typed with a type inference system akin to Haskell's. Usually the types can be inferred but they can also be specified.
-
-In addition our the language adds lists, trees, strings and lambdas.
-
-Strings are lists of characters, with the exception that they can also have an encoding. Of course, as we discussed before, under the hood lists are binary trees, but that is generally invisible to the programmer.
-
-Lambdas are blocks of code. They can be invoked ... and they will run as a mini stack.
-
-
-    fib 0 : 0
-    fib 1 : 1
-    fib int :
-      copy 1 - swap 2 - +
-
-That last part is a throw back to old school Forth and is a little bit hard to read, so lets see if we can make it easier. Instead of copy and swap we can refer to the stack as it was when we entered the function using $i where n is the index on the stack from 1 to n.
-
-    1 -  $1 2 -  +
-
-Or we could be even more explicit and set the top of stack to a variable.
-
-    ( n ) !
-    1 -  n 2 -  +
-
-
-One of the great benefits of types is that words can be polymorphic/overloaded, so in general many fewer words are needed. For example:
-
-   "1" "2" +
-   => "12"
-
-   1 2 +
-   3
