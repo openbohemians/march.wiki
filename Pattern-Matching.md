@@ -22,23 +22,35 @@ Using an `*` notation we can pattern match along a wide variety of criteria. And
 
 Now that's all fantastic for lists, but you and I know that under the hood there is a tree. Would it not be possible to deal with a tree in much the same fashion. After all, if pattern matching is so useful for a list why not also a tree. Lets try it.
 
-    root <_ c _> = c
-    left <l _ _> = l
-    rght <_ _ r> = r
+    root (c < _ _) = c
+    left (_ < l _) = l
+    rght (_ < _ r) = r
 
-Looks promising. How might we match the roots of the left or right branches?
+We use essentially the same pattern as we use for lists except we add `<` and `>` to point to the root node. Since these "branch symbols" give us enough information we can leave out any part we don't need and we can even flip the root to the right side of the expression.
 
-    left_root <<_ lc _> _ _> = lc
-    rght_root <_ _ <_ rc _>> = rc
+    root (c <) = c
+    root (> c) = c
+    left (< l) = l
+    rght (r >) = r
+
+So how might we match the leafs of the left and right branches? The obvious approach is to add sub-patterns.
+
+    left_root (_ < (_ < l2 _)) = l2
+    rght_root (_ < (_ < _ r2)) = r2
+
+However we don't actually need to do this. We can just add a `<` or `>` for each additional level.
+
+    left_root (< < l2) = l2
+    rght_root (r2 > >) = r2
 
 To get a whole subtree, rather than just the node, we can again introduce the `*` notation.
 
-    left_tree <*lt _ _> = lt
+    left_tree (*lt >) = lt
 
 So what can we do with out tree matching. Well, for starter how about a simple traversal.
 
     traverse <> = nothing
-    traverse <*l c *r> =
+    traverse (c < *l *r) =
       traverse l
       visit c
       traverse r
