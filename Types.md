@@ -1,6 +1,79 @@
-The language is strongly typed with a type inference system akin to Haskell's. Usually the types can be inferred but they can also be specified.
+The language is strongly typed with a type inference system akin to Haskell's. Usually the types can be inferred but they can, and sometimes must, be specified.
 
-In addition our the language adds lists, trees, strings and lambdas.
+## Numerical Types
+
+### Whole Numbers (64-bit and Precision)
+
+Whole numbers are the bases of all .... By default whole numbers are limited to 64-bits, starting at 0 and going up to 2^64. But this limit can be increased to any size to support precision mathematics. This same precision mechanism effects all numbers.
+
+### Integers
+
+Integers are just like whole number except they support negative number as well. By default they range from -2^63 to +2^63.
+
+### Floats
+
+Floats are ...
+
+### Rational
+
+Rational numbers represent the ratio between a two whole numbers. (TODO: Should they support sign?)
+
+### Complex
+
+Complex number are composed of two number, calculated by `A + B * i`, where `i` is the square root of negative one.
+
+## Symbolic Types
+
+### Character
+
+### Symbol
+
+
+## Collection Types
+
+### Lists
+
+Lists are an order collection of values. As was discussed in [[]] they are implemented as binary trees.
+
+### Sets
+
+Sets are like lists but they cannot contain duplicate elements. Duplicates are determined by the  equivalence (`==`) function. By definition sets are also not ordered either, however order is retained in our case since there are some use cases for that behavior (this saves us from having to have yet another type).
+
+### Sequences & Ranges
+
+Sequences represent an on going stream of values. They can be worked with in almost the exact manner as lists, but they do not have a specific set of elements. Rather the elements are generated. Sequences utilize the `succ` and `pred` functions (short for successor and predecessor, respectively) to determine their iterative values. They are implemented lazily, so they can be easily worked with without inducing infinite processing. Ranges are a subtype of Sequences that Ranges have sentinels. Whereas Sequences can go on forever, Ranges have bounds which they cannot go beyond.
+
+### Trees & Graphs
+
+Trees are a branching data structure composed of nodes. Nodes contain a value and point to one or more other nodes. Nodes can point back up the branching chain to form graphs, as well as doubly-linked graphs.
+
+### Maps
+
+Generally called *hash tables* in other languages, maps are kind of like functions. In fact, it is not a far stretch to say maps are to functions as lists are to sequences. Maps are basically *lookup tables*. Given a key they will return a value that is associated with that key.
+
+### Matrices
+
+Matrices can be through of as a table of values, but with any number of dimensions. A one dimension matrix is very must like a list, but matrices are not represented in memory in the same way. Unlike lists, matrices are generally small in size. A list could easily have 10,000 items. Matrices, on the other hand, are almost always limited to just a few items in any direction. For this reason they are represented by a doubly cross linked graph. Here's a visualization of a 3x3 matrix.
+
+    a -- b -- c
+    | \/ | \/ |
+    | /\ | /\ |
+    d -- e -- f
+    | \/ | \/ |
+    | /\ | /\ |
+    g -- h -- i
+
+Okay, it kind of sucks in ASCIIart, but you can see that each corner node has three links, each side node has five and center nodes have eight. The number of links increase, of course, with each additional dimension.
+
+Matrices can be made by created syntactically by nesting lists and then casting them to matrix type.
+
+    [ [ 1 2 3 ] [ 4 5 6 ] [ 7 8 9 ] ] matrix
+
+### Texts
+
+Texts, generally known as *strings* in other languages, provide a way to represent what people type. You know, like the stuff you are reading right now. We are debating if texts should be a subtype of List, i.e. a list of characters. Or if they should have their own representation that simply shares many of the same behaviors. In either case strings also have an assigned encoding, such as `utf-8` the default.
+
+### Lambdas
 
 Strings are lists of characters, with the exception that they can also have an encoding. Of course, as we discussed before, under the hood lists are binary trees, but that is generally invisible to the programmer.
 
