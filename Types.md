@@ -2,7 +2,7 @@ The language is strongly typed with a type inference system akin to Haskell's. U
 
 ## Numerical Types
 
-### Whole Numbers (64-bit and Precision)
+### Whole Numbers
 
 Whole numbers are the bases of all .... By default whole numbers are limited to 64-bits, starting at 0 and going up to 2^64. But this limit can be increased to any size to support precision mathematics. This same precision mechanism effects all numbers.
 
@@ -26,14 +26,18 @@ Complex number are composed of two number, calculated by `A + B * i`, where `i` 
 
 ### Character
 
+Character represent a single codepoint in an encoding.
+
 ### Symbol
+
+A symbol is simply an alphanumeric name. Symbols are represented very concisely as 64-bit ints.
 
 
 ## Collection Types
 
 ### Lists
 
-Lists are an order collection of values. As was discussed in [[]] they are implemented as binary trees.
+Lists are an order collection of values. As was discussed in [[]] they are implemented as binary trees, but that is generally invisible to the programmer.
 
 ### Sets
 
@@ -53,17 +57,15 @@ Generally called *hash tables* in other languages, maps are kind of like functio
 
 ### Matrices
 
-Matrices can be through of as a table of values, but with any number of dimensions. A one dimension matrix is very must like a list, but matrices are not represented in memory in the same way. Unlike lists, matrices are generally small in size. A list could easily have 10,000 items. Matrices, on the other hand, are almost always limited to just a few items in any direction. For this reason they are represented by a doubly cross linked graph. Here's a visualization of a 3x3 matrix.
+Matrices can be thought of simply as a table of values with any number of dimensions. A one dimension matrix is very must like a list, but matrices are not represented in memory in the same way. Unlike lists, matrices are generally small in size. A list could easily have 10,000 items. Matrices, on the other hand, are almost always limited to just a few items in any direction. For this reason they are represented by a doubly cross linked subtype of a graph/tree. Here's a visualization of a 3x3 matrix.
 
-    a -- b -- c
-    | \/ | \/ |
-    | /\ | /\ |
-    d -- e -- f
-    | \/ | \/ |
-    | /\ | /\ |
-    g -- h -- i
+    a - b - c
+    | X | X |
+    d - e - f
+    | X | X |
+    g - h - i
 
-Okay, it kind of sucks in ASCIIart, but you can see that each corner node has three links, each side node has five and center nodes have eight. The number of links increase, of course, with each additional dimension.
+Okay, it kind of sucks in ASCIIart, but you can see that each corner node has three links, each side node has five and center nodes have eight. The number of links increases, of course, with each additional dimension.
 
 Matrices can be made by created syntactically by nesting lists and then casting them to matrix type.
 
@@ -71,14 +73,26 @@ Matrices can be made by created syntactically by nesting lists and then casting 
 
 ### Texts
 
-Texts, generally known as *strings* in other languages, provide a way to represent what people type. You know, like the stuff you are reading right now. We are debating if texts should be a subtype of List, i.e. a list of characters. Or if they should have their own representation that simply shares many of the same behaviors. In either case strings also have an assigned encoding, such as `utf-8` the default.
+Texts, generally known as *strings* in other languages, provide a way to represent what people type. You know, like the stuff you are reading right now. They are easily created using the "..." notation.
+
+    "Hello World"
+
+We are debating if texts should be a subtype of List, i.e. a list of characters. Or if they should have their own representation that simply shares many of the same behaviors. In either case strings also have an assigned encoding, such as `utf-8` the default.
 
 ### Lambdas
 
-Strings are lists of characters, with the exception that they can also have an encoding. Of course, as we discussed before, under the hood lists are binary trees, but that is generally invisible to the programmer.
+Lambdas are blocks of code. They can be invoked and will run with their own "mini" stack.
 
-Lambdas are blocks of code. They can be invoked ... and they will run as a mini stack.
+    ( 1 2 + ) 
+    => lambda:(1 2 +)
 
+    ( 1 2 + )  call
+    => 3
+
+
+
+
+# CODE EXAMPLES
 
     fib 0 : 0
     fib 1 : 1
