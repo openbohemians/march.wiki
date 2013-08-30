@@ -1,8 +1,8 @@
-Just like Forth our new derivative uses [Reverse Polish Notation](), also known as Postfix Notation. Postfix notation is very convenient because it simplifies the rules of precedence. Consider the typical mathematical [infix]() notation:
+Just like Forth our new derivative uses [postfix notation](), also known as *reverse polish notation*. Postfix notation is very convenient because it simplifies the rules of precedence. Consider the typical mathematical [infix]() notation:
 
     2 + 5 * 3    -> 30
 
-Notice the multiplication occurred first. This is because, by default, the `*` operator always take precedence over `+`. If we really wanted to add `2` and `5` first and get `21`, then in that case we have to add parenthesis to indicate this precedence.
+Notice the multiplication occurred first. This is because, by default, the `*` operator always take precedence over `+`. If we really wanted to add `2` and `5` first and get `21`, we'd have to add parenthesis to indicate this desired precedence.
 
     (2 + 5) * 3  -> 21
 
@@ -10,7 +10,7 @@ With postfix notation this is not necessary. There is one logical way to do it, 
 
     2 3 + 5 *    -> 21
 
-Of course, this is not to say there are no downsides to postfix notation. Let's be honest here. In most languages `2 + 3` can be stripped of spaces to just `2+3`, that's nice, but not so beneficial to outweigh the benefits of postfix notation. Rather, the worse downside is simply that our mathematical education has shown us infix notation day after day after day. We simply aren't used to it, and it does take a while to "acclimate*, to be sure. But if you take the time to do, it pays for itself many fold.
+Of course, this is not to say there are no downsides to postfix notation. Let's be honest here. In most languages `2 + 3` can be stripped of spaces to just `2+3`, that's nice, but not so beneficial to outweigh the benefits of postfix notation. Rather, the worse downside is simply that our mathematical education has shown us infix notation day after day after day. We simply aren't used to it, and it does take a while to acclimate. But if you take the time to do so, it pays for itself many fold.
 
 While our language is like Forth in the use of postfix notation, it differs from Forth on a few significant accounts.
 
@@ -38,5 +38,3 @@ The spaces before and after bracket forms are not necessary. We do this because 
 ### Punctuation Words
 
 Another notation you will see much less of is mixed alphanumeric-punctuation words. Words like `0=` will instead have a more readable form such as `zero?`. As of yet there are no hard rules about this, and it may just remain a matter convention only. In time we may make some more stringent rules. At the very least trailing punctuation of `?` and `!` will always be allowed.
-
-
