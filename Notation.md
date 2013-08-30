@@ -8,7 +8,7 @@ Lambdas are blocks of code. They can be invoked ... and they will run as a mini 
 
 The language is strongly typed with a type inference system akin to Haskell's. Usually the types can be inferred but they can also be specified.
 
-    fib ( int ) :
+    fib ( int -- int ) :
       0 = ( 0 return ) if
       1 = ( 1 return ) if
       copy 1 - swap 2 - +
