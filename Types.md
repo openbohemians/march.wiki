@@ -24,8 +24,8 @@ Or we could be even more explicit and set the top of stack to a variable.
 
 One of the great benefits of types is that words can be polymorphic/overloaded, so in general many fewer words are needed. For example:
 
-   "1" "2" +
-   => "12"
+    "1" "2" +
+    => "12"
 
-   1 2 +
-   3
+    1 2 +
+    3
