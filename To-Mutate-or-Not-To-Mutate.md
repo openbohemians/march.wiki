@@ -24,4 +24,8 @@ So we only had to copy `a`, link it to our new `d` and link that to the original
 
 Of course, rarely is any solution to a difficult problem perfect. In this case there still remains some duplication. In our example the element `a` must still be duplicated. Pragmatically, this is unlikely to be a problem, on the large scale enough duplication is eliminated to make immutable data types generally practical.
 
-But the question remains, is it worth it? Immutability comes with a lot of overhead. Though much of the overhead has been mitigated, it remains nonetheless. It is also impossible to get ride of all mutability since programs must still deal with the outside world. So that bit of mutability must still be managed.
+But the question remains, is it worth it? Immutability comes with a lot of overhead. Though much of the overhead can be mitigated, it remains nonetheless. It is also impossible to get ride of all mutability since programs must still deal with the outside world --databases and file systems and so on. So that bit of mutability must still be managed regardless.
+
+As it turns out, our Forth-based language doesn't necessarily need immutability. Given that Our language is a functional language, that may seem impossible. But it stems, like so many of Forth's positive attributes, from the nature of the stack. When a word goes to preform it's operation it gets sole access to the stack at that moment. Since nothing else can access to the values on the stack while the word is executing there is no possibility of contention. When a procedure is spawned off as a separate process, it takes with it its own little portion of the stack, only then are any values copied if needs be.
+
+
