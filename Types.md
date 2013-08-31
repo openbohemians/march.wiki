@@ -4,52 +4,52 @@ The language is strongly typed with a type inference system akin to Haskell's. U
 
 ### Whole Numbers
 
-Whole numbers are the bases of all .... By default whole numbers are limited to 64-bits, starting at 0 and going up to 2^64. But this limit can be increased to any size to support precision mathematics. This same precision mechanism effects all numbers.
+Whole numbers are the bases of all other numbers. By default whole numbers are limited to 64-bits, starting at 0 and going up to 2^64. But this limit can be increased to any size to support precision mathematics. This same precision mechanism effects all numbers.
 
 ### Integers
 
-Integers are just like whole number except they support negative number as well. By default they range from -2^63 to +2^63.
+Integers are just like whole numbers except they can be negative or positive. By default they range from -2^63 to +2^63.
 
 ### Floats
 
-Floats are ...
+[Floating point numbers](http://en.wikipedia.org/wiki/Floating_point) are used to represent an approximation of a real number and like integers can be positive or negative.
 
 ### Rational
 
-Rational numbers represent the ratio between a two whole numbers. (TODO: Should they support sign?)
+Rational numbers represent the ratio between a two whole numbers. This makes it possible to represent any real number, by default, as large as 2^64 and as small as 1/2^64.
 
 ### Complex
 
-Complex number are composed of two number, calculated by `A + B * i`, where `i` is the square root of negative one.
+Complex number are composed of two number, calculated by <b>a + b<i>i</i></b>, where *i* is the square root of negative one. Both a and b can be any of the above types of numbers.
 
 ## Symbolic Types
 
 ### Character
 
-Character represent a single codepoint in an encoding.
+A character represents a single code-point of an encoding. For example, UTF-8 is a variable-width encoding that can represent every character in the Unicode character set. Its first 8-bit code-points correspond to traditional ASCII encoding.
 
 ### Symbol
 
-A symbol is simply an alphanumeric name. Symbols are represented very concisely as 64-bit ints.
+A symbol is simply an alphanumeric name. Symbols are represented very concisely as 64-bit numbers.
 
 
 ## Collection Types
 
 ### Lists
 
-Lists are an order collection of values. As was discussed in [[]] they are implemented as binary trees, but that is generally invisible to the programmer.
+Lists are an order collection of values. As was discussed in [[I Speak for the Trees]] they are implemented as binary search trees, but that is generally invisible to the programmer.
 
 ### Sets
 
-Sets are like lists but they cannot contain duplicate elements. Duplicates are determined by the  equivalence (`==`) function. By definition sets are also not ordered either, however order is retained in our case since there are some use cases for that behavior (this saves us from having to have yet another type).
+Sets are like lists but they cannot contain duplicate elements. Duplicates are determined by the  equivalence (`==`) function. By definition sets are also not ordered collections, however order is retained in our implementation to address the rare use cases where is would be useful (this saves us from having to have yet another type).
 
 ### Sequences & Ranges
 
-Sequences represent an on going stream of values. They can be worked with in almost the exact manner as lists, but they do not have a specific set of elements. Rather the elements are generated. Sequences utilize the `succ` and `pred` functions (short for successor and predecessor, respectively) to determine their iterative values. They are implemented lazily, so they can be easily worked with without inducing infinite processing. Ranges are a subtype of Sequences that Ranges have sentinels. Whereas Sequences can go on forever, Ranges have bounds which they cannot go beyond.
+Sequences represent an on going stream of values. They can be worked with in almost the exact manner as lists, but they do not have a specific set of elements. Rather the elements are generated. Sequences utilize the `succ` and `pred` functions (short for successor and predecessor, respectively) to determine their iterative values. They are implemented lazily, so they can be worked with without inducing infinite processing. Ranges are a subtype of Sequences that have defined sentinels. Whereas Sequences can go on forever, Ranges have these bounds which they cannot go beyond.
 
 ### Trees & Graphs
 
-Trees are a branching data structure composed of nodes. Nodes contain a value and point to one or more other nodes. Nodes can point back up the branching chain to form graphs, as well as doubly-linked graphs.
+Trees are a branching data structure composed of nodes. Nodes contain a value and pointers to one or more other nodes. Nodes can also point back up the branching chain to form graphs, as well as doubly-linked lists and graphs.
 
 ### Maps
 
@@ -57,7 +57,7 @@ Generally called *hash tables* in other languages, maps are kind of like functio
 
 ### Matrices
 
-Matrices can be thought of simply as a table of values with any number of dimensions. A one dimension matrix is very must like a list, but matrices are not represented in memory in the same way. Unlike lists, matrices are generally small in size. A list could easily have 10,000 items. Matrices, on the other hand, are almost always limited to just a few items in any direction. For this reason they are represented by a doubly cross linked subtype of a graph/tree. Here's a visualization of a 3x3 matrix.
+Matrices can be thought of simply as a table of values with any number of dimensions. A one dimension matrix is very much like a list, but matrices are not represented in memory in the same way. Unlike lists, matrices are generally small in size. A list could easily have 10,000 items. Matrices, on the other hand, are almost always limited to just a few items in any direction. For this reason they are represented by a doubly cross-linked subtype of a Tree/Graph. Here's a visualization of a 2d 3x3 matrix.
 
     a - b - c
     | X | X |
@@ -67,13 +67,13 @@ Matrices can be thought of simply as a table of values with any number of dimens
 
 Okay, it kind of sucks in ASCIIart, but you can see that each corner node has three links, each side node has five and center nodes have eight. The number of links increases, of course, with each additional dimension.
 
-Matrices can be made by created syntactically by nesting lists and then casting them to matrix type.
+Matrices can be created syntactically by nesting lists and then casting them to matrix type.
 
     [ [ 1 2 3 ] [ 4 5 6 ] [ 7 8 9 ] ] matrix
 
-### Texts
+### Text
 
-Texts, generally known as *strings* in other languages, provide a way to represent what people type. You know, like the stuff you are reading right now. They are easily created using the "..." notation.
+Text, generally known as *strings* in other languages, provide a way to represent what people type. You know, like the stuff you are reading right now. They are easily created using double-quotes.
 
     "Hello World"
 
@@ -83,10 +83,7 @@ We are debating if texts should be a subtype of List, i.e. a list of characters.
 
 Lambdas are blocks of code. They can be invoked and will run with their own "mini" stack.
 
-    ( 1 2 + ) 
-    => lambda:(1 2 +)
-
-    ( 1 2 + )  call
+    \( 1 2 + ) call
     => 3
 
 
