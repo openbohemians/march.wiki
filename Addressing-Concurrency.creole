@@ -22,25 +22,30 @@ There are a number of approaches to addressing the issue of concurrency, among t
 A number of new programming languages are moving the direction of [CSP](http://en.wikipedia.org/wiki/Communicating_sequential_processes) based concurrency, most notably Go and Erlang. These systems work via message passing between processes. There is no shared memory. The programmer uses channels to send and receive data. This means the programmer has to design his or her code specifically to send and receive messages. Lets take our example and convert it to a CSP model using [Go](http://tour.golang.org/):
 
 ```go
-    func uniqueNumber(c chan int) int {
-        counter = <-c   // receive from c
-        c <- counter++  // send to c
-        return counter
+    func printUniqueNumber(c chan) {
+        fmt.Println(<-c)
     }
 
-    func someProcess(counter) {
-        fmt.Println uniqueNumber(counter)
+    func makeUniqueNumberChannel() {
+      c := make(chan int)
+      go func() {
+          i := 0
+          for {
+              i++
+              c <- i
+          }
+      }()
+      return c
     }
 
     func main() {
-        counter := make(chan int)
-        counter <- 1  // prime the channel
-        go someProcess(counter)
-        go someProcess(counter)
+        c = makeUniqueNumberChannel()
+        go printUniqueNumber(c)
+        go printUniqueNumber(c)
     }
 ```
 
-The example is rather trivial. The important thing to take away from the example is that `<-c` reads the channel and will *wait* for the channel to provide a message. It this case it never has to wait since we already primed the channel and `uniqueNumber()` function adds the next number, ready for the next call.
+The important thing to take away from the example is that `<-c` reads the channel and will *wait* for the channel to provide a message. It this case it never has to wait since we have another go process already priming the channel with integers as needed.
 
 (I have been informed this is not actually how one would do this in a production Go program. The problem is considered too simplistic for goroutines and channels. Instead you would you a traditional mutex lock.)
 
