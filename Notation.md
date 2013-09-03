@@ -31,6 +31,8 @@ Conceptually think of the code running downward adjunct to `map` rather then thi
 
 ### Spacing
 
+(NOTE: Note 100% sure about where the holds and doesn't hold yet).
+
 Another difference is that spacing rules are relaxed for certain constructs. For example, the above can also be written:
 
     [1 2 3] \(2 +) map
