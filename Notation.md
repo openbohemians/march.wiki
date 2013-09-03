@@ -71,6 +71,16 @@ This brings us to the last block which defines what the word actually does. The 
 
 The `\` tell March to create a lambda, as opposed to an non-specific block. (Ideally we could use a real &lambda; sign instead of the backslash, but `\` is the closest symbol we have on our *crappy old keyboards*.)
 
-Thanks to blocks and lambdas we can define words in the same fashion as we call any other word. We do not require any special interpret vs. compile state.
+Thanks to blocks and lambdas we can define words in the same fashion as we call any other word. Thus we get all the same control, but with special interpret vs. compile state machine.
 
+We are not quite done here though. March also provides a few other conveniences. First March supports *indented block notation*. This allows a word that takes a block as it's last parameter to get that block from an indented block before the word call, and without the necessity of parentheses. So we can also write:
 
+    (n n avg) (n) define
+        + 2 /
+
+Finally March aliases `define` as `:`, a clear homage to its Forth roots.
+
+    (n n avg) (n) :
+        + 2 /
+
+This is how we typically write definitions in March programs.
