@@ -2,18 +2,45 @@ The language is strongly typed with a type inference system akin to Haskell's. U
 
 ## Numerical Types
 
-### Natural
+March represents numbers in ... Numbers are modeled by concrete numeric types that differ in their internal representation or are mutually exclusive according to their coverage. For example, integers are represented by three different concrete types, *positve integers*, *negative integers* and *zero*.
 
-Natural numbers are the bases of all other numbers. By default natural numbers are limited to 64-bits, starting at 0 and going up to 2^64. But this limit can be increased to any size to support precision mathematics. This same precision mechanism effects all numbers.
+All numeric types have upper and lower bounds, but these limits can be increased to any size necessary to support precision mathematics.
+
+Note that type names are not case-sensitive. So, for example, `Z` and `z` would mean the same thing.
+
+
+### Zero
+
+The `zero` type simply represent the number `0`. It's notation in code is `zero`. However, literal `0` is almost always used instead which serves the same purpose.
+
+    (zero <- zero fib) (0) :
+
+More commonly written:
+
+    (0 <- 0 fib) (0) :
 
 ### Integer
 
-Integers are just like natural numbers except they can be negative or positive. By default they range from -2^63 to +2^63.
+Integers are integral numbers, meaning they have no fractional part. The integer type itself is a non-concrete type consisting of three concrete types, the positive integers, the negative integers and zero, which we already covered. There are also two other non-concrete integer types, non-positive integers and non-negative integers. Below is table laying them out.
+
+    TYPE                   ABBREVIATIONS       CONCRETE FORM
+    integer                int, Z              int+ | int- | zero
+    integer.positive       int+, Z+
+    integer.negative       int-, Z-
+    integer.non-negative   int0+, Z*           int+ | zero
+    integer.non-positive   int0-, Z=           int- | zero
+
+On modern systems the default they range or an integer is -2^64 to +2^64.
+
+The notation in code is `integer` or `int` for short, with the concrete forms being `integer+` or `int+` and `integer-` or `int-`, respectively. The mathematical symbols can also be used which is `Z`, `Z+` and `Z-`.
+
+### Natural
+
+Natural numbers are a non-concrete type consisting of `zero` and `integer.positive`. In reality, natural numbers are the bases of all other numbers. By default natural numbers are limited to 64-bits, starting at 0 and going up to 2^64. 
 
 ### Rational
 
-Rational numbers, also called quotients, represent the ratio between a two integers. This makes it possible to represent any computable number, by default, as large as 2^64 and as small as 1/2^64. Rational numbers come in two *concrete* subtypes, *positive* and *negative*. The full type signatures are `rational`, `rational.positive` and `rational.negative`, but can be abbreviated as `ratio`, `ratio+`, `ratio-` or using the concise mathematical notation `Q`, `Q+` and `Q-`. (Note, the language is not case-sensitive, so `q` works just as well.)
-
+Rational numbers, also called quotients, represent the ratio between a two integers. This makes it possible to represent any computable number, by default, as large as 2^64 and as small as 1/2^64. Rational numbers come in two *concrete* subtypes, *positive* and *negative*. The full type signatures are `rational`, `rational.positive` and `rational.negative`, but can be abbreviated as `ratio`, `ratio+`, `ratio-` or using the concise mathematical notation `Q`, `Q+` and `Q-`.
     (rational queer) (natural) :
         copy denominator numerator + abs
 
