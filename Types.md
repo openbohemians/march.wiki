@@ -1,6 +1,6 @@
 The language is strongly typed with a type inference system akin to Haskell's. However, because March also supports polymorphism the inference engine can not be as precise. Therefore types signatures are required for all words. The inference engine is primary used to check for errors and provide hints for IDEs.
 
-March has two kinds of data types. *Concrete types* are primitive types and have models that are directly implemented in them host language (the language in which March is implemented). *Non-concrete types* are *compositions* of other types.
+March has three kinds of data types. *Concrete types* are primitive types and have models directly implemented in them host language (the language in which March is implemented). *Non-concrete types* are *compositions* of concrete types.
 
 ## Numerical Types
 
@@ -30,13 +30,13 @@ The *positive integers* are the set of integral numbers we use to count, hence t
 
 In March, the positive integers are a concrete type. On 64-bit systems they are represented by default by a full 64-bit word, and thus can range from 1 to 2^64. In code their full name is `number.integer.positive`, but more commonly referred to as `natural or `int+`.
 
-### Negative Integers
+#### Negative Integers
 
 Conversely, the *negative integers* are the set of integral numbers produced by subtracting each positive integer from zero, i.e. -1, -2, -3, &c. In contrast to the natural numbers, we can also call these *unnatural numbers*. 
 
 Negative integers are represented in the same manner that positive integers are, having a range from -1 to -2^64. In code the formal name is `number.integer.negative` but is more commonly referred to as `unnatural` or `int-`.
 
-### Integer Compositions
+#### Integer Compositions
 
 The *integer* type itself is a non-concrete type composed of the three concrete integer types: positive integers, negative integers and zero. There are also two other non-concrete integer types, the non-positive integers and non-negative integers.
 
