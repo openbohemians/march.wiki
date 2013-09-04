@@ -2,46 +2,58 @@ The language is strongly typed with a type inference system akin to Haskell's. U
 
 ## Numerical Types
 
-March represents numbers in ... Numbers are modeled by concrete numeric types that differ in their internal representation or are mutually exclusive according to their coverage. For example, integers are represented by three different concrete types, *positve integers*, *negative integers* and *zero*.
+March represents numbers in a unique fashion. Numbers are modeled by concrete numeric types which differ in their internal representation or are mutually exclusive according to their coverage. For example, integers are represented by three different concrete types, *positive integers*, *negative integers* and *zero*.
 
-All numeric types have upper and lower bounds, but these limits can be increased to any size necessary to support precision mathematics.
+All numeric types have upper and lower bounds determined by the natural word size of the computer architecture, but these limits can be increased to any size necessary to support precision mathematics.
 
 Note that type names are not case-sensitive. So, for example, `Z` and `z` would mean the same thing.
 
+### Integral
 
-### Zero
+*Integral numbers* are numbers that have no fractional part. They are commonly called *integers*. Unlike other programming languages integers in March are not a single data type. Rather, they come in a three concrete types and four non-concrete compositional types.
 
-The `zero` type simply represent the number `0`. It's notation in code is `zero`. However, literal `0` is almost always used instead which serves the same purpose.
+*Natural numbers* are the set of integral numbers with which we count, hence they are sometimes called the counting numbers. Starting at one, natural numbers proceed upward in an orderly fashion adding an additional one in natural succession, e.g. 1, 2, 3, &c. Natural numbers along with zero, are basis for all other numbers. (Note. Modern definitions include zero as part of the natural numbers, but for our purposes it is best to use the old ways and leave it out.) 
 
-    (zero <- zero fib) (0) :
+Conversely, the *unnatural numbers* are the set of all natural numbers subtracted from zero, i.e. -1, -2, -3, &c.
 
-More commonly written:
+In March, both natural and unnatural numbers are concrete types. On 64-bit systems they are represented by a full 64-bit word, and thus can range from 1 to 2^64, and -1 to -2^64, respectively. In code they are represented with the word `natural` or `nat`, and `unnatural` or `unt`, which are aliases for `number.integer.positive` and `number.integer.negative` (see below).
 
-    (0 <- 0 fib) (0) :
+*Zero* is also a concrete type which simply represents the number `0`. It's notation in code is `zero`. However, literal `0` is almost always used instead which serves the same purpose.
 
-### Natural
+    (zero <- zero fib) :
+        0
 
-Natural numbers are a non-concrete type consisting of `zero` and `integer.positive`. In reality, natural numbers are the bases of all other numbers. By default natural numbers are limited to 64-bits, starting at 0 and going up to 2^64. Conversely "unnatural" numbers are all negative integers.
+Si more commonly written:
 
-### Integer
+    (0 <- 0 fib) :
+        0
 
-Integers are integral numbers, meaning they have no fractional part. The integer type itself is a non-concrete type consisting of three concrete types, the positive integers, the negative integers and zero, which we already covered. There are also two other non-concrete integer types, non-positive integers and non-negative integers. Below is table laying them out.
+The *integer* type itself is a non-concrete type composed of the three concrete types --positive integers, negative integers and zero. There are also two other non-concrete integer types, the non-positive integers and non-negative integers.
 
-    TYPE                   ABBREVIATIONS       COMPOSITION
-    integer                int,  Z             int+ | int- | zero
-    integer.positive       int+, Z+ 
-    integer.negative       int-, Z- 
-    integer.non-negative   int*, Z*            int+ | zero
-    integer.non-positive   int~, Z~            int- | zero
+Below is table listing all the integer types. To the left is the full canonical name of the type, followed by the common name and then aliases. The common name is what March typically uses in error messages and the like rather then the full name in order to keep messages concise. Notice also that common mathematical alias are provided, which should give mathematicians something to cheer about.
 
-On modern systems the default they range or an integer is -2^64 to +2^64.
+    TYPE                           COMMON NAME           ALIASES
+    number.integral                integer               z
+    number.integral.zero           zero                  0
+    number.integral.positive       natural               z+, int+, nat, n
+    number.integral.negative       unnatural             z-, int-, unt, u
+    number.integral.non-negative   ?                     z*, int*
+    number.integral.non-positive   ?                     z~, int~
 
-The notation in code is `integer` or `int` for short, with the concrete forms being `integer+` or `int+` and `integer-` or `int-`, respectively. The mathematical symbols can also be used which is `Z`, `Z+` and `Z-`.
+And here is a chart of their compositional structure:
 
+    number.integral                int- | zero | int+
+    number.integral.zero           (concrete)
+    number.integral.positive       (concrete)
+    number.integral.negative       (concrete)
+    number.integral.non-negative   zero | int+
+    number.integral.non-positive   int- | zero
 
 ### Rational
 
-Rational numbers, also called quotients, represent the ratio between two integers. This makes it possible to represent any computable number, by default, as large as 2^64 and as fractional as 1/2^64. Rational numbers come in two *concrete* subtypes, *positive* and *negative*. The full type signatures are `rational`, `rational.positive` and `rational.negative`, and can be abbreviated as `ratio`, `ratio+`, `ratio-` or using the concise mathematical notation `Q`, `Q+` and `Q-`.
+Rational numbers, also called quotients, represent the ratio between two integers. This makes it possible to represent any computable number, by default, as large as 2^64 and as fractional as 1/2^64. Rational numbers come in two concrete types, *positive rational* and *negative rational*. The common names are `ratio`, `ratio+`, `ratio-` or using the concise mathematical notation `Q`, `Q+` and `Q-`.
+
+In code rational numbers have a literal notation of `n/d` where n si the dividend and d is the divisor.
 
     (rational queer) (natural) :
         copy denominator numerator + abs
@@ -51,7 +63,7 @@ Rational numbers, also called quotients, represent the ratio between two integer
 
 ### Complex
 
-Complex number are composed of two numbers, calculated by <b>a + b<i>i</i></b>, where *i* is the square root of negative one. Shorthand for complex is simply `C`. Complex numbers are a compound types, which is to say they literally contain two numbers of other types. Complex numbers can be represented literally in the language using compact notation, e.g.
+Complex number are composed of two numbers, calculated by <b>a + b<i>i</i></b>, where *i* is the square root of negative one. Shorthand for complex is simply `C`. Complex numbers are a compound types, which is to say they literally contain two numbers of other types. Complex numbers can be represented literally in the language using a compact notation, e.g.
 
     2+3i
     -1+2i 
