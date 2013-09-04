@@ -1,6 +1,48 @@
-The language is strongly typed with a type inference system akin to Haskell's. However, because March also supports polymorphism the inference engine can not be as precise. Therefore types signatures are required for all words. The inference engine is primary used to check for errors and provide hints for IDEs.
+March is a strongly typed language with type inference akin to Haskell's. However, because March also supports polymorphism inference is less useful. Therefore types signatures are required for all words. The inference engine is primary used to check for type errors and provide hints for tools such as IDEs.
 
-March has three kinds of data types. *Concrete types* are primitive types and have models directly implemented in them host language (the language in which March is implemented). *Non-concrete types* are *compositions* of concrete types.
+March has three kinds of data types. *Concrete types* are primitive types that are directly implemented in them host language (the language in which March is implemented). *Non-concrete types* are grouped sets of mutually exclusive concrete types. And compositional types are types defined in March composed of other types.
+
+If you like me you prefer to get a quick overview of everything upfront, and then take in the details after word. So to that end here is rough cheetsheet of the all the main types.
+
+    TYPE                           COMMON NAME           ALIASES             CONSTRUCTION
+    number                         number                n                   real | float
+    number.integral                integer               z                   int- | zero | int+
+    number.integral.zero           zero                  0                   (concrete)
+    number.integral.positive       natural               z+, int+, nat, n    (concrete)
+    number.integral.negative       unnatural             z-, int-, unt, u    (concrete)
+    number.integral.non-negative   ?                     z*, int*            zero | int+
+    number.integral.non-positive   ?                     z~, int~            int- | zero
+    number.rational                quotient              q ratio             q+ | q0 | q-
+    number.rational.zero           quotient-zero         q0 
+    number.rational.positive       quotient+             q+ ratio+           
+    number.rational.negative       quotient-             q- ratio-
+    number.irrational              irrational            ir irrat
+    number.real                    real                  r                   ratio | irrat
+    number.floating-point          float                 f                   (concrete)
+    number.imaginary               imaginary             ix
+    number.complex                 complex               c
+
+    collection.set                 set
+    collection.list                list
+    collection.sequence            sequence
+    collection.range               range
+    collection.keymap              keymap
+    collection.dictionary          dictionary
+    collection.tree                tree
+    collection.matrix              matrix
+
+    boolean
+    boolean.true
+    boolean.false
+
+    name
+    symbol
+    text
+    blob
+    lambda
+
+    nil
+    null
 
 ## Numerical Types
 
@@ -42,22 +84,6 @@ The *integer* type itself is a non-concrete type composed of the three concrete 
 
 Below is table listing all the integer types. To the left is the full canonical name of the type, followed by the common name and then aliases. The common name is what March typically uses in error messages and the like rather then the full name in order to keep messages concise. Notice also that common mathematical alias are provided, which should give mathematicians something to cheer about.
 
-    TYPE                           COMMON NAME           ALIASES
-    number.integral                integer               z
-    number.integral.zero           zero                  0
-    number.integral.positive       natural               z+, int+, nat, n
-    number.integral.negative       unnatural             z-, int-, unt, u
-    number.integral.non-negative   ?                     z*, int*
-    number.integral.non-positive   ?                     z~, int~
-
-And here is a chart of their compositional structure:
-
-    number.integral                int- | zero | int+
-    number.integral.zero           (concrete)
-    number.integral.positive       (concrete)
-    number.integral.negative       (concrete)
-    number.integral.non-negative   zero | int+
-    number.integral.non-positive   int- | zero
 
 ### Rational Numbers
 
