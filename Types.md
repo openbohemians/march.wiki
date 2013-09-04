@@ -36,7 +36,7 @@ Conversely, the *negative integers* are the set of integral numbers produced by 
 
 Negative integers are represented in the same manner that positive integers are, having a range from -1 to -2^64. In code the formal name is `number.integer.negative` but is more commonly referred to as `unnatural` or `int-`.
 
-### Integers
+### Integer Compositions
 
 The *integer* type itself is a non-concrete type composed of the three concrete integer types: positive integers, negative integers and zero. There are also two other non-concrete integer types, the non-positive integers and non-negative integers.
 
@@ -59,11 +59,9 @@ And here is a chart of their compositional structure:
     number.integral.non-negative   zero | int+
     number.integral.non-positive   int- | zero
 
-### Rational
+### Rational Numbers
 
-Rational numbers, also called quotients, represent the ratio between two integers. This makes it possible to represent any computable number, by default, as large as 2^64 and as fractional as 1/2^64. Rational numbers come in two concrete types, *positive rational* and *negative rational*. The common names are `ratio`, `ratio+`, `ratio-` or using the concise mathematical notation `Q`, `Q+` and `Q-`.
-
-In code rational numbers have a literal notation of `n/d` where n si the dividend and d is the divisor.
+*Rational numbers*, also called *quotients*, represent the ratio between two integers. This makes it possible to represent any computable number. In code rational numbers have a literal notation of `n/d` where `n` is the dividend and `d` is the divisor.
 
     (rational queer) (natural) :
         copy denominator numerator + abs
@@ -71,7 +69,20 @@ In code rational numbers have a literal notation of `n/d` where n si the dividen
     1/2 queer  -> 3
     7/5 queer  -> 12
 
-### Complex
+Rational numbers come in two concrete types, *positive quotients* and *negative quotients*.
+
+#### Positive Quotients
+
+*Positive quotients* are the concrete data type...
+
+By default on 64-bit systems they can be as large as 2^64 and as fractional as 1/2^64. The common name are `ratio`, `ratio+`, `ratio-` or using the concise mathematical notation `Q`, `Q+` and `Q-`.
+
+#### Negative Quotients
+
+...
+
+### Complex Numbers
+
 
 Complex number are composed of two numbers, calculated by <b>a + b<i>i</i></b>, where *i* is the square root of negative one. Shorthand for complex is simply `C`. Complex numbers are a compound types, which is to say they literally contain two numbers of other types. Complex numbers can be represented literally in the language using a compact notation, e.g.
 
