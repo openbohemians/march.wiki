@@ -10,9 +10,9 @@ We could call this the identity monad since all it does is call the function tha
 
 Boring! Now something a little more interesting, the *maybe monad*
 
-```lisp
+```scheme
     (any maybe) (monad) :
-         null? if  ; is a null?
+         null? if
              (a) monad
          else
              (yield) monad
@@ -23,26 +23,28 @@ Boring! Now something a little more interesting, the *maybe monad*
 
 ### State Monad
 
-For example for a list type the `state-func` is `(push)`.
+For example for a list type the `state-func` is `(cons)`.
 
-  ;
-  ;     4 [] state sqrt  -> (4 [2])
-  ;
+```scheme
   (any any state) (monad) :
       (v s) var
       monad
           v yield
-          v s type state-func call
+          s v type state-func call
 
+    4 [] state sqrt  -> (4 [2])
+```
 
-###
+### Silly Example
 
-    (dual) ^ monad :
-        2 yield
+    (bi) (monad) :
+        (2 yield) monad
 
-    3 dual +  -> 5
-    3 dual *  -> 6
-    3 dual ^  -> 9
+    3 bi +  -> 5
+    3 bi *  -> 6
+    3 bi ^  -> 9
+
+    [] bi cons -> [2]
 
 
 ### Debug Monad
