@@ -22,17 +22,6 @@ Rational numbers represent the ratio between a two whole numbers. This makes it 
 
 Complex number are composed of two number, calculated by <b>a + b<i>i</i></b>, where *i* is the square root of negative one. Both a and b can be any of the above types of numbers.
 
-## Symbolic Types
-
-### Character
-
-A character represents a single code-point of an encoding. For example, UTF-8 is a variable-width encoding that can represent every character in the Unicode character set. Its first 8-bit code-points correspond to traditional ASCII encoding.
-
-### Symbol
-
-A symbol is simply an alphanumeric name. Symbols are represented very concisely as 64-bit numbers.
-
-
 ## Collection Types
 
 ### Lists
@@ -47,13 +36,17 @@ Sets are like lists but they cannot contain duplicate elements. Duplicates are d
 
 Sequences represent an on going stream of values. They can be worked with in almost the exact manner as lists, but they do not have a specific set of elements. Rather the elements are generated. Sequences utilize the `succ` and `pred` functions (short for successor and predecessor, respectively) to determine their iterative values. They are implemented lazily, so they can be worked with without inducing infinite processing. Ranges are a subtype of Sequences that have defined sentinels. Whereas Sequences can go on forever, Ranges have these bounds which they cannot go beyond.
 
-### Trees & Graphs
+### Trees
 
-Trees are a branching data structure composed of nodes. Nodes contain a value and pointers to one or more other nodes. Nodes can also point back up the branching chain to form graphs, as well as doubly-linked lists and graphs.
+Trees are a branching data structure composed of nodes. Nodes contain a value and pointers to one or more other nodes. Nodes with only one value and one link form *linked lists*. (Can we call them *vines*? ^_^)
+Nodes can also point backward, at prior nodes along the same branch, to form *graphs*. 
 
-### Maps
+### Dictionaries
 
-Generally called *hash tables* in other languages, maps are kind of like functions. In fact, it is not a far stretch to say maps are to functions as lists are to sequences. Maps are basically *lookup tables*. Given a key they will return a value that is associated with that key.
+Dictionaries are kind of like functions. In fact, it is not a far stretch to say dictionaries are to functions as lists are to sequences. Dictionaries can be thought of as two-column lookup tables. Given a key they will return a value that is associated with that key.
+
+    [['a 1] ['b 2]] dict
+    'a lookup  -> 1
 
 ### Matrices
 
@@ -71,13 +64,28 @@ Matrices can be created syntactically by nesting lists and then casting them to 
 
     [ [ 1 2 3 ] [ 4 5 6 ] [ 7 8 9 ] ] matrix
 
+
+## Other Types
+
+### Name
+
+A name is simply an alphanumeric string of characters. In that sense it is much like a string, but name are represented very concisely as 64-bit numbers. Names are particularly useful for defining words and variables.
+
+### Symbol (or Character?)
+
+A symbol is a code-point of an encoding. For example, UTF-8 is a variable-width encoding that can represent every symbol in the Unicode character set. Its first 7-bit code-points correspond to traditional ASCII. Other languages refer to this type as *character* or *char*. (TODO: Should we also?)
+
 ### Text
 
-Text, generally known as *strings* in other languages, provide a way to represent what people type. You know, like the stuff you are reading right now. They are easily created using double-quotes.
+Text, generally known as *strings* in other languages, provides a way to represent what people type. You know, like the stuff you are reading right now. They are easily created using double-quotes.
 
     "Hello World"
 
-We are debating if texts should be a subtype of List, i.e. a list of characters. Or if they should have their own representation that simply shares many of the same behaviors. In either case strings also have an assigned encoding, such as `utf-8` the default.
+TODO: We are debating if texts should be a subtype of List, i.e. a list of symbols. Or if they should have their own representation that simply shares many of the same behaviors. In either case strings also have an assigned encoding, such as `utf-8` the default.
+
+### Blob
+
+A blob is simply a raw window to memory. In some ways it can be thought of as a list of bits, or a list of bytes. It is not a list however and supports randomly access.
 
 ### Lambdas
 
