@@ -1,34 +1,44 @@
-The language is strongly typed with a type inference system akin to Haskell's. Usually the types can be inferred but they can, and sometimes must, be specified.
+The language is strongly typed with a type inference system akin to Haskell's. However, because March also supports polymorphism the inference engine can not be as precise. Therefore types signatures are required for all words. The inference engine is primary used to check for errors and provide hints for IDEs.
+
+March has two kinds of data types. *Concrete types* are primitive types and have models that are directly implemented in them host language (the language in which March is implemented). *Non-concrete types* are *compositions* of other types.
 
 ## Numerical Types
 
-March represents numbers in a unique fashion. Numbers are modeled by concrete numeric types which differ in their internal representation or are mutually exclusive according to their coverage. For example, integers are represented by three different concrete types, *positive integers*, *negative integers* and *zero*.
+March represents numbers in a rather unique way. It begins with the natural numbers and extrapolates all the the the other numerical types from them (with the exception of floating point numbers). All numeric types have upper and lower bounds determined by the natural word size of the computer architecture, but these limits can be increased to any size necessary to support precision mathematics.
 
-All numeric types have upper and lower bounds determined by the natural word size of the computer architecture, but these limits can be increased to any size necessary to support precision mathematics.
+Note that type names are not case-sensitive. So, for example, `Int` and `int` would mean the same thing.
 
-Note that type names are not case-sensitive. So, for example, `Z` and `z` would mean the same thing.
-
-### Integral
+### Integral Numbers
 
 *Integral numbers* are numbers that have no fractional part. They are commonly called *integers*. Unlike other programming languages integers in March are not a single data type. Rather, they come in a three concrete types and four non-concrete compositional types.
 
-*Natural numbers* are the set of integral numbers with which we count, hence they are sometimes called the counting numbers. Starting at one, natural numbers proceed upward in an orderly fashion adding an additional one in natural succession, e.g. 1, 2, 3, &c. Natural numbers along with zero, are basis for all other numbers. (Note. Modern definitions include zero as part of the natural numbers, but for our purposes it is best to use the old ways and leave it out.) 
+#### Zero
 
-Conversely, the *unnatural numbers* are the set of all natural numbers subtracted from zero, i.e. -1, -2, -3, &c.
-
-In March, both natural and unnatural numbers are concrete types. On 64-bit systems they are represented by a full 64-bit word, and thus can range from 1 to 2^64, and -1 to -2^64, respectively. In code they are represented with the word `natural` or `nat`, and `unnatural` or `unt`, which are aliases for `number.integer.positive` and `number.integer.negative` (see below).
-
-*Zero* is also a concrete type which simply represents the number `0`. It's notation in code is `zero`. However, literal `0` is almost always used instead which serves the same purpose.
+*Zero* is a concrete data type which simply represents the number `0`. The type is referred to in code as `zero`. However, literal `0` is almost always used instead which serves the same purpose.
 
     (zero <- zero fib) :
         0
 
-Si more commonly written:
+Is more commonly written:
 
     (0 <- 0 fib) :
         0
 
-The *integer* type itself is a non-concrete type composed of the three concrete types --positive integers, negative integers and zero. There are also two other non-concrete integer types, the non-positive integers and non-negative integers.
+#### Positive Integers
+
+The *positive integers* are the set of integral numbers we use to count, hence they are sometimes called the counting numbers. Starting at one, they proceed upward in an orderly fashion adding one in natural succession, e.g. 1, 2, 3, &c. For this reason they are also called the *natural numbers*. It's an apropos name since natural numbers, including zero, are the basis for all other numbers. (Note. Modern definitions include zero as part of the natural numbers, but for our purposes it is best to use the old ways and leave it out.) 
+
+In March, the positive integers are a concrete type. On 64-bit systems they are represented by default by a full 64-bit word, and thus can range from 1 to 2^64. In code their full name is `number.integer.positive`, but more commonly referred to as `natural or `int+`.
+
+### Negative Integers
+
+Conversely, the *negative integers* are the set of integral numbers produced by subtracting each positive integer from zero, i.e. -1, -2, -3, &c. In contrast to the natural numbers, we can also call these *unnatural numbers*. 
+
+Negative integers are represented in the same manner that positive integers are, having a range from -1 to -2^64. In code the formal name is `number.integer.negative` but is more commonly referred to as `unnatural` or `int-`.
+
+### Integers
+
+The *integer* type itself is a non-concrete type composed of the three concrete integer types: positive integers, negative integers and zero. There are also two other non-concrete integer types, the non-positive integers and non-negative integers.
 
 Below is table listing all the integer types. To the left is the full canonical name of the type, followed by the common name and then aliases. The common name is what March typically uses in error messages and the like rather then the full name in order to keep messages concise. Notice also that common mathematical alias are provided, which should give mathematicians something to cheer about.
 
