@@ -1,5 +1,7 @@
 Monadic words do not do anything on their own. They just sit there waiting for some other word to act upon them. When that happens the monadic word is going to determine how that word gets applied.
 
+## Examples
+
 Let's look at the simplest of monadic words. We can call the *identity monad* since it does nothing whatsoever.
 We could call this the identity monad since all it does is call the function that called it.
 
@@ -10,7 +12,6 @@ We could call this the identity monad since all it does is call the function tha
 
 Boring! Now something a little more interesting, the *maybe monad*
 
-```scheme
     (any maybe) (monad) :
          null? if
              (a) monad
@@ -19,23 +20,23 @@ Boring! Now something a little more interesting, the *maybe monad*
 
     9 maybe sqrt      -> (3)
     null maybe sqrt   -> (null)
-```
 
-### State Monad
+
+#### State Monad
 
 For example for a list type the `state-func` is `(cons)`.
 
-```scheme
-  (any any state) (monad) :
-      (v s) var
-      monad
-          v yield
-          s v type state-func call
+
+    (any any state) (monad) :
+        (v s) var
+        monad
+            v yield
+            s v type state-func call
 
     4 [] state sqrt  -> (4 [2])
-```
 
-### Silly Example
+
+#### Silly Example
 
     (bi) (monad) :
         (2 yield) monad
@@ -47,15 +48,16 @@ For example for a list type the `state-func` is `(cons)`.
     [] bi cons -> [2]
 
 
-### Debug Monad
+#### Debug Monad
 
-    (!) (str \) :
-      (yield) inspect " called." +
-      yield
+    (!) (monad) :
+      (str yld) monad
+        inspect yield " called." +
+        yield
 
     9 ! sqrt  -> "sqrt called" 3
 
-Composition ?
+### Composition of Monads
 
 
 
