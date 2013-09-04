@@ -1,8 +1,8 @@
 March is a strongly typed language with type inference akin to Haskell's. However, because March also supports polymorphism inference is less useful. Therefore types signatures are required for all words. The inference engine is primary used to check for type errors and provide hints for tools such as IDEs.
 
-March has three kinds of data types. *Concrete types* are primitive types that are directly implemented in them host language (the language in which March is implemented). *Non-concrete types* are grouped sets of mutually exclusive concrete types. And compositional types are types defined in March composed of other types.
+In March, many types that are primitive types in other languages, are instead non-primitive types constructed from mutually exclusive primitive subtypes. These primitive subtypes are called *concrete types* because they are directly implemented in the host language (the language in which March is implemented). Where as *non-concrete types* are the mutually exclusive constructions. *Compositional types* in contrast are simply types defined in March composed of any variety of other types. Some languages refer to these as *records* or *structs*.
 
-If you like me you prefer to get a quick overview of everything upfront, and then take in the details after word. So to that end here is rough cheetsheet of the all the main types.
+If you are like me, you prefer to get a quick overview of everything upfront, and then take in the details afterward. So to that end, here is rough cheat-sheet of the all the core language types.
 
     TYPE                           COMMON NAME           ALIASES             CONSTRUCTION
     number                         number                n                   real | float
@@ -26,8 +26,8 @@ If you like me you prefer to get a quick overview of everything upfront, and the
     collection.list                list
     collection.sequence            sequence
     collection.range               range
-    collection.keymap              keymap
-    collection.dictionary          dictionary
+    collection.mapping             mapping               map
+    collection.dictionary          dictionary            dict
     collection.tree                tree
     collection.matrix              matrix
 
