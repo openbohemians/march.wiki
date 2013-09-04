@@ -4,45 +4,48 @@ In March, many types that are primitive types in other languages, are instead no
 
 If you are like me, you prefer to get a quick overview of everything upfront, and then take in the details afterward. So to that end, here is rough cheat-sheet of the all the core language types.
 
-    TYPE                           COMMON NAME           ALIASES             CONSTRUCTION
-    number                         number                n                   real | float
-    number.integral                integer               z                   int- | zero | int+
-    number.integral.zero           zero                  0                   (concrete)
-    number.integral.positive       natural               z+, int+, nat, n    (concrete)
-    number.integral.negative       unnatural             z-, int-, unt, u    (concrete)
-    number.integral.non-negative   ?                     z*, int*            zero | int+
-    number.integral.non-positive   ?                     z~, int~            int- | zero
-    number.rational                quotient              q ratio             q+ | q0 | q-
-    number.rational.zero           quotient-zero         q0 
-    number.rational.positive       quotient+             q+ ratio+           
-    number.rational.negative       quotient-             q- ratio-
-    number.irrational              irrational            ir irrat
-    number.real                    real                  r                   ratio | irrat
-    number.floating-point          float                 f                   (concrete)
-    number.imaginary               imaginary             ix
-    number.complex                 complex               c
+    TYPE       SHORT ALIASES        LONG ALIASES                      CONSTRUCTION
 
-    collection.set                 set
-    collection.list                list
-    collection.sequence            sequence
-    collection.range               range
-    collection.mapping             mapping               map
-    collection.dictionary          dictionary            dict
-    collection.tree                tree
-    collection.matrix              matrix
+    num        r                    number, real                      quo  | float
+    int        z                    integer                           int- | zero | int+
+    zero       0                    zero-integral             
+    int+       z+, nat, n           positive-integer          
+    int-       z-, unt, u           negative-integer          
+    int*       z*                   non-negative-integer              zero | int+
+    int~       z~                   non-positive-integer              int- | zero
+    quo,       q                    quotient, ratio
+    quo0       q0, ratio0           zero-quotient, zero-ratio
+    quo+       q+, ratio+           positive-quotient, "-ratio
+    quo-       q-  ratio-           negative-quotient, "-ratio
+    quo*       q*, ratio*           non-negative-quotient, "-ratio    quo0 | quo+
+    quo~       q~, ratio~           non-positive-quotient, "-ratio    quo- | quo0
+    float      fp                   floating-point
+    complex    c                    complex
+    imaginary  ix                   imaginary
+    money      m, $                 currency
 
-    boolean
-    boolean.true
-    boolean.false
+    set        s
+    list       l
+    seq                             sequence 
+    rng                             range
+    map                             mapping
+    dict       d                    dictionary
+    tree       tr                   tree
+    matrix     x                    matrix
+
+    bool       b                    boolean
+    true       t
+    false      f
 
     name
-    symbol
-    text
+    sym                             symbol
+    txt                             text
     blob
-    lambda
+    lambda     \
 
     nil
     null
+
 
 ## Numerical Types
 
