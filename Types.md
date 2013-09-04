@@ -2,25 +2,39 @@ The language is strongly typed with a type inference system akin to Haskell's. U
 
 ## Numerical Types
 
-### Whole Numbers
+### Natural
 
-Whole numbers are the bases of all other numbers. By default whole numbers are limited to 64-bits, starting at 0 and going up to 2^64. But this limit can be increased to any size to support precision mathematics. This same precision mechanism effects all numbers.
+Natural numbers are the bases of all other numbers. By default natural numbers are limited to 64-bits, starting at 0 and going up to 2^64. But this limit can be increased to any size to support precision mathematics. This same precision mechanism effects all numbers.
 
-### Integers
+### Integer
 
-Integers are just like whole numbers except they can be negative or positive. By default they range from -2^63 to +2^63.
-
-### Floats
-
-[Floating point numbers](http://en.wikipedia.org/wiki/Floating_point) are used to represent an approximation of a real number and like integers can be positive or negative.
+Integers are just like natural numbers except they can be negative or positive. By default they range from -2^63 to +2^63.
 
 ### Rational
 
-Rational numbers represent the ratio between a two whole numbers. This makes it possible to represent any real number, by default, as large as 2^64 and as small as 1/2^64.
+Rational numbers, also called quotients, represent the ratio between a two integers. This makes it possible to represent any computable number, by default, as large as 2^64 and as small as 1/2^64. Rational numbers come in two *concrete* subtypes, *positive* and *negative*. The full type signatures are `rational`, `rational.positive` and `rational.negative`, but can be abbreviated as `ratio`, `ratio+`, `ratio-` or using the concise mathematical notation `Q`, `Q+` and `Q-`. (Note, the language is not case-sensitive, so `q` works just as well.)
+
+    (rational queer) (natural) :
+        copy denominator numerator + abs
+
+    1/2 queer  -> 3
+    7/5 queer  -> 12
 
 ### Complex
 
-Complex number are composed of two number, calculated by <b>a + b<i>i</i></b>, where *i* is the square root of negative one. Both a and b can be any of the above types of numbers.
+Complex number are composed of two numbers, calculated by <b>a + b<i>i</i></b>, where *i* is the square root of negative one. Shorthand for complex is simply `C`. Complex numbers are a compound types, which is to say they literally contain two numbers of other types. Complex numbers can be represented literally in the language using compact notation, e.g.
+
+    2+3i
+    -1+2i 
+    1.5+2.3i
+    1/2+10/5i
+
+By compact we mean that no spaces can be present.
+
+### Floating Point
+
+[Floating point numbers](http://en.wikipedia.org/wiki/Floating_point) are used to represent an approximation of a real number. Like integers they have two concrete subtypes, `float.positive` and `float.negative`. Shorthands are `float`, `float+` and `float-`, as well as `F`, `F+` and `F-`.
+
 
 ## Collection Types
 
