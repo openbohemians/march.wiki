@@ -63,7 +63,33 @@ Also notice the `(n n -- n)` portion of Forth's definition. It describes what th
 
 And so without further ado, here is the definition in March:
 
-    (n n avg) (n) (+ 2 /) define
+    ( n n avg -- n ) (+ 2 /) def
+
+Notice we still use `--`. This is a special immediate mode word that means *finish the current build stack and start a new one*. So the above is actually the same as writing:
+
+HAVE TO DECIDE BETWEEN THIS:
+
+    avg. (n n -- n) (+ 2 /) word
+
+OR THIS
+
+    (n n avg) (n) (+ 2 /) word
+
+OR THIS:
+
+    : avg [n n -- n] [+ 2 /] ;
+
+    # avg [n n -- n] [+ 2 /] word
+
+    # avg (n n) (n) :
+        + 2 /
+
+    (4 => y)
+    [y] -> [4]
+
+For example:
+
+  (2 2 + -- 4) assert
 
 As you can see we have three blocks, one for the input parameters, one for the output parameters and one for the definition itself. All three of these are passed to a function called `define`. How each block is interpreted is under the discretion of the `define` function. The first two blocks are what we call *stack images*. They are model of what we expect to find on the stack before and after the execution. In our images we use the letter `n`. This is a shorthand notation for `num` or `number` (all three mean the same thing), and it refers to a *type definition*. March uses this type definition to decide if an item on the stack is a match.
 
