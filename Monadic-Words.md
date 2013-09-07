@@ -7,14 +7,14 @@ Monadic words do not do anything on their own. They just sit there waiting for s
 Let's look at the simplest of monadic words. We can call the *identity monad* since it does nothing whatsoever.
 We could call this the identity monad since all it does is call the function that called it.
 
-    (id) (monad) :
+    id: (monad) ;
         (yield) monad
 
     2 2 id +  -> 4
 
 Boring! Now something a little more interesting, the *maybe monad*
 
-    (any maybe) (monad) :
+    maybe: (any -- monad) ;
          null? if
              (a) monad
          else
@@ -29,7 +29,7 @@ Boring! Now something a little more interesting, the *maybe monad*
 For example for a list type the `state-func` is `(cons)`.
 
 
-    (any any state) (monad) :
+    state: (any any -- monad) ;
         (v s) var
         monad
             v yield
@@ -40,7 +40,7 @@ For example for a list type the `state-func` is `(cons)`.
 
 #### Silly Example
 
-    (bi) (monad) :
+    bi: (monad) ;
         (2 yield) monad
 
     3 bi +  -> 5
@@ -52,7 +52,7 @@ For example for a list type the `state-func` is `(cons)`.
 
 #### Debug Monad
 
-    (!) (monad) :
+    !: (monad) ;
       (str yld) monad
         inspect yield " called." +
         yield
