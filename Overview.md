@@ -1,4 +1,4 @@
-# Overview
+# Quick Overview of March
 
 ## Origins
 
@@ -12,7 +12,7 @@ March, unlike Forth, is a strongly typed language. Types are represented in that
 
 Labels are simply alphanumeric names. They are like text strings, and can often be used interchangeably with them. Labels can be represented in code by appending a `:` to the end of a word. For example, `age:`, `x:`, `long-way-around:` would all be labels. Labels are used in a program when things need to be named. Since it only takes a single punctuation mark to designate a label, they are cleaner and more convenient that text strings.
 
-### Text
+### Texts
 
 Texts, or text strings, are encoded blobs of data representing textual letters and other symbols --just like the text you are presently reading. By default text strings are encoded in UTF-8 Unicode. Texts can be designated in encode by encapsulating the letters and symbols in double-quotes.
 
@@ -31,11 +31,7 @@ March supports lists in similar fashion to many other functional programming lan
 March barrows a concept from the excellent language [Rebol](), called blocks. Blocks simply are an unevaluated ordered collection of words. It is generally up to the word that accepts a block as a parameter to decide what to do with them. Blocks can be easily transformed into lists, texts and executable code, etc. Blocks are represented in code by wrapping the words in contains in parentheses.
 For example, to convert a block to list:
 
-TODO: Hmmm... exactly how it the type specified here?
-
     (this is a block) label list  -> [this: is: a: block:]
-
-
 
 
 ## Word Definitions
@@ -45,7 +41,7 @@ In March, like Forth, functions are called *words* and they are organized into *
     avg: (n n -- n) ;
         + 2 /
 
-In our example, `avg:` is the name of the word represented as a label; `(n n -- n)` is a block that represents the *type signature* of the word; and `+ 2 /` is the implementation of the word. The `;` word is a convenient alias for *define-word*.
+In our example, `avg:` is the name of the word; `(n n -- n)` is a block that represents the *type signature* of the word; and `+ 2 /` is the implementation of the word. The `;` word is a convenient alias for `define-word`.
 
 
 ## Context
@@ -54,9 +50,30 @@ In our example, `avg:` is the name of the word represented as a label; `(n n -- 
 
     math: use
     pi  -> 3.1415...
-    context.drop
 
-## Flow Control (Loops)
+
+## Conditions
+
+Writing an *if-condition* is pretty standard fare in March. The only difference is that the `if` word comes at the end of the statement and not the beginning.
+
+    true ifso
+      "It does this!"
+
+Else conditions work just like if-conditions but execute their code block if the condition is false rather than true.
+
+    false else-then
+      "It does this!"
+
+You might wonder how else
+
+    a if
+      ...
+    b if
+      ...
+    else-then
+      ...
+
+## Iteration
 
 Do yourself a favor and hold to your chair, because you might not believe it when we tell you March has resurrected the *goto* statement. Yep.... You can get back up now ;) It's really not what it seems. It's only used to create localized control flow. For example, here is a really bad blackjack strategy.
 
@@ -64,7 +81,7 @@ Do yourself a favor and hold to your chair, because you might not believe it whe
       16 > break?
       deal +
       hitme: goto
-    > 21 bust
+    21 > bust
     call
 
 In truth the goto statement is the basis of all loops. In machine code the operator is called `jump`. So it's not really a big deal that it is possible to do the same in March. Remember, March, like Forth, is both high-level and a low-language. Regardless, more often than not other iterative constructs are more convenient. For instance the above can be more easily written as:
@@ -92,7 +109,7 @@ Notice the little *i* produced the index. As you can see indicies in March start
                     [e1 e2 e3] ea
                         [i ii iii iv v]
 
-Now if you are crazy enough to create a nest of loops five deep like this, well, you might want to rethink things a bit. Nonetheless are you can see March is just using Roman numerals for the indicies and you can keep on nesting til your heart's content.
+Now if you are brave enough to create a nest of loops five deep like this, well, you might want to rethink things a bit. Nonetheless, as you can see March is just using Roman numerals for the indicies and you can keep on nesting til your heart's content.
 
 
 ## Signals
