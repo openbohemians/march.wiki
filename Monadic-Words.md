@@ -1,3 +1,5 @@
+NOTE: This is mxing two concepts, Moands with Hight-Order Functions. Need to straighten it out.
+
 Monadic words do not do anything on their own. They just sit there waiting for some other word to act upon them. When that happens the monadic word is going to determine how that word gets applied.
 
 ## Examples
