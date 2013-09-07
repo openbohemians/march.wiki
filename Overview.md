@@ -26,6 +26,32 @@ Strictly speaking March has a larger set of number types then most languages, bu
 
 March supports lists in similar fashion to many other functional programming languages. However March lists are implemented as [balanced search trees](). This makes them suitable for use cases where other languages would have to resort to using arrays or tuples. By implementing lists in this way, March allows the programmer to focus on the problem at hand rather than worry about which serial data structure to use.
 
+### Sets
+
+March support sets, which are very similar to list, but they can not contain duplicate values.
+
+    { "a" "b" "c" }
+
+Sets do not have to be defined as a fixed set of values. Rather, they can be defined by a formula for generating the next value from the previous value. These type of sets are called *sequences*.
+
+TODO: Notation is still not worked out for this.
+
+    { - 2 | 0 | + 2 }   ; even numbers
+
+They can also define *ranges*. Ranges are the same as sequences but they have definite terminating sentinels.
+
+TODO: Notation is still not worked out for this.
+
+    { >= -10 - 2 | 0 | + 2 =< 10 }
+
+There is a short hand for simple ranges, `1 3 range` or `1 3 exrange`.  (WHAT ABOUT `..` and `...`?)
+
+## Maps
+
+Maps are what are known as *hash tables* or *dictionaries*. To avoid confusion with March's word dictionaries, we use the third acceptable term *maps*. Maps are simply a collection of associations, mapping a key to a value.
+
+    { a: 1  b: 2  c: 3 }
+
 ### Blocks
 
 March barrows a concept from the excellent language [Rebol](), called blocks. Blocks simply are an unevaluated ordered collection of words. It is generally up to the word that accepts a block as a parameter to decide what to do with them. Blocks can be easily transformed into lists, texts and executable code, etc. Blocks are represented in code by wrapping the words in contains in parentheses.
