@@ -63,40 +63,21 @@ And so without further ado, here is the definition in March:
 
     avg: (n n -- n) (+ 2 /) ;
 
-    avg: (n n : n) ;
-      + 2 /
-
 Perhaps unsurprisingly there isn't a great deal of difference from the original Forth. The most notable change is the lack of the initial `:`. This is no longer needed, since we no longer have to differentiate between interpretation and compile modes. Another distinction are the braces around the implementation code. These are needed to treat the code as a block. Also notice we still use `--`. This just serves as a marker to tell define where the input arguments end and the output arguments begin. Instead of `--` we can use `->` if we like, which, in this age of functional programming, will probably be the preferred choice.
-
-    avg: (n n -- n) (+ 2 /) define
-
-    avg (n n -- n) (+ 2 /) word
-
-    avg (n n -> n) :
-        + 2 /
-
-    (4 => y)
-    [y] -> [4]
-
 
 As you can see we have three blocks, one for the input parameters, one for the output parameters and one for the definition itself. All three of these are passed to a function called `define`. How each block is interpreted is under the discretion of the `define` function. The first two blocks are what we call *stack images*. They are model of what we expect to find on the stack before and after the execution. In our images we use the letter `n`. This is a shorthand notation for `num` or `number` (all three mean the same thing), and it refers to a *type definition*. March uses this type definition to decide if an item on the stack is a match.
 
 This brings us to the last block which defines what the word actually does. The `define` function sees that it is a block and treats it as a `lambda`. Lambda is just another term for anonymous function, that is to say, a function without a name. We could have passed a lambda ourselves like so:
 
-    (n n avg) (n) \(+ 2 /) define
+    avg: (n n -- n) (+ 2 /) y define
 
-The `\` tell March to create a lambda, as opposed to an non-specific block. (Ideally we could use a real &lambda; sign instead of the backslash, but `\` is the closest symbol we have on our *crappy old keyboards*.)
+The the `y` word tells March to create a lambda, as opposed to an non-specific block. (Ideally we could use a real &lambda; sign instead of `y`, but `y` is the closest symbol we have on our *crappy old keyboards*. Notice a `y` is an upside down &lambda;.)
 
 Thanks to blocks and lambdas we can define words in the same fashion as we call any other word. Thus we get all the same control, but with special interpret vs. compile state machine.
 
 We are not quite done here though. March also provides a few other conveniences. First March supports *indented block notation*. This allows a word that takes a block as it's last parameter to get that block from an indented block before the word call, and without the necessity of parentheses. So we can also write:
 
-    (n n avg) (n) define
+    avg: (n n -- n) ;
         + 2 /
 
-Finally March aliases `define` as `:`, a clear homage to its Forth roots.
-
-    (n n avg) (n) :
-        + 2 /
-
-This is how we typically write definitions in March programs. 
+This is how we typically write word definitions in March programs.
