@@ -58,28 +58,43 @@ In our example, `avg:` is the name of the word represented as a label; `(n n -- 
 
 ## Flow Control (Loops)
 
-Do yourself a favor and hold to your chair, because you might believe it when we tell you March has resurrected the goto statement. Yep, you can get back up now ;) It's really not what it seems. It's only used to.
+Do yourself a favor and hold to your chair, because you might not believe it when we tell you March has resurrected the *goto* statement. Yep.... You can get back up now ;) It's really not what it seems. It's only used to create localized control flow. For example, here is a really bad blackjack strategy.
 
-    here: do
-      2 +
-      20 > break?
-      10 > ifso
-        here: goto
-      1 +
-      here: goto
+    hitme: do
+      16 > break?
+      deal +
+      hitme: goto
+    > 21 bust
+    call
 
-In truth the goto statement is the basis of all loops. In machine code the operator is called `jump`. So it's not really big deal that it is possible to do the same in March. More often than not however other iterative constructs are more convenient. For instance the above can be more easily written as:
+In truth the goto statement is the basis of all loops. In machine code the operator is called `jump`. So it's not really a big deal that it is possible to do the same in March. Remember, March, like Forth, is both high-level and a low-language. Regardless, more often than not other iterative constructs are more convenient. For instance the above can be more easily written as:
 
-    true while
-      2 +
-      20 > break?
-      10 > ifso
-        next
-      1 +
+    17 < while
+      deal +
+    21 > bust
+    call
+
+Even more frequently loops occur as iterations over lists and sequences.
+
+    [1 2 3] 0 (+) acc  => 6
+    [1 2 3] (1 +) map  => [2 3 4]
+
+One of the nicest thing about all March iterators is that index are implicitly provided.
+
+    [a: b: c:] (i) map  => 1 2 3
+
+Notice the little *i* produced the index. As you can see indicies in March start with 1, not 0. What happens if we have nested loops?
+
+    [a1 a2 a3] ea
+        [b1 b2 b3] ea
+            [c1 c2 c3] ea
+                [d1 d2 d3] ea
+                    [e1 e2 e3] ea
+                        [i ii iii iv v]
+
+Now if you are crazy enough to create a nest of loops five deep like this, well, you might want to rethink things a bit. Nonetheless are you can see March is just using Roman numerals for the indicies and you can keep on nesting til your heart's content.
 
 
-
-    
 ## Signals
 
 March is also a *reactive* programming language. It can bind the execution of words to events in the outside world. For example, lets say that we simply want the computer to output `Hello World!` every time the main mouse button is clicked. We could implement this as follows.
