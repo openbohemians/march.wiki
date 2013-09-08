@@ -80,9 +80,13 @@ In all of example we defined *successive* sequences. It is possible to define *p
 
 ### Maps
 
-Maps are what are known as *hash tables* or *dictionaries*. To avoid confusion with March's word dictionaries, we use the third acceptable term *maps*. Maps are simply a collection of associations, mapping a key to a value.
+TODO: Maybe it is okay to call these Dictionaries anyway?
 
-    (a: 1 b: 2 c: 3) map
+Maps are what are known as *hash tables* or *dictionaries*. To avoid confusion with March's word dictionaries, we use the third acceptable term *maps*. Maps are simply a collection of associations, mapping a key to a value. March has two kinds of maps, a *key map* and a *hash map*. Key maps can only use labels for its keys, where as a hash map can use any value.
+
+    (a: 1 b: 2 c: 3) key-map
+
+
 
 ### Blocks
 
