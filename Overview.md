@@ -8,21 +8,21 @@ March Forth is a programming language in the heritage of Forth.
 
 March, unlike Forth, is a strongly typed language. Types are represented in that language much the same way words are (see Word Definitions below).
 
-### Labels
+#### Labels
 
 Labels are simply alphanumeric names. They are like text strings, and can often be used interchangeably with them. Labels can be represented in code by appending a `:` to the end of a word. For example, `age:`, `x:`, `long-way-around:` would all be labels. Labels are used in a program when things need to be named. Since it only takes a single punctuation mark to designate a label, they are cleaner and more convenient that text strings.
 
-### Texts
+#### Texts
 
 Texts, or text strings, are encoded blobs of data representing textual letters and other symbols --just like the text you are presently reading. By default text strings are encoded in UTF-8 Unicode. Texts can be designated in encode by encapsulating the letters and symbols in double-quotes.
 
     "Hello World" say
 
-### Numbers
+#### Numbers
 
 Strictly speaking March has a larger set of number types then most languages, but for basic usage it is enough to understand that March supports integers, quotients and floating-point numbers. With the math package (TODO: dictionary?), March also provides support for imaginary, complex and irrational numbers.
 
-### Lists
+#### Lists
 
 March supports lists like many other functional programming languages. However March lists are implemented as [balanced search trees](). This makes them suitable for use cases where other languages would have to resort to using arrays or tuples. By implementing lists in this way, March allows the programmer to focus on the problem at hand rather than worry about which serial data structure to use.
 
@@ -36,7 +36,7 @@ But more conveniently a literal notation can be written using `[ ... ]` brackets
 
 List comprehensions ...
 
-### Sets
+#### Sets
 
 Sets are similar to list, but they can not contain duplicate values. Set are also implemented differently using ... to optimize their performance. Sets can be created from blocks using the `set` word.
 
@@ -78,7 +78,7 @@ Like inferred sequences there is also shorthand for simple ranges, `{1 .. 3}` or
 
 In all of example we defined *successive* sequences. It is possible to define *predecessive* sequences as will allowing reverse iterations. In fact, in most of the cases above March could automatically infer the predecessor function. But we will leave this for a more in-depth treatment of the subject.
 
-### Maps
+#### Maps
 
 TODO: Maybe it is okay to call these Dictionaries anyway?
 
@@ -88,7 +88,7 @@ Maps are what are known as *hash tables* or *dictionaries*. To avoid confusion w
 
 
 
-### Blocks
+#### Blocks
 
 March barrows a concept from the excellent language [Rebol](), called blocks. Blocks simply are an unevaluated ordered collection of words. It is generally up to the word that accepts a block as a parameter to decide what to do with them. Blocks can be easily transformed into lists, texts and executable code, etc. Blocks are represented in code by wrapping the words in contains in parentheses.
 For example, to convert a block to list:
@@ -96,17 +96,18 @@ For example, to convert a block to list:
     (this is a block) label list  -> [this: is: a: block:]
 
 
-## Word Definitions
+## WORDS
+
+#### Definitions
 
 In March, like Forth, functions are called *words* and they are organized into *dictionaries*. Words are typically defined with the syntax:
 
     avg: (n n -- n) ;
         + 2 /
 
-In our example, `avg:` is the name of the word; `(n n -- n)` is a block that represents the *type signature* of the word; and `+ 2 /` is the implementation of the word. The `;` word is a convenient alias for `define-word`.
+In our example, `avg:` is label that provides the name of the word; `(n n -- n)` is a block that represents the word's *type signature*; and `+ 2 /` is the implementation. The `;` word is a convenient alias for `define-word`.
 
-
-## Context
+#### Context
 
 ... March has a *context stack* which holds references to multiple active dictionaries. Sometimes dictionaries can have definitions for the same exact word, in those cases the dictionary on the top of the stack take precedence over the dictionaries below it. At any point in a program, the current state of this stack is called the *context*. We can add and remove dictionaries from the context stack to give or take away additional words.
 
@@ -176,7 +177,9 @@ Notice the little *i* produced the index. As you can see indicies in March start
 Now if you are brave enough to create a nest of loops five deep like this, well, you might want to rethink things a bit. Nonetheless, as you can see March is just using Roman numerals for the indicies and you can keep on nesting til your heart's content.
 
 
-## Signals
+## REACTIVITY
+
+#### Signals
 
 March is also a *reactive* programming language. It can bind the execution of words to events in the outside world. For example, lets say that we simply want the computer to output `Hello World!` every time the main mouse button is clicked. We could implement this as follows.
 
