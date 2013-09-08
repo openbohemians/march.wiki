@@ -24,33 +24,65 @@ Strictly speaking March has a larger set of number types then most languages, bu
 
 ### Lists
 
-March supports lists in similar fashion to many other functional programming languages. However March lists are implemented as [balanced search trees](). This makes them suitable for use cases where other languages would have to resort to using arrays or tuples. By implementing lists in this way, March allows the programmer to focus on the problem at hand rather than worry about which serial data structure to use.
+March supports lists like many other functional programming languages. However March lists are implemented as [balanced search trees](). This makes them suitable for use cases where other languages would have to resort to using arrays or tuples. By implementing lists in this way, March allows the programmer to focus on the problem at hand rather than worry about which serial data structure to use.
+
+Lists can be create from a block using the `list` word.
+
+    (1 2 3) list
+
+But more conveniently a literal notation can be written using `[ ... ]` brackets.
+
+    [1 2 3]
+
+List comprehensions ...
 
 ### Sets
 
-March support sets, which are very similar to list, but they can not contain duplicate values.
+Sets are similar to list, but they can not contain duplicate values. Set are also implemented differently using ... to optimize their performance. Sets can be created from blocks using the `set` word.
 
-    { "a" "b" "c" }
+    ( 1 2 3 ) set
 
-Sets do not have to be defined as a fixed set of values. Rather, they can be defined by a formula for generating the next value from the previous value. These type of sets are called *sequences*.
+And can be represented literally using `{ ... }` notation.
 
-TODO: Notation is still not worked out for this.
+    { 1 2 3 }
 
-    { - 2 | 0 | + 2 }   ; even numbers
+Sets do not have to be defined as a fixed set of values. They can also be defined by a formula for generating the next value from the previous value. These type of sets are called *sequences*. We can build a sequence given a value and a code block that can compute the next value from it.
 
-They can also define *ranges*. Ranges are the same as sequences but they have definite terminating sentinels.
+    1 (-1 *) seq
+    => {1 -1 1 ...}
 
-TODO: Notation is still not worked out for this.
+It would appear that sequences, unlike sets, can have duplicates elements. But this isn't precisely the case because the elements are just a repetition of the same earlier elements. So it is not that they have duplicates but rather that we can simply iterate over them endlessly.
 
-    { >= -10 - 2 | 0 | + 2 =< 10 }
+Like lists, sets and sequences can be filtered.
 
-There is a short hand for simple ranges, `1 3 range` or `1 3 exrange`.  (WHAT ABOUT `..` and `...`?)
+    2 (2 +) seq (4 >) filter
+    => {6 8 10 ...}
 
-## Maps
+Simple sequences can be inferred by March using `...` within set brackets. At least three elements are required to get good results.
+
+    {6 8 10 ...}
+
+The way this works is very simple. March looks for a common difference between the elements, failing that it looks for a common multiple. If neither can be determined it will throw an error.
+
+Sequences can also define *ranges*. Ranges are the same thing except they have definite terminating sentinels.
+
+    4 8 (2 +) range
+    => { 4 6 8 }
+
+Or a predicate block can be used instead of a fixed value.
+
+    4 (8 <) (2 +) range
+    => { 4 6 }
+
+Like inferred sequences there is also shorthand for simple ranges, `{1 .. 3}` or `{1 ... 3}`. The later excludes the 3, whereas the former includes it.
+
+In all of example we defined *successive* sequences. It is possible to define *predecessive* sequences as will allowing reverse iterations. In fact, in most of the cases above March could automatically infer the predecessor function. But we will leave this for a more in-depth treatment of the subject.
+
+### Maps
 
 Maps are what are known as *hash tables* or *dictionaries*. To avoid confusion with March's word dictionaries, we use the third acceptable term *maps*. Maps are simply a collection of associations, mapping a key to a value.
 
-    { a: 1  b: 2  c: 3 }
+    (a: 1 b: 2 c: 3) map
 
 ### Blocks
 
