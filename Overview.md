@@ -1,10 +1,10 @@
-# Quick Overview of March
+# A Brief Overview of March
 
-## Origins
+## ORIGINS
 
-March is a programming language in the Forth family. In fact, so closely is March a relative of Forth that its complete name is *March Forth*.
+March Forth is a programming language in the heritage of Forth.
 
-## Types
+## TYPES
 
 March, unlike Forth, is a strongly typed language. Types are represented in that language much the same way words are (see Word Definitions below).
 
@@ -114,7 +114,9 @@ In our example, `avg:` is the name of the word; `(n n -- n)` is a block that rep
     pi  -> 3.1415...
 
 
-## Conditions
+## CONTROL FLOW
+
+### Conditions
 
 Writing an *if-condition* is pretty standard fare in March. The only difference is that the `if` word comes at the end of the statement and not the beginning.
 
@@ -135,7 +137,7 @@ You might wonder how else
     else-then
       ...
 
-## Iteration
+### Iteration
 
 Do yourself a favor and hold to your chair, because you might not believe it when we tell you March has resurrected the *goto* statement. Yep.... You can get back up now ;) It's really not what it seems. It's only used to create localized control flow. For example, here is a really bad blackjack strategy.
 
