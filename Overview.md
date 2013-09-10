@@ -119,6 +119,8 @@ In our example, `avg:` is label that provides the name of the word; `(n n -- n)`
 
 ### Conditions
 
+TODO: How to handle if..elsif..else is a tuffy.
+
 Writing an *if-condition* is pretty standard fare in March. The only difference is that the `if` word comes at the end of the statement and not the beginning.
 
     true ifso
@@ -135,23 +137,25 @@ You might wonder how else
       ...
     b if
       ...
-    else-then
+    else
       ...
 
 ### Iteration
 
 Do yourself a favor and hold to your chair, because you might not believe it when we tell you March has resurrected the *goto* statement. Yep.... You can get back up now ;) It's really not what it seems. It's only used to create localized control flow. For example, here is a really bad blackjack strategy.
 
-    hitme: do
+    0
+    hit-me: do
       16 > break?
       deal +
-      hitme: goto
+      hit-me: goto
     21 > bust
     call
 
-In truth the goto statement is the basis of all loops. In machine code the operator is called `jump`. So it's not really a big deal that it is possible to do the same in March. Remember, March, like Forth, is both high-level and a low-language. Regardless, more often than not other iterative constructs are more convenient. For instance the above can be more easily written as:
+In truth the goto statement is the basis of all loops. In machine code the operator is called `jump`. So it's not really a big deal that it is possible to do the same in March. Remember, March, like Forth, is both a high-level and a low-level language. Regardless, more often than not other iterative constructs are more convenient. For instance the above can be more easily written as:
 
-    17 < while
+    0
+    (17 <) while
       deal +
     21 > bust
     call
@@ -174,7 +178,7 @@ Notice the little *i* produced the index. As you can see indicies in March start
                     [e1 e2 e3] ea
                         [i ii iii iv v]
 
-Now if you are brave enough to create a nest of loops five deep like this, well, you might want to rethink things a bit. Nonetheless, as you can see March is just using Roman numerals for the indicies and you can keep on nesting til your heart's content.
+Now if you are brave enough to create a nest of loops five deep like this, well, to be honest, you might want to rethink things a bit. Nonetheless, as you can see March is just using Roman numerals for the indicies and you can keep on nesting til your heart's content.
 
 
 ## REACTIVITY
