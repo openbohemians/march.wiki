@@ -111,7 +111,6 @@ Maps are what are known as *hash tables* or *dictionaries*. To avoid confusion w
     (a: 1 b: 2 c: 3) key-map
 
 
-
 #### Blocks
 
 March barrows a concept from the excellent language [Rebol](), called blocks. Blocks simply are an unevaluated ordered collection of words. It is generally up to the word that accepts a block as a parameter to decide what to do with them. Blocks can be easily transformed into lists, texts and executable code, etc. Blocks are represented in code by wrapping the words in contains in parentheses.
@@ -119,13 +118,13 @@ For example, to convert a block to list:
 
     (this is a block) label list  -> [this: is: a: block:]
 
-### Custom Types
+#### Records (Custom Types)
 
 Custom types are called *records* and are compositions of primitive types.
 
-  person: type
-      name: text
-      age:  int
+    person: type
+        name: text
+        age:  int
 
 
 ## WORDS
