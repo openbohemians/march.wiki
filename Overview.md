@@ -6,7 +6,7 @@ March Forth is a programming language in the heritage of Forth.
 
 ## TYPES
 
-March, unlike Forth, is a strongly typed language. Types are represented in that language much the same way words are (see Word Definitions below).
+Unlike Forth, March is a strongly typed language. Types are represented in that language much the same way words are (see Word Definitions below).
 
 #### Labels
 
@@ -48,21 +48,21 @@ Don't confuse `SUBJECT:` for a label. It is just part of the message string whic
 
 #### Lists
 
-March supports lists like many other functional programming languages. However March lists are implemented as [balanced search trees](). This makes them suitable for use cases where other languages would have to resort to using arrays or tuples. By implementing lists in this way, March allows the programmer to focus on the problem at hand rather than worry about which serial data structure to use.
+March supports lists like many other functional programming languages. However March lists are implemented as [balanced search trees](). This makes them suitable for use cases where other languages would have to resort to using arrays or tuples. By implementing lists in this way, March allows the programmer to focus on the problem at hand rather than worry about which data structure to use.
 
-Lists can be create from a block using the `list` word.
+Lists can be create from a block (see Blocks below) using the `list` word.
 
-    (1 2 3) list
+    ( 1 2 3 ) list
 
-But more conveniently a literal notation can be written using `[ ... ]` brackets.
+But more conveniently a literal notation can be written using square `[ ... ]` brackets.
 
-    [1 2 3]
+    [ 1 2 3 ]
 
-List comprehensions ...
+Lists can also be defined functionally. There are are called list *comprehensions*.
 
 #### Sets
 
-Sets are similar to list, but they can not contain duplicate values. Set are also implemented differently using ... to optimize their performance. Sets can be created from blocks using the `set` word.
+Sets are similar to lists, but they can not contain duplicate values. Set are also implemented differently using ... to optimize their performance. Sets can be created from blocks using the `set` word.
 
     ( 1 2 3 ) set
 
@@ -152,24 +152,34 @@ In our example, `avg:` is label that provides the name of the word; `(n n -- n)`
 
 TODO: How to handle if..elsif..else is a tuffy.
 
-Writing an *if-condition* is pretty standard fare in March. The only difference is that the `if` word comes at the end of the statement and not the beginning.
+Writing an *if-condition* is pretty standard fare in March. The only difference is that the `if` word comes at the end of the predicate statement and not the beginning.
 
-    true ifso
+    true if
+      "It does this!"
+    else
+      "But not this."
+
+When using `if`, typically `else` will always be used too. This is because `if` does not remove the predicate value from the stack, where as `else` does. To perform an if-condition without using `else`, use the `then` word.
+
+    true then
       "It does this!"
 
-Else conditions work just like if-conditions but execute their code block if the condition is false rather than true.
+This also means `else` can be used by itself to perform if-not conditions.
 
-    false else-then
+    false else
       "It does this!"
 
-You might wonder how else
+March doesn't really need a switch-case statement because it is easy enough to do with the if-then-else constructs.
 
-    a if
+    a then
       ...
-    b if
+    b then
+      ...
+    c if
       ...
     else
       ...
+
 
 ### Iteration
 
@@ -180,7 +190,7 @@ Do yourself a favor and hold to your chair, because you might not believe it whe
     17 < then
       deal +
       hit-me: goto
-    21 > (call) else-then
+    21 > ( call ) else-then
       bust
 
 In truth the goto statement is the basis of all loops. In machine code the operator is called `jump`. So it's not really a big deal that it is possible to do the same in March. Remember, March, like Forth, is both a high-level and a low-level language. Regardless, more often than not other iterative constructs are more convenient. For instance the above can be more easily written as:
