@@ -119,6 +119,14 @@ For example, to convert a block to list:
 
     (this is a block) label list  -> [this: is: a: block:]
 
+### Custom Types
+
+Custom types are called *records* and are compositions of primitive types.
+
+  person: type
+      name: text
+      age:  int
+
 
 ## WORDS
 
