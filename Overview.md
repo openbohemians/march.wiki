@@ -166,22 +166,32 @@ You might wonder how else
 
 ### Iteration
 
-Do yourself a favor and hold to your chair, because you might not believe it when we tell you March has resurrected the *goto* statement. Yep.... You can get back up now ;) It's really not what it seems. It's only used to create localized control flow. For example, here is a really bad blackjack strategy.
+Do yourself a favor and hold to your chair, because you might not believe it when we tell you March has resurrected the *goto* statement. Yep.... You can get back up now ;) It's really not what it seems. It's only used to create localized control flow. For example, here is a really simplistic blackjack strategy.
 
     0
-    hit-me: do
-      16 > break?
+    hit-me: mark
+    17 < then
       deal +
       hit-me: goto
-    21 > bust
-    call
+    21 > (call) else-then
+      bust
 
 In truth the goto statement is the basis of all loops. In machine code the operator is called `jump`. So it's not really a big deal that it is possible to do the same in March. Remember, March, like Forth, is both a high-level and a low-level language. Regardless, more often than not other iterative constructs are more convenient. For instance the above can be more easily written as:
 
     0
+    hit: do
+      16 > (done) ?
+      deal +
+      repeat
+    21 > (bust) ?
+    call
+
+Or 
+
+    0
     (17 <) while
       deal +
-    21 > bust
+    21 > (bust) ?
     call
 
 Even more frequently loops occur as iterations over lists and sequences.
