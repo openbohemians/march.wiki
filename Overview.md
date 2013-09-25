@@ -22,6 +22,30 @@ Texts, or text strings, are encoded blobs of data representing textual letters a
 
 Strictly speaking March has a larger set of number types then most languages, but for basic usage it is enough to understand that March supports integers, quotients and floating-point numbers. With the math package (TODO: dictionary?), March also provides support for imaginary, complex and irrational numbers.
 
+### Protocols
+
+March recognizes I/O protocols. It does this via a infix colon. For example, March recognizes all of the following:
+
+* `http://google.com`
+* `ftp://foo.net`
+* `file://home/trans`
+* `mailto:user@example.com`
+* `tag:user@example.com,2007-11-02:Tag_URI`
+
+Protocols have associated I/O methods corresponding to their type. So for example, it is very easy to pull down an entire web page and put it one the stack.
+
+    http://happdays.com get
+
+And almost as easy to send off an email.
+
+    mailto:trans@mail.com send
+      SUBJECT: How You Doing? \n
+      Hey man, how are you doing?
+
+Although in this case, some configuration would be required to talk to the SMTP server. 
+
+Don't confuse `SUBJECT:` for a label. It is just part of the message string which is provided in the form of a block which `send` converts to a text string.
+
 #### Lists
 
 March supports lists like many other functional programming languages. However March lists are implemented as [balanced search trees](). This makes them suitable for use cases where other languages would have to resort to using arrays or tuples. By implementing lists in this way, March allows the programmer to focus on the problem at hand rather than worry about which serial data structure to use.
