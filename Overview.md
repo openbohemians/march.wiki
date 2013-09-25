@@ -152,26 +152,26 @@ Common to all concatentive programming languages are stack manipulation operatio
 
 The most common of these are `swap`, `over`, `dup` and `drop` (also known as `pop`).
 
-  1 2 3 swap    -> 1 3 2
-  1 2 3 over    -> 3 2 1
-  1 2 3 dup     -> 1 2 3 3
-  1 2 3 drop    -> 1 2
+    1 2 3 swap    -> 1 3 2
+    1 2 3 over    -> 3 2 1
+    1 2 3 dup     -> 1 2 3 3
+    1 2 3 drop    -> 1 2
 
 And the common trinary operations `rot` and `unrot`.
 
-  1 2 3 rot     -> 3 1 2
-  1 2 3 unrot   -> 2 3 1
+    1 2 3 rot     -> 3 1 2
+    1 2 3 unrot   -> 2 3 1
 
 Another operation is `dip` which takes a block an applies to the stack just below the top item.
 
-  1 2 3 (swap) dip    -> 2 1 3
+    1 2 3 (swap) dip    -> 2 1 3
 
 These are traditional manipulations, but March has a special stack manipulation construct that makes it particularly easy to manipulate the stack order in any way required.
 
-  1 2 3 ..   ; same as `swap`
-  1 2 3 ...  ; same as `rot`
-  1 2 3 .-.  ; same as `over`
-  1 2 3 ..-  ; same as `(swap) dip`
+    1 2 3 ..   ; same as `swap`
+    1 2 3 ...  ; same as `rot`
+    1 2 3 .-.  ; same as `over`
+    1 2 3 ..-  ; same as `(swap) dip`
 
 TODO: It's cool, but I wonder if we really need this.
 
