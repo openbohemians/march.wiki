@@ -178,11 +178,23 @@ TODO: It's cool, but I wonder if we really need this.
 
 ## CONTROL FLOW
 
-### Conditions
+### Conditional Branching
 
-TODO: How to handle if..elsif..else is a tuffy.
+In March, `if` is just a word definition like any other. Because of this it comes after it arguments, in this case the evaluation block and the predicate statement block.
 
-Writing an *if-condition* is pretty standard fare in March. The only difference is that the `if` word comes at the end of the predicate statement and not the beginning.
+    ("yes") ("no") true  if-else   -> "yes"
+    ("yes") ("no") false if-else   -> "no"
+
+In indented block notation,
+
+    ("yes") ("no") if-else
+      true
+
+    true then
+      "Yes!" print
+    else
+      "No!" print
+
 
     true if
       "It does this!"
@@ -199,16 +211,46 @@ This also means `else` can be used by itself to perform if-not conditions.
     false else
       "It does this!"
 
-March doesn't really need a switch-case statement because it is easy enough to do with the if-then-else constructs.
+Chaining these together 
 
-    a then
-      ...
-    b then
-      ...
-    c if
-      ...
+    true copy then
+      "It does this!"
     else
-      ...
+      "It does this!"
+
+
+March handles conditional branching in a unique way compared to most other languages. Rather then handle conditions as a syntax construct, March objectifies them as a type definition, called a *case map*.
+
+    case
+      (a) (x)
+      (b) (y)
+      (...)
+
+A basic if-else condition can be defined as a case type:
+
+    case
+      true (...)
+      (...)
+
+Once a `case` object is on the stack, we can call methods on it. The simplest being `apply` aliased as `!`.
+
+    case
+      true ("Yes!" print)
+      ("No!" print)
+    (true?) !
+
+Case switch statements are handled via condition types.
+
+    case
+      1 ("one") 
+      2 ("two")
+      3 ("three")
+    (2 >) get run
+ 
+The result would leave `"three"` on the stack.
+
+Cases are great for sophisticated conditions. But for simple conditions March provides a simple set of word definitions that handle the switch definitions and the application on one go.
+
 
 
 ### Iteration
