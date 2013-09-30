@@ -2,11 +2,11 @@
 
 ## ORIGINS
 
-March Forth is a programming language in the heritage of Forth.
+March Forth is a programming language in the heritage of Forth. It is a concatenative language that is strongly typed and highly polymorphic, with built-in concurrency and reactive features.
 
 ## TYPES
 
-Unlike Forth, March is a strongly typed language. Types are represented in that language much the same way words are (see Word Definitions below).
+Unlike Forth, March is a strongly typed language. There a number of built-in types and new types can be defined in the language in much the same way words are defined (see Word Definitions below).
 
 #### Labels
 
@@ -122,10 +122,10 @@ For example, to convert a block to list:
 
 Custom types are called *records* and are compositions of primitive types.
 
-    person: type
-        name: text
-        age:  int
-
+    person: do def.type
+      name: text
+      age:  int
+    end
 
 ## WORDS
 
@@ -133,8 +133,9 @@ Custom types are called *records* and are compositions of primitive types.
 
 In March, like Forth, functions are called *words* and they are organized into *dictionaries*. Words are typically defined with the syntax:
 
-    avg: (n n -- n) ;
-        + 2 /
+    avg: (n n -- n) do define
+      + 2 /
+    end
 
 In our example, `avg:` is label that provides the name of the word; `(n n -- n)` is a block that represents the word's *type signature*; and `+ 2 /` is the implementation. The `;` word is a convenient alias for `define-word`.
 
@@ -178,17 +179,37 @@ TODO: It's cool, but I wonder if we really need this.
 
 ## CONTROL FLOW
 
-### Conditional Branching
+### Conditions
 
-In March, `if` is just a word definition like any other. Because of this it comes after it arguments, in this case the evaluation block and the predicate statement block.
+In March, `if` is just a word definition like any other. If takes a single argument which can be of any type including a block.
 
-    ("yes") ("no") true  if-else   -> "yes"
-    ("yes") ("no") false if-else   -> "no"
+    ok? do if
+      "yes" print
+    else
+      "no"  print
+    end
+
+    val if :
+      "big" print 
+       ~
+      "small" print
+
+
+    true if
+      ...
+    else
+      ...
+    ...
+
+
+The `end-if` word pops the condition stack.
 
 In indented block notation,
 
-    ("yes") ("no") if-else
-      true
+    true ? (yes) : (no) ;
+
+    true ("yes") ("no") if
+
 
     true then
       "Yes!" print
@@ -255,32 +276,38 @@ Cases are great for sophisticated conditions. But for simple conditions March pr
 
 ### Iteration
 
-Do yourself a favor and hold to your chair, because you might not believe it when we tell you March has resurrected the *goto* statement. Yep.... You can get back up now ;) It's really not what it seems. It's only used to create localized control flow. For example, here is a really simplistic blackjack strategy.
+Brace yourself. You might be shocked to know that March is resurrecting the *goto* statement. But really it's not so surprising. The lowly *goto* has gotten a bad name for itself, but in truth is is the basis all control flow. In assembly code the operator is called *jump*. So it's should not be all that surprising when we consider that March, like Forth, is just as much a low-level language as it is a high-level language. 
+
+The ability to jump is limited to local control flow --within a definition. So there are none of the downsides of the old-school goto. For example, here is a really simplistic blackjack strategy.
+
+```
+  blackjack: () def
+    0
+    hit-me: do
+      16 > (stand) if
+      deal +
+      hit-me
+    stand: do
+      21 > (bust) if
+      call
+```
+
+Even so, more often than not other iterative constructs are more convenient. For instance the above can be more easily written as:
 
     0
-    hit-me: mark
-    17 < then
+    hit-me: do
+      16 > (done) if
       deal +
-      hit-me: goto
-    21 > ( call ) else-then
-      bust
-
-In truth the goto statement is the basis of all loops. In machine code the operator is called `jump`. So it's not really a big deal that it is possible to do the same in March. Remember, March, like Forth, is both a high-level and a low-level language. Regardless, more often than not other iterative constructs are more convenient. For instance the above can be more easily written as:
-
-    0
-    hit: do
-      16 > (done) ?
-      deal +
-      repeat
-    21 > (bust) ?
+      redo
+    21 > (bust) if
     call
 
-Or 
+Where `done` breaks from the current `do` block and `redo` repeats it. Or better yet,
 
     0
     (17 <) while
       deal +
-    21 > (bust) ?
+    21 > (bust) if
     call
 
 Even more frequently loops occur as iterations over lists and sequences.
@@ -290,7 +317,7 @@ Even more frequently loops occur as iterations over lists and sequences.
 
 One of the nicest thing about all March iterators is that index are implicitly provided.
 
-    [a: b: c:] (i) map  => 1 2 3
+    [a: b: c:] (i) map  => [1 2 3]
 
 Notice the little *i* produced the index. As you can see indicies in March start with 1, not 0. What happens if we have nested loops?
 
@@ -310,7 +337,7 @@ Now if you are brave enough to create a nest of loops five deep like this, well,
 
 March is also a *reactive* programming language. It can bind the execution of words to events in the outside world. For example, lets say that we simply want the computer to output `Hello World!` every time the main mouse button is clicked. We could implement this as follows.
 
-    say-hello: ;
+    say-hello: define
       "Hello World!" say
 
     say-hello: mouse.click
