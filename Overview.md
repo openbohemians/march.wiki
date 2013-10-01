@@ -8,19 +8,23 @@ March Forth is a programming language in the heritage of Forth. It is a concaten
 
 Unlike Forth, March is a strongly typed language. There a number of built-in types and new types can be defined in the language in much the same way words are defined (see Word Definitions below).
 
-#### Labels
-
-Labels are simply alphanumeric names. They are like text strings, and can often be used interchangeably with them. Labels can be represented in code by appending a `:` to the end of a word. For example, `age:`, `x:`, `long-way-around:` would all be labels. Labels are used in a program when things need to be named. Since it only takes a single punctuation mark to designate a label, they are cleaner and more convenient that text strings.
-
-#### Texts
-
-Texts, or text strings, are encoded blobs of data representing textual letters and other symbols --just like the text you are presently reading. By default text strings are encoded in UTF-8 Unicode. Texts can be designated in encode by encapsulating the letters and symbols in double-quotes.
-
-    "Hello World" print
-
 #### Numbers
 
-Strictly speaking March has a larger set of number types then most languages, but for basic usage it is enough to understand that March supports integers, quotients and floating-point numbers. With the math package (TODO: dictionary?), March also provides support for imaginary, complex and irrational numbers.
+March has a large set of number types, but for basic usage it is enough to understand that March supports integers, quotients and floating-point numbers. With the math vocab, March also provides support for imaginary, complex and irrational numbers.
+
+    integer.zero
+    integer.positive
+    integer.negative
+
+#### Labels
+
+Labels are simply alphanumeric tags. They are used in a program when things need to be named. They are like text strings, and can often be used interchangeably with them. Labels can be represented in code by appending a `:` to the end of a word. For example, `age:`, `x:`, `long-way-around:` would all be labels. Since it only takes a single punctuation mark to designate a label, they are cleaner and more convenient that text strings.
+
+#### Text
+
+Texts, or text strings, are encoded chunks of data representing textual letters and other symbols --just like the text you are presently reading. By default text strings are encoded in UTF-8 Unicode. Texts can be designated in encode by encapsulating the letters and symbols in double-quotes.
+
+    "Hello World"
 
 ### Protocols
 
