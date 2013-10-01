@@ -16,13 +16,13 @@ March has a large set of number types, but for basic usage it is enough to under
     integer.positive
     integer.negative
 
-#### Labels
+#### Tags
 
-Labels are simply alphanumeric tags. They are used in a program when things need to be named. They are like text strings, and can often be used interchangeably with them. Labels can be represented in code by appending a `:` to the end of a word. For example, `age:`, `x:`, `long-way-around:` would all be labels. Since it only takes a single punctuation mark to designate a label, they are cleaner and more convenient that text strings.
+Tags are simply alphanumeric labels. They are used in a program when things need to be named. They are like text strings, and can often be used interchangeably with them, but have a simpler internal representation. Tags can be represented in code by appending a `:` to the end of a word. For example, `age:`, `x:`, `long-way-around:` would all be tags.
 
 #### Text
 
-Texts, or text strings, are encoded chunks of data representing textual letters and other symbols --just like the text you are presently reading. By default text strings are encoded in UTF-8 Unicode. Texts can be designated in encode by encapsulating the letters and symbols in double-quotes.
+Texts, commonly known as text *strings*, are encoded chunks of data representing textual letters and other symbols --just like the text you are presently reading. By default text strings are encoded in UTF-8 Unicode. Texts can be designated in encode by encapsulating the letters and symbols in double-quotes.
 
     "Hello World"
 
