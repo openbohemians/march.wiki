@@ -16,7 +16,7 @@ Labels are simply alphanumeric names. They are like text strings, and can often 
 
 Texts, or text strings, are encoded blobs of data representing textual letters and other symbols --just like the text you are presently reading. By default text strings are encoded in UTF-8 Unicode. Texts can be designated in encode by encapsulating the letters and symbols in double-quotes.
 
-    "Hello World" say
+    "Hello World" print
 
 #### Numbers
 
@@ -24,7 +24,7 @@ Strictly speaking March has a larger set of number types then most languages, bu
 
 ### Protocols
 
-March recognizes I/O protocols. It does this via a infix colon. For example, March recognizes all of the following:
+March has a single protocol type and a variety of protocol subtypes which is can recognize via a literal syntax using an infix colon. For example, March recognizes all of the following:
 
 * `http://google.com`
 * `ftp://foo.net`
@@ -44,7 +44,7 @@ And almost as easy to send off an email.
 
 Although in this case, some configuration would be required to talk to the SMTP server. 
 
-Don't confuse `SUBJECT:` for a label. It is just part of the message string which is provided in the form of a block which `send` converts to a text string.
+(Note: Don't confuse `SUBJECT:` for a label. It is just part of the message string which is provided in the form of a block which `send` converts to a text string.)
 
 #### Lists
 
