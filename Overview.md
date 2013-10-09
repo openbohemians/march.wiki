@@ -1,42 +1,153 @@
 # A Brief Overview of March
 
-## ORIGINS
+## 1 ORIGINS
 
 March Forth is a programming language in the heritage of Forth. It is a concatenative language that is strongly typed and highly polymorphic, with built-in concurrency and reactive features.
 
-## TYPES
+Why a stack based language? Stack-based programming is the ... simplicity. By it's very nature is memory managements, scoping, naming, ... all moot.
+
+
+## 2 TYPES
 
 Unlike Forth, March is a strongly typed language. There a number of built-in types and new types can be defined in the language in much the same way words are defined (see Word Definitions below).
 
-#### Numbers
+### 2.1 Numbers
 
-March has a large set of number types, but for basic usage it is enough to understand that March supports integers, quotients and floating-point numbers. With the math vocab, March also provides support for imaginary, complex and irrational numbers.
+March has a larger set of number types then most languges, but for basic usage it is enough to understand that March supports integers, quotients and floating-point numbers. With the math vocabulary, March also provides support for imaginary, complex and irrational numbers.
 
-    integer.zero
-    integer.positive
-    integer.negative
+    integer.zero         quotient.zero         float.zero
+    integer.positive     quotient.positive     float.positive
+    integer.negative     quotient.negative     float.negative
 
-#### Tags
+There are a few pseudo-types as well that encompass groups of these primitive types. These include `number`, `whole`, `natural`, etc.
+
+March does not require a distinction between number sizes, such as single or double, because all numbers have a size feild which allows them to grow to 2^(2^64) bits (32 instead of 64 on 32-bit systems). Of course for practical purposes this is generally limited to a much smaller number!
+
+From reading this you may have realized that numbers are not represented as direct values in March. Like all other objects they are by-reference and consist of a type header and a data body. This will undoubtedly make March a bit slower than other system languages, such a C, when performing numerical calculations. But thanks to modern CPU designs the difference should be marginal, and for what it lacks in speed it makes up for in accuracy. If the need for speed can't wait another Moore's cycle, it is of course possible to use a 3rd-party numerical library.
+
+### 2.2 Tags (TODO: Rename Identifiers or Labels?)
 
 Tags are simply alphanumeric labels. They are used in a program when things need to be named. They are like text strings, and can often be used interchangeably with them, but have a simpler internal representation. Tags can be represented in code by appending a `:` to the end of a word. For example, `age:`, `x:`, `long-way-around:` would all be tags.
 
-#### Text
+### 2.3 Blocks
 
-Texts, commonly known as text *strings*, are encoded chunks of data representing textual letters and other symbols --just like the text you are presently reading. By default text strings are encoded in UTF-8 Unicode. Texts can be designated in encode by encapsulating the letters and symbols in double-quotes.
+Blocks are unevaluated segments of code. It is generally up to the word that accepts a block as a parameter to decide what to do with it. Blocks can be easily transformed into lists, text and executable code, etc. Blocks are represented by wrapping the words in contains in parentheses.
+
+    (this is a block)
+
+### 2.4 Arrays
+
+#### 2.4.1 Texts
+
+Texts, commonly called *strings* in other languages, are encoded chunks of data representing textual letters and other such symbols (just like the text you are presently reading). By default texts are encoded in UTF-8. Texts can be designated in code by encapsulating the letters and symbols in double-quotes.
 
     "Hello World"
 
-### Protocols
+Not representable code points can be designated via escape sequence, using the backslash notation. For example `"\n"` encodes a new line character and `"\\"` produces an actual backslash.
 
-March has a single protocol type and a variety of protocol subtypes which is can recognize via a literal syntax using an infix colon. For example, March recognizes all of the following:
+#### 2.4.2 Blobs
+
+March support binary large objects, aka *blobs* out of the box. These are versitle arrays that can be accessed in any vareity of indexed views. Naturally, on a 64-bit architecture blobs are stored as a collection of 64-bit "bytes". But they can be easily accessed and manipulated in any sized *bit frame*, including one bit at a time.
+
+  ( 010011111101 ) blob.binary
+  ( 2375 ) blob.octal
+  ( 4FC ) blob.hexideciaml
+
+Any blob that does not align with the architiceture word size is padded by zeros to the nearest word. But the size in bits it kept by the object header to ensure the intended size is preserved.
+
+#### 2.4.3 Tuples
+
+Tuples are simply arrays of objects. While tuples have their advantages, such as small memory footprint and fast indexed access times, they are generally horrid at everything else, such as element removal and insertion, so *lists* are much better suited for the majority of use cases. In general tuples should only be used for simple pairs, triplets, etc. or when very specific performce needs require it. Remember, tuples are only useful when manipulation is essentially irrelevant and maximum access performance is absolutely necessary.
+
+  ( a b c ) tuple
+
+(NOTE: We hesitate even to include them in the language, but we suppose it is better to have the option than not.)
+
+### 2.5 Sequences
+
+Sequences are ordered collections. March supports three types of sequences: finite sequences, functional sequences and finite functional sequences, called *lists, *streams* and *ranges*, respeciviely.
+
+#### 2.5.1 Lists
+
+In March, a *list* is a finite sequence. They work much like lists in other functional programming languages. However, in March lists are implemented as [balanced search trees](http://). This makes them suitable for usecases where other languages would have to resort to arrays or tuples. Arrays are good as random access, but they are horrid at manipulation. The converse is true for linked lists. Binary search tress, on the other hand, are good for both uses. By implementing lists in this way, March allows the programmer to focus on the problem at hand rather than worry about the percise data structure to use.
+
+Lists can be created from blocks using the `list` word.
+
+    ( 1 2 3 ) list
+
+But more conveniently the literal notation can be written using braces.
+
+    { 1 2 3 }
+
+Lists ...
+
+#### 2.5.2 Streams
+
+Sequences do not have to be defined as a finite set of values. Instead they can be defined functionally, generating the next value from the previous value. These functional sequences are called *streams*. We can build a stream given a value and a function for computing the next value from it.
+
+    1 (-1 *) stream
+    => { 1 -1 1 ... }
+
+The can also be defined using the `...` notation.
+
+    { 1 (-1 *) ... }
+
+Simple sequences can be inferred by March using `...` and at least three elements.
+
+    { 6 8 10 ... }
+
+The way this works is very simple. March looks for a common difference between the elements, failing that it looks for a common multiple. If neither can be determined it throws an error.
+
+#### 2.5.3 Ranges
+
+Ranges are like streams in that the elements are determined functionally, but they are like lists in that they are finite in extent by having definite terminating sentinels.
+
+    4 8 (2 +) range
+    => { 4 6 8 }
+
+Or a predicate block can be used instead of a fixed value.
+
+    4 (8 <) (2 +) range
+    => { 4 6 }
+
+Like inferred sequences there is also shorthand for simple ranges.
+
+    {1 .. 3}
+    {1 ... 3}
+
+The later excludes the 3, whereas the former includes it.
+
+In all of example we defined *successive* sequences. It is also possible to define *predecessive* sequences which will allow reverse iterations. In fact, in most of the cases above March could automatically infer the predecessor function. But we will leave this for a more in-depth treatment of the subject.
+
+### 2.6 Sets
+
+#### 2.6.1 Simple Sets
+
+Sets are similar to sequences, but they are more restricted. They cannot contain duplicate values and order is irrelevant. Because of these distinctions, sets are also implemented using ... rather than binary search trees in order to optimize their performance. Sets can be created from blocks or list using the `set` word.
+
+    ( 1 2 3 ) set
+    { 1 2 3 } set
+
+TODO: Should Mach preserve order nonetheless?
+
+#### 2.6.2 Associative Sets
+
+March has two types of *dictionary* types. Although the terms technically mean the same thing, March differentiates between a *dictionary* and an *associative array*. Both are collections of associations, mapping a key to a value. But in March, a dictionary is *tag map*, whereas as *associative array* is a *hash map*. Dictionaries can only use tags for its keys, where as a hash map can use any value.
+
+    (a: 1 b: 2 c: 3) dict
+
+    ("a" 1 "b" 2 "c" 3) assoc
+
+### 2.7 I/O Protocols
+
+March has a single protocol type and a variety of protocol subtypes which it can recognize via a literal syntax using an infix colon. For example, March recognizes all of the following:
 
 * `http://google.com`
 * `ftp://foo.net`
 * `file://home/trans`
 * `mailto:user@example.com`
-* `tag:user@example.com,2007-11-02:Tag_URI`
 
-Protocols have associated I/O methods corresponding to their type. So for example, it is very easy to pull down an entire web page and put it one the stack.
+Protocols have associated I/O methods corresponding to their type. So for example, it is very easy to pull down an entire web page and put it on the stack.
 
     http://happdays.com get
 
@@ -50,108 +161,30 @@ Although in this case, some configuration would be required to talk to the SMTP 
 
 (Note: Don't confuse `SUBJECT:` for a label. It is just part of the message string which is provided in the form of a block which `send` converts to a text string.)
 
-#### Lists
+There a few special literal forms for File I/O objects.
 
-March supports lists like many other functional programming languages. However March lists are implemented as [balanced search trees](). This makes them suitable for use cases where other languages would have to resort to using arrays or tuples. By implementing lists in this way, March allows the programmer to focus on the problem at hand rather than worry about which data structure to use.
-
-Lists can be create from a block (see Blocks below) using the `list` word.
-
-    ( 1 2 3 ) list
-
-But more conveniently a literal notation can be written using square `[ ... ]` brackets.
-
-    [ 1 2 3 ]
-
-Lists can also be defined functionally. There are are called list *comprehensions*.
-
-#### Sets
-
-Sets are similar to lists, but they can not contain duplicate values. Set are also implemented differently using ... to optimize their performance. Sets can be created from blocks using the `set` word.
-
-    ( 1 2 3 ) set
-
-And can be represented literally using `{ ... }` notation.
-
-    { 1 2 3 }
-
-Sets do not have to be defined as a fixed set of values. They can also be defined by a formula for generating the next value from the previous value. These type of sets are called *sequences*. We can build a sequence given a value and a code block that can compute the next value from it.
-
-    1 (-1 *) seq
-    => {1 -1 1 ...}
-
-It would appear that sequences, unlike sets, can have duplicates elements. But this isn't precisely the case because the elements are just a repetition of the same earlier elements. So it is not that they have duplicates but rather that we can simply iterate over them endlessly.
-
-Like lists, sets and sequences can be filtered.
-
-    2 (2 +) seq (4 >) filter
-    => {6 8 10 ...}
-
-Simple sequences can be inferred by March using `...` within set brackets. At least three elements are required to get good results.
-
-    {6 8 10 ...}
-
-The way this works is very simple. March looks for a common difference between the elements, failing that it looks for a common multiple. If neither can be determined it will throw an error.
-
-Sequences can also define *ranges*. Ranges are the same thing except they have definite terminating sentinels.
-
-    4 8 (2 +) range
-    => { 4 6 8 }
-
-Or a predicate block can be used instead of a fixed value.
-
-    4 (8 <) (2 +) range
-    => { 4 6 }
-
-Like inferred sequences there is also shorthand for simple ranges, `{1 .. 3}` or `{1 ... 3}`. The later excludes the 3, whereas the former includes it.
-
-In all of example we defined *successive* sequences. It is possible to define *predecessive* sequences as will allowing reverse iterations. In fact, in most of the cases above March could automatically infer the predecessor function. But we will leave this for a more in-depth treatment of the subject.
-
-#### Maps
-
-TODO: Maybe it is okay to call these Dictionaries anyway?
-
-Maps are what are known as *hash tables* or *dictionaries*. To avoid confusion with March's word dictionaries, we use the third acceptable term *maps*. Maps are simply a collection of associations, mapping a key to a value. March has two kinds of maps, a *key map* and a *hash map*. Key maps can only use labels for its keys, where as a hash map can use any value.
-
-    (a: 1 b: 2 c: 3) key-map
+     /root-path
+     ./local-path
+     ../local-parent-path
+     ~/home-path
 
 
-#### Blocks
+### 2.8 Records
 
-March barrows a concept from the excellent language [Rebol](), called blocks. Blocks simply are an unevaluated ordered collection of words. It is generally up to the word that accepts a block as a parameter to decide what to do with them. Blocks can be easily transformed into lists, texts and executable code, etc. Blocks are represented in code by wrapping the words in contains in parentheses.
-For example, to convert a block to list:
+Custom types are called *records* and are simply compositions of primitive types.
 
-    (this is a block) label list  -> [this: is: a: block:]
-
-#### Records (Custom Types)
-
-Custom types are called *records* and are compositions of primitive types.
-
-    person: do def.type
+    person: record
       name: text
       age:  int
-    end
 
-## WORDS
+Record type definitions create constructor words.
 
-#### Definitions
+    (name: "John" age: 42) person
 
-In March, like Forth, functions are called *words* and they are organized into *dictionaries*. Words are typically defined with the syntax:
-
-    avg: (n n -- n) do define
-      + 2 /
-    end
-
-In our example, `avg:` is label that provides the name of the word; `(n n -- n)` is a block that represents the word's *type signature*; and `+ 2 /` is the implementation. The `;` word is a convenient alias for `define-word`.
-
-#### Context
-
-... March has a *context stack* which holds references to multiple active dictionaries. Sometimes dictionaries can have definitions for the same exact word, in those cases the dictionary on the top of the stack take precedence over the dictionaries below it. At any point in a program, the current state of this stack is called the *context*. We can add and remove dictionaries from the context stack to give or take away additional words.
-
-    math: use
-    pi  -> 3.1415...
+All records have a small set of words for accessing and manipulating.
 
 
-## Stack Manipulation
+## 3 STACK MANIPULATION
 
 Common to all concatentive programming languages are stack manipulation operations. 
 
@@ -180,53 +213,82 @@ These are traditional manipulations, but March has a special stack manipulation 
 
 TODO: It's cool, but I wonder if we really need this.
 
+TODO: Is there a way to treat a list like a stack?
 
-## CONTROL FLOW
+    { 1 2 3 } enter swap leave
 
-### Conditions
 
-In March, `if` is just a word definition like any other. If takes a single argument which can be of any type including a block.
+## 4 WORDS
 
-    ok? do if
-      "yes" print
-    else
-      "no"  print
-    end
+#### Definitions
 
-    val if :
-      "big" print 
-       ~
-      "small" print
+In March functions are called *words* and they are organized into *vocabularies*.
 
+Words are defined using the `def.` word:
+
+    avg: (n n -> n) def.
+      + 2 / 
+
+In the future types will be inferred. The type signiture could then be defined optionally
+using the `sig.` word.
+
+    avg: (n n -> n) sig.
+    avg: def.
+      + 2 / 
+
+In our example, `avg:` is a tag that provides the name of the word; `(n n -- n)` is a block that represents the word's *type signature*; and `+ 2 /` is the implementation.
+
+#### Context
+
+March has a *context stack* which holds references to multiple active vocabularies. 
+
+Sometimes different vocabularies can have definitions for the same word, in those cases the vocabulary on the top of the stack take precedence over those below it. At any point in a program, the current state of this stack is called the *context*. We can add and remove vocabularies from the context stack to give or take away additional words.
+
+    math: use
+    pi  -> 3.1415...
+
+
+## 5 CONTROL FLOW
+
+The basis of all control flow is the lowly *goto* --actually called *jump* in assembly language. The operator simply changes the instruction pointer. A conditional form of jump is used to change the instruction pointer when some register is false. From these all other control flow operations derive.
+
+### 5.1 If Conditions
+
+In March, `if` is just a word definition like any other. If takes two arguments, the first being the predicate and the later the result.
+
+    true  "does this" if  -> "does this"
+    false "does this" if  -> 
+
+If a block is used for the result if is only evaluated if the predicte is true.
+
+    false ("doesn't eval this") if
+
+Since if takes a block it can be written in block notation.
 
     true if
-      ...
+      "does this"
     else
-      ...
-    ...
+      "not this"
 
-
-The `end-if` word pops the condition stack.
+    false if
+      "not this"
+    else
+      "does this"
 
 In indented block notation,
 
-    true ? (yes) : (no) ;
+    true ("yes") ("no") ?.
 
-    true ("yes") ("no") if
-
+    true ?.
+      "does this" : "not this"
 
     true then
-      "Yes!" print
-    else
-      "No!" print
+      "does this"
 
+    false else
+      "does this"
 
-    true if
-      "It does this!"
-    else
-      "But not this."
-
-When using `if`, `else` will almost always be used too. This is because `if` does not remove the predicate value from the stack, where as `else` does. To perform an if-condition without using `else`, use the `then` word.
+To perform an if-condition without using `else`, use the `then` word.
 
     true then
       "It does this!"
@@ -236,15 +298,18 @@ This also means `else` can be used by itself to perform if-not conditions.
     false else
       "It does this!"
 
-Chaining these together 
+Chaining these together,
 
-    true copy then
-      "It does this!"
+    a if
+      "a is truthy"
+    b if
+      "a is not, but b is truthy"
     else
-      "It does this!"
+      "a nor b is truthy"
 
+### 5.2 Case Conditions
 
-March handles conditional branching in a unique way compared to most other languages. Rather then handle conditions as a syntax construct, March objectifies them as a type definition, called a *case map*.
+March handles case switches in a fairly unique way compared to most other languages. Rather then handle case switches as a syntax construct, March objectifies them as a type, called a *case map*.
 
     case
       (a) (x)
@@ -262,7 +327,7 @@ Once a `case` object is on the stack, we can call methods on it. The simplest be
     case
       true ("Yes!" print)
       ("No!" print)
-    (true?) !
+    true !
 
 Case switch statements are handled via condition types.
 
@@ -274,39 +339,37 @@ Case switch statements are handled via condition types.
  
 The result would leave `"three"` on the stack.
 
-Cases are great for sophisticated conditions. But for simple conditions March provides a simple set of word definitions that handle the switch definitions and the application on one go.
 
-
-
-### Iteration
-
-Brace yourself. You might be shocked to know that March is resurrecting the *goto* statement. But really it's not so surprising. The lowly *goto* has gotten a bad name for itself, but in truth is is the basis all control flow. In assembly code the operator is called *jump*. So it's should not be all that surprising when we consider that March, like Forth, is just as much a low-level language as it is a high-level language. 
+### 5.3 Iteration
 
 The ability to jump is limited to local control flow --within a definition. So there are none of the downsides of the old-school goto. For example, here is a really simplistic blackjack strategy.
 
 ```
-  blackjack: () def
+  blackjack: () def.
     0
-    hit-me: do
-      16 > (stand) if
+    hit-me: does
+      16 > (stand run) if
       deal +
-      hit-me
-    stand: do
+      hit-me run
+    stand: does
       21 > (bust) if
       call
+    hit-me run
 ```
 
 Even so, more often than not other iterative constructs are more convenient. For instance the above can be more easily written as:
 
     0
-    hit-me: do
+    do
       16 > (done) if
       deal +
       redo
     21 > (bust) if
     call
 
-Where `done` breaks from the current `do` block and `redo` repeats it. Or better yet,
+Where `done` breaks from the current `do` block and `redo` repeats it.
+
+There is also the `while` loop.
 
     0
     (17 <) while
@@ -335,13 +398,18 @@ Notice the little *i* produced the index. As you can see indicies in March start
 Now if you are brave enough to create a nest of loops five deep like this, well, to be honest, you might want to rethink things a bit. Nonetheless, as you can see March is just using Roman numerals for the indicies and you can keep on nesting til your heart's content.
 
 
-## REACTIVITY
+## 6 REACTIVITY
 
 #### Signals
 
 March is also a *reactive* programming language. It can bind the execution of words to events in the outside world. For example, lets say that we simply want the computer to output `Hello World!` every time the main mouse button is clicked. We could implement this as follows.
 
     say-hello: define
-      "Hello World!" say
+      "Hello World!" print
 
     say-hello: mouse.click
+
+
+## 7 FROM HERE
+
+
