@@ -184,6 +184,17 @@ Record type definitions create constructor words.
 All records have a small set of words for accessing and manipulating.
 
 
+### 2.9 Functions
+
+**TODO**
+
+Functions can be handled as fist-class objects. 
+
+Partials can be defined through a special substitution notation.
+
+    _:int 5 add
+
+
 ## 3 STACK MANIPULATION
 
 Common to all concatentive programming languages are stack manipulation operations. 
