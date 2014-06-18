@@ -1,8 +1,10 @@
-March is a strongly typed language with type inference akin to Haskell's. However, because March also supports polymorphism inference is less useful. Therefore types signatures are required for all words. The inference engine is primary used to check for type errors and provide hints for tools such as IDEs.
+March is a strongly typed language. Types are significant because March is also highly polymorphic, which is to say that function definitions differ based on the types of arguments they accept. While an type inference engine may be brought to the language at a later time, for now types signatures are required for all definitions. 
 
-In March, many types that are primitive types in other languages, are instead non-primitive types constructed from mutually exclusive primitive subtypes. These primitive subtypes are called *concrete types* because they are directly implemented in the host language (the language in which March is implemented). Where as *non-concrete types* are the mutually exclusive constructions. *Compositional types* in contrast are simply types defined in March composed of any variety of other types. Some languages refer to these as *records* or *structs*.
+In March, primitive types are called *concrete types* because they are directly implemented in the host language (the language in which March is implemented). Where as *abstract types* are mutually exclusive sets of primitive types. In March, many types that are typically primitive types in other languages, are instead constructed types, as will be made clear in what follows. *Composite types*, in contrast, are types defined in March itself and composed of any variety of other types. Some languages refer to these as *records* or *structs*. When they are referred to in the context of a current project they are often called the project's *custom types*.
 
 If you are like me, you prefer to get a quick overview of everything upfront, and then take in the details afterward. So to that end, here is rough cheat-sheet of the all the core language types.
+
+**NOTE THIS IS A WORK IN PROGRESS**
 
     TYPE       SHORT ALIASES        LONG ALIASES                      CONSTRUCTION
 
@@ -46,6 +48,7 @@ If you are like me, you prefer to get a quick overview of everything upfront, an
     nil
     null
 
+All types can be roughly divided into four groups based on their underlying data structure: binary, tuple, graph and generative. Binary types are single-entity chunks of memory. Numbers are the best example of these. Tuples are ordered collections of other types. And graphs are linked collections of other types. 
 
 ## Numerical Types
 
@@ -112,7 +115,6 @@ By default on 64-bit systems they can be as large as 2^64 and as fractional as 1
 
 ### Complex Numbers
 
-
 Complex number are composed of two numbers, calculated by <b>a + b<i>i</i></b>, where *i* is the square root of negative one. Shorthand for complex is simply `C`. Complex numbers are a compound types, which is to say they literally contain two numbers of other types. Complex numbers can be represented literally in the language using a compact notation, e.g.
 
     2+3i
@@ -124,7 +126,7 @@ By compact we mean that no spaces can be present.
 
 ### Floating Point
 
-[Floating point numbers](http://en.wikipedia.org/wiki/Floating_point) are used to represent an approximation of a real number. Like integers they have two concrete subtypes, `float.positive` and `float.negative`. Shorthands are `float`, `float+` and `float-`, as well as `F`, `F+` and `F-`.
+[Floating point numbers](http://en.wikipedia.org/wiki/Floating_point) are used to represent an approximation of a real number. Like integers they have two concrete subtypes, `float.positive` and `float.negative`. Shorthand are `float`, `float+` and `float-`, as well as `F`, `F+` and `F-`.
 
 
 ## Collection Types
@@ -135,11 +137,11 @@ Lists are an order collection of values. As was discussed in [[I Speak for the T
 
 ### Sets
 
-Sets are like lists but they cannot contain duplicate elements. Duplicates are determined by the  equivalence (`==`) function. By definition sets are also not ordered collections, however order is retained in our implementation to address the rare use cases where is would be useful (this saves us from having to have yet another type).
+Sets are like lists but they cannot contain duplicate elements. Duplicates are determined by the  equivalence (`==`) function. By definition sets are also not ordered collections, however order is retained in our implementation to address the use cases where is would be useful (this saves us from having to have yet another type).
 
 ### Sequences & Ranges
 
-Sequences represent an on going stream of values. They can be worked with in almost the exact manner as lists, but they do not have a specific set of elements. Rather the elements are generated. Sequences utilize the `succ` and `pred` functions (short for successor and predecessor, respectively) to determine their iterative values. They are implemented lazily, so they can be worked with without inducing infinite processing. Ranges are a subtype of Sequences that have defined sentinels. Whereas Sequences can go on forever, Ranges have these bounds which they cannot go beyond.
+Sequences represent an on going stream of values. They can be worked with in almost the exact manner as lists, but they do not have a specific set of elements. Rather the elements are generated. Sequences utilize the `succ` and `pred` functions (short for successor and predecessor, respectively) to determine their iterative values. They are implemented lazily, so they can be worked with without inducing infinite processing. Ranges are a subtype of Sequences that have defined sentinels. Whereas Sequences can go on forever, Ranges have bounds which they cannot go beyond.
 
 ### Trees
 
@@ -185,8 +187,6 @@ A symbol is a code-point of an encoding. For example, UTF-8 is a variable-width 
 Text, generally known as *strings* in other languages, provides a way to represent what people type. You know, like the stuff you are reading right now. They are easily created using double-quotes.
 
     "Hello World"
-
-TODO: We are debating if texts should be a subtype of List, i.e. a list of symbols. Or if they should have their own representation that simply shares many of the same behaviors. In either case strings also have an assigned encoding, such as `utf-8` the default.
 
 ### Blob
 
