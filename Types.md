@@ -1,8 +1,8 @@
 March is a strongly typed language. Types are significant because March is also highly polymorphic, which is to say that function definitions differ based on the types of arguments they accept. While an type inference engine may be brought to the language at a later time, for now types signatures are required for all definitions. 
 
-In March, primitive types are called *concrete types* because they are directly implemented in the host language (the language in which March is implemented). Where as *abstract types* are mutually exclusive sets of primitive types. In March, many types that are typically primitive types in other languages, are instead constructed types, as will be made clear in what follows. *Composite types*, in contrast, are types defined in March itself and composed of any variety of other types. Some languages refer to these as *records* or *structs*. When they are referred to in the context of a current project they are often called the project's *custom types*.
+In March, primitive types are called *concrete types* because they are directly implemented in the host language (the language in which March is implemented). Where as *abstract types* are mutually exclusive sets of primitive types. In March, many types that are typically primitive types in other languages, are instead constructed types, as will be made clear in what follows. *Composite types*, in contrast, are types defined in March itself and composed of any variety of other types. Some languages refer to these as *records* or *structs*. When they are referred to in the context of a current project they are sometimes called the project's *custom types*.
 
-If you are like me, you prefer to get a quick overview of everything upfront, and then take in the details afterward. So to that end, here is rough cheat-sheet of the all the core language types.
+If you are like me, you prefer to get a quick overview of everything upfront, and then take in the details afterward. So to that end, here is rough cheat-sheet of the all the core language types. Below is table listing all built-in types. To the left is the full canonical name of the type, followed by the common name and then aliases. The common name is what March typically uses in error messages and the like rather then the full name in order to keep messages concise. Notice also that common mathematical alias are provided, which should give mathematicians something to cheer about.
 
 **NOTE THIS IS A WORK IN PROGRESS**
 
@@ -58,7 +58,7 @@ Note that type names are not case-sensitive. So, for example, `Int` and `int` wo
 
 ### Integral Numbers
 
-*Integral numbers* are numbers that have no fractional part. They are commonly called *integers*. Unlike other programming languages integers in March are not a single data type. Rather, they come in a three concrete types and four non-concrete compositional types.
+*Integral numbers* are numbers that have no fractional part. They are commonly called *integers*. Unlike other programming languages integers in March are not a single data type. Rather, they come in a three concrete types and three abstract types.
 
 #### Zero
 
@@ -74,9 +74,9 @@ Is more commonly written:
 
 #### Positive Integers
 
-The *positive integers* are the set of integral numbers we use to count, hence they are sometimes called the counting numbers. Starting at one, they proceed upward in an orderly fashion adding one in natural succession, e.g. 1, 2, 3, &c. For this reason they are also called the *natural numbers*. It's an apropos name since natural numbers, including zero, are the basis for all other numbers. (Note. Modern definitions include zero as part of the natural numbers, but for our purposes it is best to use the old ways and leave it out.) 
+The *positive integers* are the set of integral numbers we use to count, hence they are sometimes called the counting numbers. Starting at one, they proceed upward in an orderly fashion adding one in natural succession, e.g. 1, 2, 3, and so on. For this reason they are also called the *natural numbers*. It's an apropos name since natural numbers, including zero, are the basis for all other numbers. (Note that modern definitions include zero as part of the natural numbers, but for our purposes we use the old ways and leave it out.) 
 
-In March, the positive integers are a concrete type. On 64-bit systems they are represented by default by a full 64-bit word, and thus can range from 1 to 2^64. In code their full name is `number.integer.positive`, but more commonly referred to as `natural or `int+`.
+In March, the positive integers are a concrete type. On 64-bit systems they are represented by default by a full 64-bit word, and thus can range from 1 to 2^64. In code their full name is `number.integer.positive`, but more commonly referred to as `natural` or `int+`.
 
 #### Negative Integers
 
@@ -84,11 +84,9 @@ Conversely, the *negative integers* are the set of integral numbers produced by 
 
 Negative integers are represented in the same manner that positive integers are, having a range from -1 to -2^64. In code the formal name is `number.integer.negative` but is more commonly referred to as `unnatural` or `int-`.
 
-#### Integer Compositions
+#### Abstract Integer Types
 
-The *integer* type itself is a non-concrete type composed of the three concrete integer types: positive integers, negative integers and zero. There are also two other non-concrete integer types, the non-positive integers and non-negative integers.
-
-Below is table listing all the integer types. To the left is the full canonical name of the type, followed by the common name and then aliases. The common name is what March typically uses in error messages and the like rather then the full name in order to keep messages concise. Notice also that common mathematical alias are provided, which should give mathematicians something to cheer about.
+The *integer* type itself is an abstract type consisting of the set of the three concrete integer types: positive integers, negative integers and zero. There are also two other abstract integer types, the non-positive integers and non-negative integers consisting of zero and negative integers, and zero and positive integers respectively.
 
 
 ### Rational Numbers
