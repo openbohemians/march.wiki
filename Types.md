@@ -6,38 +6,44 @@ If you are like me, you prefer to get a quick overview of everything upfront, an
 
 **NOTE THIS IS A WORK IN PROGRESS**
 
-    TYPE       SHORT ALIASES        LONG ALIASES                      CONSTRUCTION
+    TYPE       SHORT ALIASES        LONG NAME                         ABSTRACT CONSTRUCTION
 
-    num        r                    number, real                      quo  | float
-    int        z                    integer                           int- | zero | int+
-    zero       0                    zero-integral             
-    int+       z+, nat, n           positive-integer          
-    int-       z-, unt, u           negative-integer          
-    int*       z*                   non-negative-integer              zero | int+
-    int~       z~                   non-positive-integer              int- | zero
-    quo,       q                    quotient, ratio
-    quo0       q0, ratio0           zero-quotient, zero-ratio
-    quo+       q+, ratio+           positive-quotient, "-ratio
-    quo-       q-  ratio-           negative-quotient, "-ratio
-    quo*       q*, ratio*           non-negative-quotient, "-ratio    quo0 | quo+
-    quo~       q~, ratio~           non-positive-quotient, "-ratio    quo- | quo0
-    float      fp                   floating-point
-    complex    c                    complex
-    imaginary  ix                   imaginary
-    money      m, $                 currency
-
-    set        s
-    list       l
-    seq                             sequence 
-    rng                             range
-    map                             mapping
-    dict       d                    dictionary
-    tree       tr                   tree
-    matrix     x                    matrix
-
-    bool       b                    boolean
     true       t
     false      f
+    bool       b                    boolean                           true | false
+
+    zero       0                    zero
+    int+       z+, nat, n           integer.positive
+    int-       z-, unt, u           integer.negative
+    int        z                    integer                           int- | zero | int+
+    int*       z*                   integer.non-negative              zero | int+
+    int~       z~                   integer.non-positive              int- | zero
+
+    quo        q                    quotient                          quo- | quo0 | quo+
+    quo0       q0                   quotient.zero
+    quo+       q+                   quotient.positive
+    quo-       q-                   quotient.negative
+    quo*       q*                   quotient.non-negative             quo0 | quo+
+    quo~       q~                   quotient.non-positive             quo- | quo0
+
+    float      fp                   floating-point
+
+    complex    c                    complex
+    imaginary  ix                   imaginary
+
+    real       r                    number                            int  | quo  | complex | float
+
+    money      m, $                 currency
+
+    list       l
+    set        s
+    map                             mapping
+    dict       d                    dictionary
+    tree       y                    tree
+    matrix     x                    matrix
+
+    seq                             sequence
+    rng                             range
 
     name
     sym                             symbol
