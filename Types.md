@@ -1,8 +1,31 @@
-March is a strongly typed language. Types are significant because March is also highly polymorphic, which is to say that function definitions differ based on the types of arguments they accept. While an type inference engine may be brought to the language at a later time, for now types signatures are required for all definitions. 
+March is a strongly typed language. Types are significant because March is also highly polymorphic, which is to say that function definitions differ based on the types of arguments they accept. While a type inference engine may be brought to the language at a later time, for now types signatures are required for all definitions. 
 
-In March, primitive types are called *concrete types* because they are directly implemented in the host language (the language in which March is implemented). Where as *abstract types* are mutually exclusive sets of primitive types. In March, many types that are typically primitive types in other languages, are instead constructed types, as will be made clear in what follows. *Composite types*, in contrast, are types defined in March itself and composed of any variety of other types. Some languages refer to these as *records* or *structs*. When they are referred to in the context of a current project they are sometimes called the project's *custom types*.
+March has three general kinds of types. It's primitives are called *concrete types*, because they are directly implemented in the host language (the language in which March is implemented). From these *abstract types* are defined as specific refinements or sets of concrete types. And, *composite types* are user defined types composed of other types; some languages refer to these as records or structs. When the later two types are referred to in the context of a current project they are sometimes called the project's *custom types*.
 
 If you are like me, you prefer to get a quick overview of everything upfront, and then take in the details afterward. So to that end, here is rough cheat-sheet of the all the core language types. Below is table listing all built-in types. To the left is the full canonical name of the type, followed by the common name and then aliases. The common name is what March typically uses in error messages and the like rather then the full name in order to keep messages concise. Notice also that common mathematical alias are provided, which should give mathematicians something to cheer about.
+
+
+
+
+Numbers come in three basic types, *integral*, *rational* and *complex*. Each of which can also be *rotational* or *non-rotational*. When specifying a specific number type, each form has a beginning and an ending sentinel. In addition, rational and complex number have a precision. So, for example a full type specification:
+
+   {0 5 number}
+ 
+Which means any whole number between zero and five. Likewise, a rational example:
+
+   {-0.1 0.1 0.1 number}
+
+Of course, certain number types are commonly used so aliases are provided.
+
+    i - any integer (-infinity to infinity)
+    n - any natural number (0 to infinity)
+    r - any rational number (-infinity to infinity) w/ infinite precision
+
+In the underlying implementation, a natural word size is used to represent potentially infinite numbers, and only if the number surpasses the limits of the word size is it then expanded to accommodate the larger size as necessary.
+
+Rotational numbers can be imagined as existing on a circular number line, rather than a linear one. If a number should surpass it's maximum value it will come around to it's minimum value. It thus makes little sense to define a rotational number with an infinite sentinel.
+
+Note that type names are not case-sensitive. So, for example, `Int` and `int` would mean the same thing.
 
 **NOTE THIS IS A WORK IN PROGRESS**
 
@@ -58,9 +81,30 @@ All types can be roughly divided into four groups based on their underlying data
 
 ## Numerical Types
 
-March represents numbers in a rather unique way. It begins with the natural numbers and extrapolates all the the the other numerical types from them (with the exception of floating point numbers). All numeric types have upper and lower bounds determined by the natural word size of the computer architecture, but these limits can be increased to any size necessary to support precision mathematics.
+March represents numbers in a rather unique way. It begins with the natural numbers and extrapolates all the the the other numerical types from them (with the exception of floating point numbers). All numeric types have upper and lower bounds and a precision. What is most interesting about specifying numbers in March is that it is unecessary to specify the specific underlying data structure used. In other languages you might have to specify int8, uint16, float64, or what have you, to specify the kind and bit-size of the number. In March, you simply specify exactly what you need and the language takes care the exact representation. So for example, a programmer may need a number ranging from 0 to 100.
 
-Note that type names are not case-sensitive. So, for example, `Int` and `int` would mean the same thing.
+    (0 100 num)
+
+We can even give this specific type a name, thus creating a custom abstract type.
+
+    score: (0 100 num) type
+
+So now *scores* can be used as part of the type signatures to define functions.
+
+    bump: (score -> score) def
+      + 10
+
+We can do likewise with rational numbers.
+
+    (0 1 .01 num)
+
+In this case we have specified a rational number between 0 and 1 with a precision of 1/100th. Notice we did not have to specify that the type was rational. We need only specify that it is a number. March can infer that it must be a rational type from the use of the fractional precision. March is also aware of ratios, so the above could also be written:
+
+    (0 1 1/100 num)
+
+
+TODO: complex numbers
+
 
 ### Integral Numbers
 
@@ -135,9 +179,11 @@ By compact we mean that no spaces can be present.
 
 ## Collection Types
 
+The uniqueness of March's number types is no exception. March also represents collection types just as uniquely.
+
 ### Lists
 
-Lists are an order collection of values. As was discussed in [[I Speak for the Trees]] they are implemented as binary search trees, but that is generally invisible to the programmer.
+Lists are an order collection of values. As is discussed in [[I Speak for the Trees]] they are implemented as binary search trees, but that is generally invisible to the programmer.
 
 ### Sets
 
