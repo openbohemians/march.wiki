@@ -1,29 +1,14 @@
-March is a strongly typed language. Types are significant because March is also highly polymorphic, which is to say that function definitions differ based on the types of arguments they accept. While a type inference engine may be brought to the language at a later time, for now types signatures are required for all definitions. 
+March is a strongly typed language. Types are significant because March is also a highly polymorphic language, which is to say that function definitions differ based on the types of arguments they accept. For this reason type signatures are required for all definitions. 
 
-March has three general kinds of types. It's primitives are called *concrete types*, because they are directly implemented in the host language (the language in which March is implemented). From these *abstract types* are defined as specific refinements or sets of concrete types. And, *composite types* are user defined types composed of other types; some languages refer to these as records or structs. When the later two types are referred to in the context of a current project they are sometimes called the project's *custom types*.
+A type inference engine may be brought to the language at a later time, which would make the type signatures optional.
+
+March has three kinds of type definition. It's primitives are called *concrete types*, because they are directly implemented in the host language (the language in which March is implemented). From these, *abstract types* are defined as specific refinements and sets of concrete types. And, *composite types* are user defined types composed of other types; some languages refer to these as records or structs. When the later two types are referred to in the context of a current project they are sometimes called the project's *custom types*.
 
 If you are like me, you prefer to get a quick overview of everything upfront, and then take in the details afterward. So to that end, here is rough cheat-sheet of the all the core language types. Below is table listing all built-in types. To the left is the full canonical name of the type, followed by the common name and then aliases. The common name is what March typically uses in error messages and the like rather then the full name in order to keep messages concise. Notice also that common mathematical alias are provided, which should give mathematicians something to cheer about.
 
 
 
 
-Numbers come in three basic types, *integral*, *rational* and *complex*. Each of which can also be *rotational* or *non-rotational*. When specifying a specific number type, each form has a beginning and an ending sentinel. In addition, rational and complex number have a precision. So, for example a full type specification:
-
-   {0 5 number}
- 
-Which means any whole number between zero and five. Likewise, a rational example:
-
-   {-0.1 0.1 0.1 number}
-
-Of course, certain number types are commonly used so aliases are provided.
-
-    i - any integer (-infinity to infinity)
-    n - any natural number (0 to infinity)
-    r - any rational number (-infinity to infinity) w/ infinite precision
-
-In the underlying implementation, a natural word size is used to represent potentially infinite numbers, and only if the number surpasses the limits of the word size is it then expanded to accommodate the larger size as necessary.
-
-Rotational numbers can be imagined as existing on a circular number line, rather than a linear one. If a number should surpass it's maximum value it will come around to it's minimum value. It thus makes little sense to define a rotational number with an infinite sentinel.
 
 Note that type names are not case-sensitive. So, for example, `Int` and `int` would mean the same thing.
 
@@ -81,29 +66,45 @@ All types can be roughly divided into four groups based on their underlying data
 
 ## Numerical Types
 
-March represents numbers in a rather unique way. It begins with the natural numbers and extrapolates all the the the other numerical types from them (with the exception of floating point numbers). All numeric types have upper and lower bounds and a precision. What is most interesting about specifying numbers in March is that it is unecessary to specify the specific underlying data structure used. In other languages you might have to specify int8, uint16, float64, or what have you, to specify the kind and bit-size of the number. In March, you simply specify exactly what you need and the language takes care the exact representation. So for example, a programmer may need a number ranging from 0 to 100.
+March represents numbers in a rather unique way. All numeric types have upper and lower bounds and a precision. What is most interesting about specifying numbers in March is that it is unnecessary to specify the underlying data structure used. In other languages, the salient point is to define the bit-size of the numerical type, e.g. `int8`, `uint16` or `float64`, or what have you. Even if not specifically given, a default bit-size remains. In March, the salient point is not the bit-size but the actual requirements of the program. A number type specifies exactly what is needed numerically and March takes care of determining the best underlying structure to provide it.
 
-    (0 100 num)
+Numbers come in three basic types, *integral*, *rational* and *complex*. Each of which can also be *rotational* or *non-rotational*. When specifying a specific number type, each form has a beginning and an ending sentinel. In addition, rational and complex number have a precision. So, for example a full type specification:
 
-We can even give this specific type a name, thus creating a custom abstract type.
+    {0 5 number}
+ 
+Which means any whole number between zero and five. Likewise, a rational example:
 
-    score: (0 100 num) type
+    {-0.1 0.1 0.1 number}
 
-So now *scores* can be used as part of the type signatures to define functions.
+In this case we have specified a rational number between 0 and 1 with a precision of 1/100th. Notice we did not have to specify that the type was rational. We need only specify that it is a number. March can infer that it must be a rational type from the use of the fractional precision. March is also aware of ratios, so the above could also be written:
+
+    {0 1 1/100 number}
+
+In the underlying implementation, a CPU's natural word size is used to represent potentially infinite numbers, and only if the number surpasses the limits of the word size is it then expanded to accommodate the larger size as necessary.
+
+Rotational numbers can be imagined as existing on a circular number line, rather than a linear one. If a number should surpass it's maximum value it will come around to it's minimum value, and vice versa. It thus makes little sense to define a rotational number with an infinite sentinel.
+
+    {0 100 rotation}
+
+TODO: complex numbers
+
+Type specifications can be given a name, thus creating a custom abstract type.
+
+    score: {0 100 number} typedef
+
+So now *scores* can be used as part of the type signatures to define words.
 
     bump: (score -> score) def
       + 10
 
-We can do likewise with rational numbers.
+Of course, certain number types are commonly used so aliases are provided.
 
-    (0 1 .01 num)
-
-In this case we have specified a rational number between 0 and 1 with a precision of 1/100th. Notice we did not have to specify that the type was rational. We need only specify that it is a number. March can infer that it must be a rational type from the use of the fractional precision. March is also aware of ratios, so the above could also be written:
-
-    (0 1 1/100 num)
+    i - any integer (-infinity to infinity)
+    n - any natural number (0 to infinity)
+    r - any rational number (-infinity to infinity) w/ infinite precision
 
 
-TODO: complex numbers
+
 
 
 ### Integral Numbers
@@ -179,26 +180,49 @@ By compact we mean that no spaces can be present.
 
 ## Collection Types
 
-The uniqueness of March's number types is no exception. March also represents collection types just as uniquely.
+As with numerical types, collection types are specified in at a higher level. The overarching concept is to describe the type of collection needed and let March determine the best underlying data structure for the job. To do this, we must break down the defining characteristics of a collection.
+
+First and most obvious is *size*. A list with a fixed size can often be implemented with better performance than one with an indefinite size.
+
+Another defining characteristic of collections is *order*. Ordered collections may be *indexable* or simply *successive*. However, in March all ordered collections are also indexable.
+
+Uniqueness is another defining characteristic. List that do now allow duplicate entries (and usually are not ordered) are commonly called *sets*. Uniquness is determined by *hash equality*.
+
+Collections can also be limited by the type of object they may contain. For instance, a program may need a list of scores, so there is no need to allow any other type in the collection than a number.
+
+Finally collections have performance characteristics. These break down into two groups: computation and memory. In addition collections can be characterized by the performance of certain operations, such as access and insertion. These characteristics generally do not need to be specified (and in  the initial versions of the language will not be supported) because March will make educated determinations based on other characteristics and the nature of the underlying implementation.
+
+In most strongly typed languages, collection types come in a variety of forms, all designed to target specific performance criteria. While March likewise can support such specialized types, it goes to great lengths to utilize a single type that is well suited for almost all purposes. This eliminates the need for many of these special types except in the most extreme performance driven cases.
+
+Underneath the hood, collections are implemented as a special type of tree called a *rope*. Ropes are very similar to b-trees. Ropes consist of two parts, a contiguous memory block representing a fixed subset of the collection and a binary search tree linking these segments together. Lets consider an example, take the list `[1 2 3 4 5 6]`. If the segment size of each node is three, then the collection would be represented as:
+
+           (root)
+          /        \
+    [1 2 3]   [4 5 6]
+
+Why would we want to represent a list this way? In functional languages, lists are typically *linked lists*. Linked lists are easily altered --simply link in another node, but they have terrible access times. Finding an item in a linked list takes O(n) time. Still other languages implement lists as *arrays*. These are very good at access, O(1) time, but alteration falls of a cliff at O(n). March's ropes, on the other hand, are easily altered and yet can still locate items quickly in O(log n/s) time. This strikes a remarkably good balance between access and alteration. Roughly speaking we are getting 80% of the performance without any of the pain.
+
+There's another nice feature about ropes. The programmer need not consider them as anything more than binary search trees. Even though they implemented in segments, this is performance optimization. The general interface is exactly the same as a BST.
 
 ### Lists
 
-Lists are an order collection of values. As is discussed in [[I Speak for the Trees]] they are implemented as binary search trees, but that is generally invisible to the programmer.
+Lists are an ordered collection of values. As is discussed in [[I Speak for the Trees]] they are implemented as binary search trees instead of the typical linked list used by most other language. This bestows some marked advantages, at the expense of some memory efficiency.
 
 ### Sets
 
-Sets are like lists but they cannot contain duplicate elements. Duplicates are determined by the  equivalence (`==`) function. By definition sets are also not ordered collections, however order is retained in our implementation to address the use cases where is would be useful (this saves us from having to have yet another type).
+Sets are like lists but they cannot contain duplicate elements. Duplicates are determined by *hash equality*. By definition, sets are also not ordered collections, however order is retained in March to address the use cases where is would be useful (this saves us from having to have yet another type).
 
-### Sequences & Ranges
-
-Sequences represent an on going stream of values. They can be worked with in almost the exact manner as lists, but they do not have a specific set of elements. Rather the elements are generated. Sequences utilize the `succ` and `pred` functions (short for successor and predecessor, respectively) to determine their iterative values. They are implemented lazily, so they can be worked with without inducing infinite processing. Ranges are a subtype of Sequences that have defined sentinels. Whereas Sequences can go on forever, Ranges have bounds which they cannot go beyond.
+    {number unique ordered}
 
 ### Trees
 
-Trees are a branching data structure composed of nodes. Nodes contain a value and pointers to one or more other nodes. Nodes with only one value and one link form *linked lists*. (Can we call them *vines*? ^_^)
-Nodes can also point backward, at prior nodes along the same branch, to form *graphs*. 
+Trees are a branching data structure composed of nodes. Nodes contain a value and pointers to one or more other nodes. Nodes with only one value and one link form *linked lists*. (Can we call them *vines*? ^_^) Nodes can also point backward, at prior nodes along the same branch forming bidirectional links. These are called *navigational trees* since they allow the structure to be navigated in either direction. ... blah blah ... form *graphs*. 
 
-### Dictionaries
+    {4 tree navigable}
+
+This would define a bidirectional tree with four links per node.
+
+### Keys
 
 Dictionaries are kind of like functions. In fact, it is not a far stretch to say dictionaries are to functions as lists are to sequences. Dictionaries can be thought of as two-column lookup tables. Given a key they will return a value that is associated with that key.
 
@@ -220,6 +244,11 @@ Okay, it kind of sucks in ASCIIart, but you can see that each corner node has th
 Matrices can be created syntactically by nesting lists and then casting them to matrix type.
 
     [ [ 1 2 3 ] [ 4 5 6 ] [ 7 8 9 ] ] matrix
+
+
+### Sequences & Ranges
+
+Sequences represent an on going stream of values. They can be worked with in almost the exact manner as lists, but they do not have a specific set of elements. Rather the elements are generated. Sequences utilize the `succ` and `pred` functions (short for successor and predecessor, respectively) to determine their iterative values. They are implemented lazily, so they can be worked with without inducing infinite processing. Ranges are a subtype of Sequences that have defined sentinels. Whereas Sequences can go on forever, Ranges have bounds which they cannot go beyond.
 
 
 ## Other Types
