@@ -2,10 +2,9 @@ March is a strongly typed language. Types are significant because March is also 
 
 A type inference engine may be brought to the language at a later time, which would make the type signatures optional.
 
-March has three kinds of type definition. It's primitives are called *concrete types*, because they are directly implemented in the host language (the language in which March is implemented). From these, *abstract types* are defined as specific refinements and sets of concrete types. And, *composite types* are user defined types composed of other types; some languages refer to these as records or structs. When the later two types are referred to in the context of a current project they are sometimes called the project's *custom types*.
+March has three kinds of types. *Primitives*, also called *concrete types*, are directly implemented in the host language (the language in which March is implemented). From these, *abstract types* are defined as specific refinements on and/or sets of concrete types. And, *composite types* are types defined in March composed of other types; some languages refer to these as records or structs.
 
-
-Type specifications can be given a name, thus creating a custom abstract type.
+ specifications can be given a name, thus creating a custom abstract type.
 
     score: (0 100 number) def
 
@@ -78,11 +77,11 @@ All types can be roughly divided into four groups based on their underlying data
 
 ### Nil
 
-The `nil` type simply represents n/a.
+The `nil` type simply represents the concept of *not applicable* or *void*. In boolean comparisons it is treated the same as `false`.
 
 ### Boolean
 
-There are two specific bools, `true` and `false`.
+The `boolean` type is an abstract enumeration of `true` and `false`. In type signatures it is abbreviated as `bool` or simply `b`.
 
 ### Name
 
@@ -92,15 +91,16 @@ A name is simply an alphanumeric string of characters which has been assigned a 
 
 A character is a code-point of an encoding. For example, UTF-8 is a variable-width encoding that can represent every character in the Unicode character set, whose first 7-bit code-points correspond to traditional ASCII. Every character therefore has two pieces of information: the encoding and the code-point. Characters are refereed to as `char` in March.
 
-### Blob
+### Bitmap
 
-A blob is simply a raw window to memory. In some ways it can be thought of as a list of bits, or a list of bytes. It is `bit*.
+A bitmap is simply a raw window to memory. In some ways it can be thought of as an array of bits, or an array of bytes, but it is more flexible in that it can be handled in sized portions.
+
 
 ## Numerical Types
 
 March represents numbers in a rather unique way. All numeric types have upper and lower bounds and a precision. What is most interesting about specifying numbers in March is that it is unnecessary to specify the underlying data structure used. In other languages the salient point is to define the bit-size of the numerical type, e.g. `int8`, `uint16` or `float64`. Even if not specifically given, a default bit-size remains. In March, the salient point is not the bit-size but the actual requirements of the program. A number type specifies exactly what is needed numerically and March takes care of determining the best underlying structure to provide it.
 
-Numbers come in three basic types, *integral*, *rational* and *complex*. Each of which can also be *rotational*. 
+Numbers come in four basic types, *integral*, *rational*, *floating point* and *complex*. Each of these can  can also be *rotational*.
 
 ### Integral Numbers
 
@@ -108,18 +108,22 @@ Numbers come in three basic types, *integral*, *rational* and *complex*. Each of
 
 ### Rational Numbers
 
-*Rational numbers*, also called *quotients*, represent the ratio between two integers. This makes it possible to represent any computable number. In code rational numbers have a literal notation of `n/d` where `n` is the dividend and `d` is the divisor.
+*Rational numbers*, also called *quotients*, represent the ratio between two integers. This makes it possible to represent any computable number. In code rational numbers have a literal notation of `n/d` where `n` is the dividend and `d` is the divisor. Unlike almost all other languages, March favors rational numbers over floating point number, favoring precision over speed.
+
+### Floating Point
+
+[Floating point numbers](http://en.wikipedia.org/wiki/Floating_point) are used to represent an approximation of a real number. Precision for a floating point is only an minimum average, because floating point numbers do not have uniform spacing. Floating point numbers are useful when an *approximation* is satisfactory. Floating point number's are always specified with subtending `f`, e.g. `10.5f`. If the `f` is not given the number will be interpreted as a rational number instead.
 
 ### Complex Numbers
 
-Complex number are composed of two numbers, calculated by <b>a + b<i>i</i></b>, where *i* is the square root of negative one. Shorthand for complex is simply `C`. Complex numbers are a compound types, which is to say they literally contain two numbers of other types. Complex numbers can be represented literally in the language using a compact notation, e.g.
+Complex number are composed of two numbers, calculated by <b>a + b<i>i</i></b>, where *i* is the square root of negative one. Shorthand for complex is simply `c`. Complex numbers are a compound types, which is to say they literally contain two numbers of other types. Complex numbers can be represented literally in the language using a compact notation (by compact we mean that no spaces can be present), e.g.
 
     2+3i
     -1+2i 
     1.5+2.3i
     1/2+10/5i
 
-By compact we mean that no spaces can be present.
+### Specifying Number Types
 
 When specifying a specific number type, each form has a beginning and an ending sentinel. In addition, they have an optional precision. So, for example a full type specification:
 
@@ -139,6 +143,8 @@ Rotational numbers can be imagined as existing on a circular number line, rather
 
     0 100 rotation
 
+### Built-in Numerical Abstractions
+
 Of course, certain number types are commonly used so aliases are provided.
 
   * `i` / `int` / `integer` - Integral numbers from -infinity to +infinity.
@@ -150,12 +156,6 @@ Of course, certain number types are commonly used so aliases are provided.
   * `r` / `ratio` / `rational` - Any rational number from -infinity to infinity w/ arbitrary precision.
 
 
-
-### Floating Point
-
-[Floating point numbers](http://en.wikipedia.org/wiki/Floating_point) are used to represent an approximation of a real number. Precision can not be specified for floating point numbers because they do not have uniform spacing. Floating point numbers are useful when an *approximation* is satisfactory. Floating number's are always specified with subtending `f`, e.g. `10.5f`. If the `f` is not given the number will be interpreted as a rational number instead.
-
-
 ## Vector / Matrix
 
 To speed numerical calculations March can handle numerical collections with a special type  arbitrary collections. These are called vectors or matrices. Vectors have a fixed size, fixed dimensions and they are immutable. 
@@ -164,6 +164,23 @@ To speed numerical calculations March can handle numerical collections with a sp
     [[1 2 3] [6 7 8]]
 
 Because of the specific limitations compared to arbitrary collections, it is sometimes better to use a different collection type even if it contains only numbers.
+
+Matrices can be thought of simply as a table of values with any number of dimensions. A one dimension matrix is very much like a list, but matrices are not represented in memory in the same way. Unlike lists, matrices are generally small in size. A list could easily have 10,000 items. Matrices, on the other hand, are almost always limited to just a few items in any direction. For this reason they are represented by a doubly cross-linked subtype of a Tree/Graph. Here's a visualization of a 2d 3x3 matrix.
+
+    a - b - c
+    | X | X |
+    d - e - f
+    | X | X |
+    g - h - i
+
+Okay, it kind of sucks in ASCIIart, but you can see that each corner node has three links, each side node has five and center nodes have eight. The number of links increases, of course, with each additional dimension.
+
+Matrices can be created syntactically by nesting lists and then casting them to matrix type.
+
+    [ [ 1 2 3 ] [ 4 5 6 ] [ 7 8 9 ] ] matrix
+
+
+
 
 ## Collection Types
 
@@ -239,29 +256,13 @@ Dictionaries are kind of like functions. In fact, it is not a far stretch to say
     [['a 1] ['b 2]] dict
     'a lookup  -> 1
 
-### Matrices
-
-Matrices can be thought of simply as a table of values with any number of dimensions. A one dimension matrix is very much like a list, but matrices are not represented in memory in the same way. Unlike lists, matrices are generally small in size. A list could easily have 10,000 items. Matrices, on the other hand, are almost always limited to just a few items in any direction. For this reason they are represented by a doubly cross-linked subtype of a Tree/Graph. Here's a visualization of a 2d 3x3 matrix.
-
-    a - b - c
-    | X | X |
-    d - e - f
-    | X | X |
-    g - h - i
-
-Okay, it kind of sucks in ASCIIart, but you can see that each corner node has three links, each side node has five and center nodes have eight. The number of links increases, of course, with each additional dimension.
-
-Matrices can be created syntactically by nesting lists and then casting them to matrix type.
-
-    [ [ 1 2 3 ] [ 4 5 6 ] [ 7 8 9 ] ] matrix
-
 
 ### Sequences & Ranges
 
 Sequences represent an on going stream of values. They can be worked with in almost the exact manner as lists, but they do not have a specific set of elements. Rather the elements are generated. Sequences utilize the `succ` and `pred` functions (short for successor and predecessor, respectively) to determine their iterative values. They are implemented lazily, so they can be worked with without inducing infinite processing. Ranges are a subtype of Sequences that have defined sentinels. Whereas Sequences can go on forever, Ranges have bounds which they cannot go beyond.
 
 
-## Other Types
+## Functional Types
 
 
 ### Lambdas
@@ -271,6 +272,10 @@ Lambdas are blocks of code. They can be invoked and will run with their own "min
     \( 1 2 + ) call
     => 3
 
+
+## Protocols
+
+Protocols define interfaces that types must support to... protocols make it possible to substitue one type for another, so long as the same protocol is supported. Protocols are similiar to abstract types in that they can stand for more than one actual type.
 
 
 
