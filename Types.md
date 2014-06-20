@@ -238,17 +238,6 @@ Why would we want to represent a list this way? In functional languages, lists a
 
 There's another nice feature about ropes. The programmer need not consider them as anything more than binary search trees. Even though they implemented in segments, this is performance optimization. The general interface is exactly the same as a BST.
 
-### String
-
-A string is a collection of characters.
-
-### Text
-
-Text are an abstraction on top of strings, that place them into a tree structure. These are sometimes called *ropes*. Unless provides a way to represent what people type. You know, like the stuff you are reading right now. They are easily created using double-quotes.
-
-    "Hello World"
-
-
 ### Lists
 
 Lists are an ordered collection of values. As is discussed in [[I Speak for the Trees]] they are implemented as binary search trees instead of the typical linked list used by most other language. This bestows some marked advantages, at the expense of some memory efficiency.
@@ -275,13 +264,29 @@ Dictionaries are kind of like functions. In fact, it is not a far stretch to say
     'a lookup  -> 1
 
 
-### Sequences & Ranges
+## Text Type
 
-Sequences represent an on going stream of values. They can be worked with in almost the exact manner as lists, but they do not have a specific set of elements. Rather the elements are generated. Sequences utilize the `succ` and `pred` functions (short for successor and predecessor, respectively) to determine their iterative values. They are implemented lazily, so they can be worked with without inducing infinite processing. Ranges are a subtype of Sequences that have defined sentinels. Whereas Sequences can go on forever, Ranges have bounds which they cannot go beyond.
+March does have a *string* type like most other programming languages. In March strings nothing more than char vectors. This is very similar to c/c++. However, for March the char vector is almost entirely handled beyond the purview of the programmer. Instead a `text` type is used.
+
+Text is an abstraction on top of strings, that place them into a tree structure. These are sometimes called *ropes*. 
+
+    "Hello World"
+
+Text, unlike char vectors also have an encoding. So it is possible to work a different encoding from the primary encoding.
+
+
+
 
 
 ## Functional Types
 
+### Sequences
+
+Sequences represent an on going stream of values. They're interfaces are almost exactly the same as lists, but they do not have a specific set of elements, rather the elements are generated. Sequences utilize the `succ` and `pred` functions (short for successor and predecessor, respectively) to determine their iterative values. They are implemented lazily to prevent infinite processing.
+
+### Ranges
+
+Ranges are simply a sub-type of sequences that have defined sentinels. Whereas sequences can go on indefinitely, ranges have bounds which they cannot go beyond.
 
 ### Lambdas
 
@@ -293,7 +298,10 @@ Lambdas are blocks of code. They can be invoked and will run with their own "min
 
 ## Protocols
 
-Protocols define interfaces that types must support to... protocols make it possible to substitue one type for another, so long as the same protocol is supported. Protocols are similiar to abstract types in that they can stand for more than one actual type.
+Protocols define interfaces that types must support to... Protocols make it possible to substitute one type for another, so long as the same protocol is supported. Protocols are similar to abstract types in that they can stand for more than one actual type, .
+
+
+
 
 
 
