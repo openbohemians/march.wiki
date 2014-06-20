@@ -141,22 +141,26 @@ Of course, certain number types are commonly used so aliases are provided.
 
   * `r` / `ratio` / `rational` - Any rational number from -infinity to infinity w/ arbitrary precision.
 
-    zero       0                    zero                               0  0
+Here is a list of all the abstract numeric types:
 
-    nat        n                    natural                            0  N
-    unt        u                    unnatural                         -N  0
+    NAME       SHORT NAME           LONG NAME                          RANGE & PRECISION
 
-    int        z                    integer                           -N  N
-    int+       z+,                  integer.positive                   1  N
-    int-       z-                   integer.negative                  -N -1
-    int*       z*                   integer.non-negative               0  N
-    int~       z~                   integer.non-positive              -N  0
+    zero       0                    zero                               0  0  1
 
-    quo        q                    quotient                          -N.N  N.N
-    quo+       q+                   quotient.positive                  1    N.N
-    quo-       q-                   quotient.negative                 -N.N -1
-    quo*       q*                   quotient.non-negative              0    N.N
-    quo~       q~                   quotient.non-positive             -N.N  0
+    nat        n                    natural                            0  N  1
+    unt        u                    unnatural                         -N  0  1
+
+    int        z                    integer                           -N  N  1
+    int+       z+,                  integer.positive                   1  N  1
+    int-       z-                   integer.negative                  -N -1  1
+    int*       z*                   integer.non-negative               0  N  1
+    int~       z~                   integer.non-positive              -N  0  1
+
+    quo        q                    quotient                          -N.N  N.N  0.N
+    quo+       q+                   quotient.positive                  1    N.N  0.N
+    quo-       q-                   quotient.negative                 -N.N -1    0.N
+    quo*       q*                   quotient.non-negative              0    N.N  0.N
+    quo~       q~                   quotient.non-positive             -N.N  0    0.N
 
     float      fp                   floating-point
 
@@ -186,6 +190,12 @@ Matrices can be thought of simply as a table of values with any number of dimens
 Matrices can be created syntactically by nesting lists and then casting them to matrix type.
 
     [ [ 1 2 3 ] [ 4 5 6 ] [ 7 8 9 ] ] matrix
+
+Matrices can contain any type the is represented by a fixed size number. So symbols and characters can also be used.
+
+    [ :a :b :b ]
+
+    [ 'a' 'b' 'c' ]
 
 
 
