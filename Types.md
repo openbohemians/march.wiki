@@ -29,28 +29,8 @@ Note that type names are not case-sensitive. So, for example, `Int` and `int` wo
     false      f
     bool       b                    boolean                           true | false
 
-    zero       0                    zero
-    int+       z+, nat, n           integer.positive
-    int-       z-, unt, u           integer.negative
-    int        z                    integer                           int- | zero | int+
-    int*       z*                   integer.non-negative              zero | int+
-    int~       z~                   integer.non-positive              int- | zero
+    number 
 
-    quo        q                    quotient                          quo- | quo0 | quo+
-    quo0       q0                   quotient.zero
-    quo+       q+                   quotient.positive
-    quo-       q-                   quotient.negative
-    quo*       q*                   quotient.non-negative             quo0 | quo+
-    quo~       q~                   quotient.non-positive             quo- | quo0
-
-    float      fp                   floating-point
-
-    complex    c                    complex
-    imaginary  ix                   imaginary
-
-    real       r                    number                            int  | quo  | complex | float
-
-    money      m, $                 currency
 
     list       l
     set        s
@@ -139,9 +119,15 @@ In this case we have specified a rational number between 0 and 1 with a precisio
 
 In the underlying implementation, a CPU's natural word size is used to represent potentially infinite numbers, and only if the number surpasses the limits of the word size is it then expanded to accommodate the larger size as necessary.
 
+### Rotations
+
 Rotational numbers can be imagined as existing on a circular number line, rather than a linear one. If a number should surpass it's maximum value it will come around to it's minimum value, and vice versa. It thus makes little sense to define a rotational number with an infinite sentinel.
 
     0 100 rotation
+
+### Currency
+
+...
 
 ### Built-in Numerical Abstractions
 
@@ -155,6 +141,32 @@ Of course, certain number types are commonly used so aliases are provided.
 
   * `r` / `ratio` / `rational` - Any rational number from -infinity to infinity w/ arbitrary precision.
 
+    zero       0                    zero                               0  0
+
+    nat        n                    natural                            0  N
+    unt        u                    unnatural                         -N  0
+
+    int        z                    integer                           -N  N
+    int+       z+,                  integer.positive                   1  N
+    int-       z-                   integer.negative                  -N -1
+    int*       z*                   integer.non-negative               0  N
+    int~       z~                   integer.non-positive              -N  0
+
+    quo        q                    quotient                          -N.N  N.N
+    quo+       q+                   quotient.positive                  1    N.N
+    quo-       q-                   quotient.negative                 -N.N -1
+    quo*       q*                   quotient.non-negative              0    N.N
+    quo~       q~                   quotient.non-positive             -N.N  0
+
+    float      fp                   floating-point
+
+    complex    c                    complex
+    imaginary  ix                   imaginary
+
+    real       r                    number                            int  | quo  | complex | float
+
+    money      m, $                 currency
+
 
 ## Vector / Matrix
 
@@ -165,15 +177,11 @@ To speed numerical calculations March can handle numerical collections with a sp
 
 Because of the specific limitations compared to arbitrary collections, it is sometimes better to use a different collection type even if it contains only numbers.
 
-Matrices can be thought of simply as a table of values with any number of dimensions. A one dimension matrix is very much like a list, but matrices are not represented in memory in the same way. Unlike lists, matrices are generally small in size. A list could easily have 10,000 items. Matrices, on the other hand, are almost always limited to just a few items in any direction. For this reason they are represented by a doubly cross-linked subtype of a Tree/Graph. Here's a visualization of a 2d 3x3 matrix.
+Matrices can be thought of simply as a table of values with any number of dimensions. A one dimension matrix is very much like a list, but matrices are not represented in memory in the same way. Unlike lists, matrices are generally small in size. A list could easily have 10,000 items. Matrices, on the other hand, are almost always limited to just a few items in any direction. Here's a visualization of a 3 x 3 matrix.
 
-    a - b - c
-    | X | X |
-    d - e - f
-    | X | X |
-    g - h - i
-
-Okay, it kind of sucks in ASCIIart, but you can see that each corner node has three links, each side node has five and center nodes have eight. The number of links increases, of course, with each additional dimension.
+   | a b c |
+   | d e f |
+   | g h i |
 
 Matrices can be created syntactically by nesting lists and then casting them to matrix type.
 
