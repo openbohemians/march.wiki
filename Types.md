@@ -249,6 +249,16 @@ Sets are like lists but they cannot contain duplicate elements. Duplicates are d
 
     {number collection unique sortable}
 
+### Keysets
+
+Keysets are kind of like functions. In fact, it is not a far stretch to say dictionaries are to functions as lists are to sequences. Keysets can be thought of as two-column look-up tables. Given a key they will return a value that is associated with that key.
+
+    [[a: 1] [b: 2]] dict
+    :a lookup  -> 1
+
+
+## Graph Types
+
 ### Trees
 
 Trees are a branching data structure composed of nodes. Nodes contain a value and pointers to one or more other nodes. Nodes with only one value and one link form *linked lists*. (Can we call them *vines*? ^_^) Nodes can also point backward, at prior nodes along the same branch forming bidirectional links. These are called *navigational trees* since they allow the structure to be navigated in either direction. ... blah blah ... form *graphs*. 
@@ -257,17 +267,19 @@ Trees are a branching data structure composed of nodes. Nodes contain a value an
 
 This would define a bidirectional tree with four links per node.
 
-### Keys
 
-Dictionaries are kind of like functions. In fact, it is not a far stretch to say dictionaries are to functions as lists are to sequences. Dictionaries can be thought of as two-column lookup tables. Given a key they will return a value that is associated with that key.
+## Textual Types
 
-    [['a 1] ['b 2]] dict
-    'a lookup  -> 1
+### Character
 
 
-## Text Type
 
-March does have a *string* type like most other programming languages. In March strings nothing more than char vectors. This is very similar to c/c++. However, for March the char vector is almost entirely handled beyond the purview of the programmer. Instead a `text` type is used.
+### String
+
+March has two types of strings, the first string type is nothing more than a char vector. This is very similar to how c/c++. The other string type is the same with the exception of an additional designation of a special encoding. However, for March the char vector is almost entirely handled beyond the purview of the programmer. Instead a `text` type is used.
+
+
+### Text
 
 Text is an abstraction on top of strings, that place them into a tree structure. These are sometimes called *ropes*. 
 
