@@ -53,7 +53,7 @@ Note that type names are not case-sensitive. So, for example, `Int` and `int` wo
 
 All types can be roughly divided into four groups based on their underlying data structure: binary, tuple, graph and generative. Binary types are single-entity chunks of memory. Numbers are the best example of these. Tuples are ordered collections of other types. And graphs are linked collections of other types. 
 
-## Symbolic Types
+## Basic Types
 
 ### Nil
 
@@ -66,10 +66,6 @@ The `boolean` type is an abstract enumeration of `true` and `false`. In type sig
 ### Name
 
 A name is simply an alphanumeric string of characters which has been assigned a number and stored in a look-up table. They are used ...
-
-### Character
-
-A character is a code-point of an encoding. For example, UTF-8 is a variable-width encoding that can represent every character in the Unicode character set, whose first 7-bit code-points correspond to traditional ASCII. Every character therefore has two pieces of information: the encoding and the code-point. Characters are refereed to as `char` in March.
 
 ### Bitmap
 
@@ -272,23 +268,29 @@ This would define a bidirectional tree with four links per node.
 
 ### Character
 
+A character is a code-point of an encoding. For example, UTF-8 is a variable-width encoding that can represent every character in the Unicode character set, whose first 7-bit code-points correspond to traditional ASCII. Every character therefore has two pieces of information: the encoding and the code-point. Characters are refereed to as `char` in March.
+
+
 
 
 ### String
 
 March has two types of strings, the first string type is nothing more than a char vector. This is very similar to how c/c++. The other string type is the same with the exception of an additional designation of a special encoding. However, for March the char vector is almost entirely handled beyond the purview of the programmer. Instead a `text` type is used.
 
+### Encoding
+
+An encoding is a simply a special linked header that has a enumerated type and a reference to a String (or Bitmap).
 
 ### Text
 
-Text is an abstraction on top of strings, that place them into a tree structure. These are sometimes called *ropes*. 
+Text is an abstraction on top of strings and encodings that place them into a tree structure. These are sometimes called *ropes*. When ever literal double-quote notation is used in March a Text instance is created.
 
     "Hello World"
 
 Text, unlike char vectors also have an encoding. So it is possible to work a different encoding from the primary encoding.
 
 
-
+TODO: How to handle text styles? A style mask? Or one style set per text node?
 
 
 ## Functional Types
