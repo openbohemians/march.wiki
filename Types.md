@@ -172,30 +172,6 @@ Here is a list of all the abstract numeric types:
     money      m, $                 currency
 
 
-## Vector / Matrix
-
-To speed numerical calculations March can handle numerical collections with a special type  arbitrary collections. These are called vectors or matrices. Vectors have a fixed size, fixed dimensions and they are immutable. 
-
-    [1 2 3]
-    [[1 2 3] [6 7 8]]
-
-Because of the specific limitations compared to arbitrary collections, it is sometimes better to use a different collection type even if it contains only numbers.
-
-Matrices can be thought of simply as a table of values with any number of dimensions. A one dimension matrix is very much like a list, but matrices are not represented in memory in the same way. Unlike lists, matrices are generally small in size. A list could easily have 10,000 items. Matrices, on the other hand, are almost always limited to just a few items in any direction. Here's a visualization of a 3 x 3 matrix.
-
-   | a b c |
-   | d e f |
-   | g h i |
-
-Matrices can be created syntactically by nesting lists and then casting them to matrix type.
-
-    [ [ 1 2 3 ] [ 4 5 6 ] [ 7 8 9 ] ] matrix
-
-Matrices can contain any type the is represented by a fixed size number. So symbols and characters can also be used.
-
-    [ :a :b :b ]
-
-    [ 'a' 'b' 'c' ]
 
 
 
@@ -237,6 +213,31 @@ Underneath the hood, collections are implemented conceptually as *Binary Search 
 Why would we want to represent a list this way? In functional languages, lists are typically *linked lists*. Linked lists are easily altered --simply link in another node, but they have terrible access times. Finding an item in a linked list takes O(n) time. Still other languages implement lists as *arrays*. These are very good at access, O(1) time, but alteration falls of a cliff at O(n). March's ropes, on the other hand, are easily altered and yet can still locate items quickly in O(log n/s) time. This strikes a remarkably good balance between access and alteration. Roughly speaking we are getting 80% of the performance without any of the pain.
 
 There's another nice feature about ropes. The programmer need not consider them as anything more than binary search trees. Even though they implemented in segments, this is performance optimization. The general interface is exactly the same as a BST.
+
+## Vector / Matrix
+
+To speed numerical calculations March can handle numerical collections with a special type  arbitrary collections. These are called vectors or matrices. Vectors have a fixed size, fixed dimensions and they are immutable. 
+
+    [1 2 3]
+    [[1 2 3] [6 7 8]]
+
+Because of the specific limitations compared to arbitrary collections, it is sometimes better to use a different collection type even if it contains only numbers.
+
+Matrices can be thought of simply as a table of values with any number of dimensions. A one dimension matrix is very much like a list, but matrices are not represented in memory in the same way. Unlike lists, matrices are generally small in size. A list could easily have 10,000 items. Matrices, on the other hand, are almost always limited to just a few items in any direction. Here's a visualization of a 3 x 3 matrix.
+
+   | a b c |
+   | d e f |
+   | g h i |
+
+Matrices can be created syntactically by nesting lists and then casting them to matrix type.
+
+    [ [ 1 2 3 ] [ 4 5 6 ] [ 7 8 9 ] ] matrix
+
+Matrices can contain any type the is represented by a fixed size number. So symbols and characters can also be used.
+
+    [ :a :b :b ]
+
+    [ 'a' 'b' 'c' ]
 
 ### Lists
 
