@@ -67,7 +67,7 @@ The `boolean` type is an abstract enumeration of `true` and `false`. In type sig
 
 A name is simply an alphanumeric string of characters which has been assigned a number and stored in a look-up table. They are used ...
 
-### Bitmap
+### Bitfield
 
 A bitmap is simply a raw window to memory. In some ways it can be thought of as an array of bits, or an array of bytes, but it is more flexible in that it can be handled in sized portions.
 
