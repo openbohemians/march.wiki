@@ -1,10 +1,10 @@
 ## Words
 
-The primary unit of March's syntax is the *word*. If you are familiar with Lisp, words are essentially the same thing as *atoms*. March words are of two essential kinds. *Tokens* are words are literal representations of something. For example, a number or a string of text. *Definitions* are words that have been defined to represent other words and perform calculations and actions. Sometimes people mean only the later when they use the term *word*. Regardless of kind all words are either a sequence of characters without whitespace, or enclosed by brackets where white space is allowed. 
+The primary units of March's syntax are *words* and *data*. If you are familiar with Lisp, these are essentially the same thing as *atoms*. Data are *literals* that represent something directly in the source code. For example, a number or a string of text. Words, on the other hand, are *definitions* that stand-in for other words and perform functions. Words are always a sequence of characters without white space. Where as data can be the same or enclosed by special brackets where white space are allowed. 
 
-### Postfix
+## Postfix
 
-Just like Forth our new derivative uses [postfix notation](), also known as *reverse polish notation*. Postfix notation is very convenient because it simplifies the rules of precedence. Consider the typical mathematical [infix]() notation:
+Just like Forth. March uses [postfix notation](http://en.wikipedia.org/wiki/Reverse_Polish_notation), also known as *reverse polish notation*. Postfix notation is very convenient because it simplifies the rules of precedence. Consider the typical mathematical [infix notation](http://en.wikipedia.org/wiki/Infix_notation):
 
     2 + 5 * 3    -> 30
 
@@ -16,14 +16,14 @@ With postfix notation this is not necessary. There is one logical way to do it, 
 
     2 3 + 5 *    -> 21
 
-Of course, there is one unfortunate downsides to postfix notation. Let's be completely honest here. Our culture and education has exposed us to infix notation day in and day out. We simply are not accustomed to it. Thus is feels quite awkward at first. It does take some time to acclimate to it. But if you do so, it will pay for itself many fold.
+Of course, there is one unfortunate downside to postfix notation. Let's be completely honest here. Our culture and education has exposed us to infix notation on a daily basis. We simply are not accustomed to it. Thus it feels quite awkward at first. Though it takes time to acclimate, doing so will pay dividends many times over.
 
 While our language is like Forth in the use of postfix notation, it differs from Forth's notation on a few significant accounts.
 
 
 ### Indention
 
-March can be indention sensitive. Some words take a trailing lambda argument, this argument can be satisfied with indented code. This is sometimes called *block notation*. For example:
+March can be indention sensitive. Some words take a trailing lambda argument (a lambda is an anonymous definition), this argument can be satisfied with indented code.
 
     [ 1 2 3 ] : map
         2 +
@@ -56,7 +56,9 @@ HOWEVER, IT MIGHT NOT NEED TO BE A HARD RULE. A STRONGLY ENCOURAGED CONVENTION M
 
 ### Punctuation Words
 
-Mixed alphanumeric-punctuation words are quite common in Forth. Forth required such difficult to read words for memory efficiency and for the lack of polymorphism. March has no such difficulties so these kinds of words occur much less often. Words like `0=` in Forth have been replaced with more readable words like `zero?`. As of yet there are few hard rules about this, and it may just remain a matter convention. In time we will nail down these restrictions. At the very least trailing punctuation of `?` and `!` will always be allowed.
+Mixed alphanumeric-punctuation words are quite common in Forth. Forth required such difficult to read words for memory efficiency and for its lack of polymorphism. March has no such difficulties so these kinds of words occur much less often. Words like `0=` in Forth have been replaced with more readable words like `zero?`.
+
+At the time of writing there are no hard rules about this, and it may just remain a matter convention. In time we will nail down any restrictions. At the very least trailing punctuation of `?` and `!` will always be allowed.
 
 ### Definitions
 
