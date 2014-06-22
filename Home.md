@@ -14,4 +14,4 @@
 
 ## Appendix: Development Notes
 
-i. [[I Speak for the Tress]]
+i. [[I Speak for the Trees]]
