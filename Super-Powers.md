@@ -8,16 +8,16 @@ We could define a `map` function in March as well, something like:
 
 ```  
 map (list block -> list) :
-  behead ..    -> [t] h b
+  behead :     -> [t] h b
   tuck .       -> [t] b h b
   yield .      -> [t] b v
-  map ..       -> ([t] b map) v
+  map :        -> ([t] b map) v
   cons .       -> [... v]
 ```
 
 ```  
 map (list block -> list) :
-  behead .. tuck . yield . map .. cons .
+  behead : tuck . yield . map : cons .
 ```
 
 Then we can write:
