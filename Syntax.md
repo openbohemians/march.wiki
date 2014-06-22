@@ -27,6 +27,13 @@ Is the same as writing:
 
     [ 1 2 3 ] ( 2 + ) map
 
+Hmmm... what about using a trailing colon to mean "expect my last argument next and it to be a block upto the semi-colon"?
+
+    [ 1 2 3 ] map: 2 + ;
+
+    [ int int avg ] : 
+      + 0.5 * ;
+
 Conceptually think of the code running downward adjunct to `map` rather then thinking of it as indented code coming after `map`.
 
 ### Spacing
