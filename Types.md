@@ -98,7 +98,7 @@ Since spacing is significant in March, commas and underscores are acceptable way
 
 [Floating point numbers](http://en.wikipedia.org/wiki/Floating_point) are used to represent an approximation of a real number. Precision for a floating point is only an minimum average, because floating point numbers do not have uniform spacing. Floating point numbers are useful when an *approximation* is satisfactory. Floating point number's are always specified with subtending `f`, e.g. `10.5f`. If the `f` is not given the number will be interpreted as a rational number instead.
 
-  1.0f 10f 10,000f .02f
+    1.0f 10f 10,000f .02f
 
 ### Complex Numbers
 
@@ -113,11 +113,11 @@ Complex number are composed of two numbers, calculated by <b>a + b<i>i</i></b>, 
 
 Numbers can be given in different bases by prefacing the number with a the base followed by the letter `b`. March supports up to base 36. (We may try to support up 64 in the future.)
 
-  8b00011111  6b51  8b57  16b1F
+    8b00011111  6b51  8b57  16b1F
 
 Alternately the traditional approach of a zero followed by a base letter can be used: `b` for binary, `t` for ternary, `q` for quaternary, `s` for senary, `o` for octal and `x` for hexadecimal.
 
-  0b00011111  0s51  0o57  0x1F
+    0b00011111  0s51  0o57  0x1F
 
 (The `o` was always optional for octal, should we support that too?)
 
@@ -147,8 +147,8 @@ Rotational numbers can be imagined as existing on a circular number line, rather
 
 Currency is a sub-type of rational that always uses factors of ten in the denominator. Currency, unlike floating point is perfectly precise for currency transactions. Currencies are recognized by a proceeding currency symbol. In the United States, for example, the symbol is `$`, e.g. `$9.95` and `$10,000`. The type name is simply `currency`, but can be abbreviated by an isolated currency symbol.
 
-  withdraw: (account $ -> $) :
-    ...
+    withdraw: (account $ -> $) :
+      ...
 
 ### Built-in Numerical Abstractions
 
