@@ -8,12 +8,16 @@ We could define a `map` function in March as well, something like:
 
 ```  
 map (list block -> list) :
-  behead ..     -> [t] h b
-  dup .         -> [t] h b b
-  swap ..       -> [t] b h b
-  yield .       -> [t] b v
-  map ..        -> [t] b map v
-  cons .        -> [... v]
+  behead ..    -> [t] h b
+  tuck .       -> [t] b h b
+  yield .      -> [t] b v
+  map ..       -> ([t] b map) v
+  cons .       -> [... v]
+```
+
+```  
+map (list block -> list) :
+  behead .. tuck . yield . map .. cons .
 ```
 
 Then we can write:
@@ -22,12 +26,12 @@ Then we can write:
 
 March can also use pattern matching and list comprehensions.
 
-    [1 2 3] [ 1 + . | @ ] .  -> [ 2 3 4]
+    [1 2 3] [ 1 +. | @. ].  -> [ 2 3 4]
 
 Which essentially says to apply `1 +` to the head of the list and recursively apply the same comprehension to the tail of the list. We could use this to write a much nicer version of the `map` word, e.g.
 
     map (list block -> list) :
-      [ . | @ ] .
+      [ . | @ . ] .
 
 (TODO: Should head and tail be reversed for March since the stack is appended to the left?)
 
