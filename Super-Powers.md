@@ -37,13 +37,13 @@ map (list block -> list) :
 But we can also use comprehensions and build the map directly.
 
 ```
-[1 2 3] [1 + | @].  -> [2 3 4]
+[1 2 3] (1 + | @) compose.  -> [2 3 4]
 ```
 
 Which essentially says to apply `1 +` to the head of the list and recursively apply the same comprehension to the tail of the list. We could use this to write a much nicer version of the `map` word, e.g.
 
     map (list block -> list) :
-      [ yield | @ ].
+      (yield | map) compose.
 
 (TODO: Should head and tail be reversed for March since the stack is appended to the left?)
 
