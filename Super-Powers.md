@@ -57,17 +57,17 @@ But March has something even nicer called the *superposition* operator. It is wr
 
 ## Superdistribution
 
-### All about Reduction
+### All About Folding
 
-... `mapreduce`
+In functional programming, fold – also known variously as *reduce*, *accumulate*, *aggregate*, *compress*, or *inject* – refers to a family of higher-order functions that analyze a recursive data structure and recombine through use of a given combining operation the results of recursively processing its constituent parts, building up a return value.
 
 ### March's Folding Super Power
 
-March has another similar operator, `<}`. It does much the same thing as the superposition operator, but instead of applying a word or block to each element independently, it applies successively.
+March has another similar operator, `<}`. It does much the same thing as the superposition operator, but instead of applying a word or block to each element independently, it applies them in succession.
 
-  [1 2 3] <} ^  -> 9 ((3^2)^1)
+    [1 2 3] <} ^  -> 9 ((3^2)^1)
 
-  [1 2 3] {> ^  -> 1 ((1^2)^3)
+    [1 2 3] {> ^  -> 1 ((1^2)^3)
 
 This is equivalent to `3 + 2 + 1 +` and `1 + 2 + 3 +` respectively.
 
