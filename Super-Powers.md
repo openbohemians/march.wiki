@@ -10,11 +10,11 @@ We could define a `map` function in March as well, something like:
 
 ```  
 map (list block -> list) :
-  behead 2.     -> [t] h b
-  tuck.         -> [t] b h b
-  yield.        -> [t] b v
-  map 2.        -> ([t] b map) v
-  cons.         -> [... v]
+  skip behead   -> [t] h b
+  tuck          -> [t] b h b
+  yield         -> [t] b v
+  skip map      -> ([t] b map) v
+  cons          -> [... v]
 ```
 
 More concisely,
@@ -26,26 +26,26 @@ map (list block -> list) :
 
 Then we can write:
 
-    [1 2 3] (1 +.) map.  -> [ 2 3 4 ]
+    [1 2 3] (1 +) map.  -> [ 2 3 4 ]
 
 March can also use pattern matching. For example, we could use a pattern to set local variables and use the variables to more clearly define the map word.
 
 ```  
 map (list block -> list) :
-  [[h|t] b] !
-  t b map. h cons.
+  ([h|t] b) !
+  t b map h cons
 ```
 
 But we can also use comprehensions and build the map directly.
 
 ```
-[1 2 3] (1 +. | @.) compose.  -> [2 3 4]
+[1 2 3] (1 + | @) compose  -> [2 3 4]
 ```
 
 Which essentially says to apply `1 +` to the head of the list and recursively apply the same comprehension to the tail of the list. We could use this to write a much nicer version of the `map` word, e.g.
 
     map (list block -> list) :
-      (yield. | map.) compose.
+      (yield | map) compose
 
 (TODO: Should head and tail be reversed for March since the stack is appended to the left?)
 
