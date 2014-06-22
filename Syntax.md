@@ -92,3 +92,27 @@ We are not quite done here though. March also provides a few other conveniences.
         + 2 /
 
 This is how we typically write word definitions in March programs.
+
+## Writing Numbers
+
+Numbers are written mainly as one expect. Integers are simply numerals, `1`, `10`, `1000`. To help read large numbers, digits can be separated by `'` without effecting the meaning.
+
+Rational numbers are written either a fractions, `1/2`, `10/1000`, etc. or in decimal point notation: `0.1` `0.01`, `0.625`, &c. Repeating can be designated by type the repeating numerals at least twice and appending a `+`, e.g. `0.33+`.
+
+March also understands complex numbers, in the form of `9+9i` where the `9` is any number.
+
+## Text, Strings and Characters
+
+Text is written between double quotes.
+
+    "HELLO WORLD"
+
+Strings are not the same as Text. Strings are essentially character vectors. They can be written using single quotes.
+
+    'HELLO WORD'
+
+While single characters are the same but with only one code point.
+
+    'H'
+
+Strings are not generally used, unless speed is of paramount importance.
