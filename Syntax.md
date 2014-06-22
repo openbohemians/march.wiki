@@ -16,29 +16,13 @@ Of course, there is one unfortunate downsides to postfix notation. Let's be comp
 
 While our language is like Forth in the use of postfix notation, it differs from Forth's notation on a few significant accounts.
 
-### Application
-
-CONSIDER CAREFULLY IF WE REALLY WANT TO DO THIS. ITS COOL BUT ADDS A LOT OF `.`s EVERYWHERE. ALSO WE COULD MITIGATE THIS BY HAVING PUNCTUATION WORDS ALWAYS APPLY, BUT ALPHANUMERIC WORDS NOT. PUNC WORDS COULD STILL SKIP WITH, e.g. `+.`.
-
-In Forth, when a word that is defined in the dictionary is placed on the stack it is immediately looked up and evaluated. 
-
-    2 3 +  -> 6
-
-But in March nothing is evaluated until the explicit application word `.` is given.
-
-    2 3 + .  -> 6
-
-There are a couple of advantages to this approach. First it allows March to support symbolic words without any awkward special notation. Second, alternate application words can be defined. For instance `..` applies the given word at the prior position in the stack, e.g.
-
-    2 3 4 + ..  -> 5 4
-
 
 ### Indention
 
-March is indention sensitive. Some words take a trailing lambda argument, this argument can be satisfied with indented code. This is sometimes called a *block* function. For example:
+March can be indention sensitive. Some words take a trailing lambda argument, this argument can be satisfied with indented code. This is sometimes called *block notation*. For example:
 
-    [ 1 2 3 ] map
-      2 + .
+    [ 1 2 3 ] : map
+        2 +
 
 Is the same as writing:
 
@@ -46,12 +30,11 @@ Is the same as writing:
 
 Hmmm... what about using a trailing colon to mean "expect my last argument next and it to be a block upto the semi-colon"?
 
-    [ 1 2 3 ] map : 2 + . ;
+    [ 1 2 3 ] map:
+        2 + ;
 
-    [ int int avg ] : 
-      +
-      0.5 *
-    ;
+    ( int int avg -> quo ) :
+        + 0.5 * ;
 
 Conceptually think of the code running downward adjunct to `map` rather then thinking of it as indented code coming after `map`.
 
@@ -63,17 +46,19 @@ Another difference is that spacing rules are relaxed for certain constructs. For
 
     [1 2 3] (2 +) map
 
-The spaces before and after bracket characters, such as `{ }`, `[ ]` and `( )`, are not necessary. We do this because we never want there to be a `((` word in contrast to a `(` word. Code simply becomes too hard to read if such patterns became common place.
+The spaces before and after bracket characters, such as `{ }`, `[ ]` and `( )`, are not necessary. We do this because we never want there to be a `((` word in contrast to a `(` word. Code simply becomes too hard to read if such patterns became too common place.
+
+HOWEVER, IT MIGHT NOT NEED TO BE A HARD RULE. A STRONGLY ENCOURAGED CONVENTION MIGHT BE ENOUGH.
 
 ### Punctuation Words
 
-Another notation that occurs much less is mixed alphanumeric-punctuation words. Words like `0=` are replaced with more readable word like `zero?`. As of yet there are few hard rules about this, and it may just remain a matter convention. In time we will nail down these restrictions. At the very least trailing punctuation of `?` and `!` will always be allowed.
+Mixed alphanumeric-punctuation words are quite common in Forth. Forth required such difficult to read words for memory efficiency and for the lack of polymorphism. March has no such difficulties so these kinds of words occur much less often. Words like `0=` in Forth have been replaced with more readable words like `zero?`. As of yet there are few hard rules about this, and it may just remain a matter convention. In time we will nail down these restrictions. At the very least trailing punctuation of `?` and `!` will always be allowed.
 
 ### Definitions
 
 In Forth new words are defined using the `: name ... ;` syntax, e.g.
 
-    : average (n n -- n)  + 2 / ;
+    : average (n n -- n) + 2 / ;
 
 This is implemented as a simple two-state state machine. When a Forth program is executed it starts out in *interpret* mode. When it comes to a `:` it grabs the next word, in our example `double`, setting up a definition header, and then switches to *compile* mode. In compile mode words aren't executed, instead they are translated into pointers, which point to the code they represent. These pointers added to the definition. The `;` word has a special definition. It is flagged as an immediate mode word. This means it executes even when Forth is in compile mode. So `;` finishes up the housekeeping involved with defining a word.
 
