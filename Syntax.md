@@ -12,16 +12,33 @@ With postfix notation this is not necessary. There is one logical way to do it, 
 
     2 3 + 5 *    -> 21
 
-Of course, there is one unfortunate downsides to postfix notation. Let's be honest here. Our mathematical educations have exposed us to infix notation day in and day out. We simply aren't used to it. It does take some time to acclimate to it. But if you do so, it will pay for itself many fold.
+Of course, there is one unfortunate downsides to postfix notation. Let's be completely honest here. Our culture and education has exposed us to infix notation day in and day out. We simply are not accustomed to it. Thus is feels quite awkward at first. It does take some time to acclimate to it. But if you do so, it will pay for itself many fold.
 
 While our language is like Forth in the use of postfix notation, it differs from Forth's notation on a few significant accounts.
 
+### Application
+
+CONSIDER CAREFULLY IF WE REALLY WANT TO DO THIS. ITS COOL BUT ADDS A LOT OF `.`s EVERYWHERE. ALSO WE COULD MITIGATE THIS BY HAVING PUNCTUATION WORDS ALWAYS APPLY, BUT ALPHANUMERIC WORDS NOT. PUNC WORDS COULD STILL SKIP WITH, e.g. `+.`.
+
+In Forth, when a word that is defined in the dictionary is placed on the stack it is immediately looked up and evaluated. 
+
+    2 3 +  -> 6
+
+But in March nothing is evaluated until the explicit application word `.` is given.
+
+    2 3 + .  -> 6
+
+There are a couple of advantages to this approach. First it allows March to support symbolic words without any awkward special notation. Second, alternate application words can be defined. For instance `..` applies the given word at the prior position in the stack, e.g.
+
+    2 3 4 + ..  -> 5 4
+
+
 ### Indention
 
-Our language is indention sensitive. Some words take a trailing lambda argument, this argument can be satisfied with indented code. This is sometimes called a *block* function. For example:
+March is indention sensitive. Some words take a trailing lambda argument, this argument can be satisfied with indented code. This is sometimes called a *block* function. For example:
 
     [ 1 2 3 ] map
-        2 +
+      2 + .
 
 Is the same as writing:
 
@@ -29,10 +46,12 @@ Is the same as writing:
 
 Hmmm... what about using a trailing colon to mean "expect my last argument next and it to be a block upto the semi-colon"?
 
-    [ 1 2 3 ] map: 2 + ;
+    [ 1 2 3 ] map : 2 + . ;
 
     [ int int avg ] : 
-      + 0.5 * ;
+      +
+      0.5 *
+    ;
 
 Conceptually think of the code running downward adjunct to `map` rather then thinking of it as indented code coming after `map`.
 
