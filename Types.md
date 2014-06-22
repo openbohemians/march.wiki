@@ -6,12 +6,12 @@ March has three kinds of types. *Primitives*, also called *concrete types*, are 
 
  specifications can be given a name, thus creating a custom abstract type.
 
-    score: (0 100 number) def
+    score: 0 100 number type
 
 So now *scores* can be used as part of the type signatures to define words.
 
-    bump: (score -> score) def
-      + 10
+    bump: (score -- score) def
+       + 10
 
 If you are like me, you prefer to get a quick overview of everything upfront, and then take in the details afterward. So to that end, here is rough cheat-sheet of the all the core language types. Below is table listing all built-in types. To the left is the full canonical name of the type, followed by the common name and then aliases. The common name is what March typically uses in error messages and the like rather then the full name in order to keep messages concise. Notice also that common mathematical alias are provided, which should give mathematicians something to cheer about.
 
