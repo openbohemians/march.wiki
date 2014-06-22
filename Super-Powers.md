@@ -1,6 +1,8 @@
 # Super Powers
 
-## Mappable
+## Superposition
+
+### All About Mappable
 
 In many programming languages, *map* is the name of a higher-order function that applies a given function to each element of a list, returning a list of results. It is often called *apply-to-all* when considered in functional form. In Haskell, the concept is further generalized for any object kind *Functor*, not just lists, and the corresponding method is called *fmap*.
 
@@ -47,13 +49,19 @@ Which essentially says to apply `1 +` to the head of the list and recursively ap
 
 (TODO: Should head and tail be reversed for March since the stack is appended to the left?)
 
-## Superposition
+## March's Mappable Super Power
 
 But March has something even nicer called the *superposition* operator. It is written as a diamond `<>` (better idea?) and operates on a list, or any mappable type, putting on the stack an entity that is conceptually all the elements of a list at once. When used as an argument to a word, every element becomes the argument to that word and the result is a new list.
 
     [1 2 3] <>. 1 +.  -> [2 3 4]
 
 ## Superdistribution
+
+### All about Reduction
+
+... `mapreduce`
+
+### March's Reduction Super Power
 
 March has another similar operator, `/\` (it is supposed to be delta symbol). It does much the same thing as the superposition operator, but instead of applying a word or block to each element independently, it applies successively.
 
