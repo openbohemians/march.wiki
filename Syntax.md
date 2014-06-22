@@ -1,3 +1,7 @@
+## Words
+
+The primary unit of March's syntax is the *word*. If you are familiar with Lisp, words are essentially the same thing as *atoms*. March words are of two essential kinds. *Tokens* are words are literal representations of something. For example, a number or a string of text. *Definitions* are words that have been defined to represent other words and perform calculations and actions. Sometimes people mean only the later when they use the term *word*. Regardless of kind all words are either a sequence of characters without whitespace, or enclosed by brackets where white space is allowed. 
+
 ### Postfix
 
 Just like Forth our new derivative uses [postfix notation](), also known as *reverse polish notation*. Postfix notation is very convenient because it simplifies the rules of precedence. Consider the typical mathematical [infix]() notation:
