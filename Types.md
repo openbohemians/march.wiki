@@ -65,30 +65,40 @@ The `boolean` type is an abstract enumeration of `true` and `false`. In type sig
 
 ### Name
 
-A name is simply an alphanumeric string of characters which has been assigned a number and stored in a look-up table. They are used ...
+A name is simply an alphanumeric string of characters which has been assigned a number and stored in a look-up table. They are used ... Names should only be used as necessary.
 
 ### Bitfield
 
-A bitmap is simply a raw window to memory. In some ways it can be thought of as an array of bits, or an array of bytes, but it is more flexible in that it can be handled in sized portions.
+A bitfield is simply a raw window to memory. In some ways it can be thought of as an array of bits, or an array of bytes, but it is more flexible then this in that it can handle any segment size very easily.
 
 
 ## Numerical Types
 
 March represents numbers in a rather unique way. All numeric types have upper and lower bounds and a precision. What is most interesting about specifying numbers in March is that it is unnecessary to specify the underlying data structure used. In other languages the salient point is to define the bit-size of the numerical type, e.g. `int8`, `uint16` or `float64`. Even if not specifically given, a default bit-size remains. In March, the salient point is not the bit-size but the actual requirements of the program. A number type specifies exactly what is needed numerically and March takes care of determining the best underlying structure to provide it.
 
-Numbers come in four basic types, *integral*, *rational*, *floating point* and *complex*. Each of these can  can also be *rotational*.
+Numbers come in four basic types: *integral*, *rational*, *floating point* and *complex*. Each of these can  can also be *rotational*.
+
+TODO: Move these next five sections to [[Syntax]]
 
 ### Integral Numbers
 
-*Integral numbers* are the numbers we use to count, hence they are sometimes called the natural numbers. Starting at one, they proceed upward in an orderly fashion adding one in natural succession, e.g. 1, 2, 3, and so on. For this reason they are also called the *natural numbers*. It's an apropos name since natural numbers, including zero, are the basis for all other numbers.
+*Integral numbers* are the numbers we use to count, hence they are sometimes called the counting numbers. Starting at one, they proceed upward in an orderly fashion in natural succession, i.e. 1, 2, 3, and so on. For this reason, along with the number zero, they are also called the *natural numbers*. It's an apropos name since natural numbers are the basis for all other numbers. In March natural number are represented as one would expect.
+
+    0 1 100 1,000 1_000
+
+Since spacing is significant in March, commas and underscores are acceptable ways to make numbers easier to read without altering their meaning.
 
 ### Rational Numbers
 
-*Rational numbers*, also called *quotients*, represent the ratio between two integers. This makes it possible to represent any computable number. In code rational numbers have a literal notation of `n/d` where `n` is the dividend and `d` is the divisor. Unlike almost all other languages, March favors rational numbers over floating point number, favoring precision over speed.
+*Rational numbers*, also called *quotients*, represent the ratio between two integers. This makes it possible to represent any computable number. In code rational numbers have a literal notation of `n/d` where `n` is the dividend and `d` is the divisor. Unlike almost all other languages, March favors rational numbers over floating point numbers, favoring precision over speed.
+
+    1/1 1/3 5/2 10.2 .25
 
 ### Floating Point
 
 [Floating point numbers](http://en.wikipedia.org/wiki/Floating_point) are used to represent an approximation of a real number. Precision for a floating point is only an minimum average, because floating point numbers do not have uniform spacing. Floating point numbers are useful when an *approximation* is satisfactory. Floating point number's are always specified with subtending `f`, e.g. `10.5f`. If the `f` is not given the number will be interpreted as a rational number instead.
+
+  1.0f 10f 10,000f .02f
 
 ### Complex Numbers
 
@@ -98,6 +108,18 @@ Complex number are composed of two numbers, calculated by <b>a + b<i>i</i></b>, 
     -1+2i 
     1.5+2.3i
     1/2+10/5i
+
+### Alternate Base
+
+Numbers can be given in different bases by prefacing the number with a the base followed by the letter `b`. March supports up to base 36. (We may try to support up 64 in the future.)
+
+  8b00011111  6b51  8b57  16b1F
+
+Alternately the traditional approach of a zero followed by a base letter can be used: `b` for binary, `t` for ternary, `q` for quaternary, `s` for senary, `o` for octal and `x` for hexadecimal.
+
+  0b00011111  0s51  0o57  0x1F
+
+(The `o` was always optional for octal, should we support that too?)
 
 ### Specifying Number Types
 
@@ -123,7 +145,10 @@ Rotational numbers can be imagined as existing on a circular number line, rather
 
 ### Currency
 
-...
+Currency is a sub-type of rational that always uses factors of ten in the denominator. Currency, unlike floating point is perfectly precise for currency transactions. Currencies are recognized by a proceeding currency symbol. In the United States, for example, the symbol is `$`, e.g. `$9.95` and `$10,000`. The type name is simply `currency`, but can be abbreviated by an isolated currency symbol.
+
+  withdraw: (account $ -> $) :
+    ...
 
 ### Built-in Numerical Abstractions
 
