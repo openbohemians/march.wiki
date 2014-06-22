@@ -61,13 +61,14 @@ But March has something even nicer called the *superposition* operator. It is wr
 
 ... `mapreduce`
 
-### March's Reduction Super Power
+### March's Folding Super Power
 
-March has another similar operator, `/\` (it is supposed to be delta symbol). It does much the same thing as the superposition operator, but instead of applying a word or block to each element independently, it applies successively.
+March has another similar operator, `<}`. It does much the same thing as the superposition operator, but instead of applying a word or block to each element independently, it applies successively.
 
-    0 [1 2 3] /\ +  -> 6
+  [1 2 3] <} ^  -> 9 ((3^2)^1)
 
-This is equivalent to:
+  [1 2 3] {> ^  -> 1 ((1^2)^3)
 
-    0 1 + 2 + 3 +
+This is equivalent to `3 + 2 + 1 +` and `1 + 2 + 3 +` respectively.
+
 
