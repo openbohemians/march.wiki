@@ -235,12 +235,19 @@ Why would we want to represent a list this way? In functional languages, lists a
 
 There's another nice feature about ropes. The programmer need not consider them as anything more than binary search trees. Even though they implemented in segments, this is performance optimization. The general interface is exactly the same as a BST.
 
-## Vector / Matrix
+### Matrices
 
-To speed numerical calculations March can handle numerical collections with a special type  arbitrary collections. These are called vectors or matrices. Vectors have a fixed size, fixed dimensions and they are immutable. 
+To speed numerical calculations March can handle numerical collections with a special type of collection called a matrix. Matrices have a fixed size, fixed number of dimensions and are immutable. One dimensional matrices are also called *vectors*, however one dimensional matrices can also have an orientation. Row matrices are the default. To convert a row matrix to a column matrix call the `transpose` word on it, or just `t` for short. 
 
-    [1 2 3]
-    [[1 2 3] [6 7 8]]
+    | 1 2 3 | t
+
+    | 1 2 3 || 3 4 5 ||| 1 2 3 || 3 4 5 | t
+
+Multiple dimensions are specified via nesting
+
+    [ [ 1 2 3 ] [ 6 7 8 ] ]
+
+    [ [ [ 1 2 3 ] [ 6 7 8 ] ] [ [ 1 2 3 ] [ 6 7 8 ] ] ]
 
 Because of the specific limitations compared to arbitrary collections, it is sometimes better to use a different collection type even if it contains only numbers.
 
