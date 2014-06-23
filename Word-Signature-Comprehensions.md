@@ -1,4 +1,3 @@
-
     {int? int? avg -> int} : 
        + 2 /
 
@@ -18,8 +17,8 @@
 
 Stack image comprehensions differ from other comprehensions in that the swap operator `,` is given a variant definition within their context. If `false` occurs before the swap operator than the comprehension is short-circuited and whole is taken to evaluate to `false`.
 
-      (int int2 -> type) :
-         2 >
+    int2: !int
+      2 gt?
 
-    ( int2 int foo -> int +io )
-    
+    int2 int2 foo: int
+      + 2 /
