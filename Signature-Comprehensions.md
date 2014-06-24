@@ -1,0 +1,75 @@
+Pattern matching and comprehensions are all the rage in modern functional languages. While powerful, the downside can be complex, hard to read argument signatures. Take this example in Haskell:
+
+```haskell
+  foo :: int -> int -> int
+  foo = x y
+    x + y / 2
+```
+
+## Guards
+
+When I was a child I stole a pair of safety guard badges from the principles office. (What I was doing in the principle's office to begin with is whole other story). The badges were silver and shiny and attached to bright orange shoulder bands. All I could imagine was how awesome it would be to wear such a glorious bit of bling. What eight year old child could resist? Of course, when the principle put out an all points bulletin over the intercom an hour or tow later, the friend I had confided my crime in began to panic. ...While taking a wiz wondering what the hell to do, I hit upon the most simplistic of answers. I would leave them right there, in the stall, divulging myself of any relationship with the stolen goods whatsoever. I knew the badges would be found in short order, returned to their proper place, and no one would be the wiser to who actually did the *transferring* from office to bathroom. .. school kids need cross-guards. Turns out programs benefit from guards too.
+
+Guards stand in place of simple type arguments. They provide a type but in addition they provide a set of conditions to be met.
+
+    : foo ( ( int 0 gt? , 100 lte? ) ( int 0 gt? , 100 lte? ) -- int )
+       + 2 / ;
+
+Complex conditions can quickly become unruly and hard to read. To combat such *haskellisms*, guards can be defined separately, and (so :cool:!) like any other word.
+
+    ;; define a new type based on an old type with a guard
+    : zero-to-one (float)
+      dup 1 lt?
+          0 gt? 
+    ;
+
+As you can see a type has two parts: the *super type* and it's *guard*. The guard is just a function
+that return `true` or `false`.
+
+    : foo (zero-to-one zero-to-one -> zero-to-one)
+      + 2 / ;
+
+
+    {int? int? foo -> int} : 
+       + 2 /
+
+
+Stack image comprehensions differ from other comprehensions in that the swap operator `,` is given a variant definition within their context. If `false` occurs before the swap operator than the comprehension is short-circuited and whole is taken to evaluate to `false`.
+
+    ( int int foo ) :
+      + 2 /
+      => int
+
+    ( int int foo -> int ) :
+      ( x y ) !
+      x y + 2 /
+
+    (i i foo -- i i) ::
+    (x y foo -- a b) define:
+       x y + 2 / 1 ;
+
+    :: foo (i i -- i i) ;
+     : foo (x y -- a b)
+       x y + 2 / ;
+
+### Processing multiple point on the stack,
+
+    : between-zero-and-one? (int)
+      $ 1 lt?
+      $ 0 gt?
+      and?
+
+The $ represents the current local stack. It is as if the the whole local stack is copied there. One can also get a specific point in the local stack by giving a number.
+
+    ;; 1 2 3 -> 1 2 3 1 2 3
+    : foo (int int int)
+      $1 $2 $3
+
+Running concurrently
+
+    : between-zero-and-one? (int)
+      ($ 1 lt?) go
+      ($ 0 gt?) go
+      and?
+
+
