@@ -1,6 +1,7 @@
 ## Word Definitions
 
-Basically as follows -- if we are going to do every thing strictly postfix. Does this mean no compile mode vs. interpret mode?
+Basically as follows -- if we are going to do everything strictly postfix, does this mean no compile mode vs. interpret mode? ANSWER: Technically, yes. Because, there has to be a word that switches to compile mode (and an immediate mode word to switch back). So while we can, in essence, dynamically compile code during runtime,
+it won't be quite the same as traditional Forth. Traditional Forth can even build other modes, directly in Forth itself, that would be unapproachable in normal interpret mode.
 
     avg: [num num] [num] :: [
       + 2 / 
