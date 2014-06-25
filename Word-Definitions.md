@@ -1,5 +1,18 @@
-
 ## Word Definitions
+
+Basically as follows -- if we are going to do every thing strictly postfix. Does this mean no compile mode vs. interpret mode?
+
+    avg: [num num] [num] :: [
+      + 2 / 
+    ] ;
+
+    avg: (num num) -> (num) :: (
+      + 2 / 
+    ) ;
+
+First a label "avg" then a type signature which is instantiated by `::` and put on the stack. Yea weird, type signatures are first class things. Then the definition which is made by `;` word.
+
+Otherwise there is no reason not to do things just like original forth.
 
 In Forth new words are defined using the `: name ... ;` syntax, e.g.
 
