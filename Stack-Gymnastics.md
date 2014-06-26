@@ -69,33 +69,41 @@ Though probably the more use:
 
     ([x t*] -- t x) $'
 
-### Local Variables
-
-The notation of stack transformation is very similar to an alternative approach, that of creating local variables using the `<=` operator.
-
-    : avg (int int -- int)
-      (x y) <=
-      x y + 2.0 / ;
-
 ### Stack Pronouns
 
-Now we are really going to blow your mind. Have you ever heard of the artificial language Loglan or it's derivative Lojban? These are predicate based languages, which means, just like computer languages, the verb of a sentence takes a set of arguments in a prescribed order. But they have a clever way to rearrange that order if necessary using pronouns. These pronouns all follow a very simple pattern, a constant followed by vowel, such that the vowel conveys a position. In Loglan they are `da` ... and in Lojban, `la`, `le`, `li`, `lo` and `lu`.
+Now we are really going to blow your mind. Have you ever heard of the artificial language Loglan or it's off-spring Lojban? These are predicate based languages, which means, just like computer languages, the verb of a sentence takes a set of arguments in a prescribed order. But they have a clever way to rearrange that order if necessary using pronouns. These pronouns all follow a very simple pattern, a constant followed by vowel, such that the vowel conveys a position. In Loglan they are `da`, `de`, `di`, `do`, `du` and in Lojban, `la`, `le`, `li`, `lo` and `lu`.
 
-Can we utilize that idea in March? For kicks and giggles, lets just take these words at face value. Lets say that these words refer to a place on the stack starting with `da` and `la` at the top of the stack and moving backward. Using a `d*` word will remove that object from the stack where as a `l*` word will copy it.
-
-    da     (c b a -- c b)
-    de     (c b a -- c a b)
-    di     (c b a -- b a c)
+Can we utilize that idea in March? For kicks and giggles, lets just take these words at face value. Lets say that these words refer to a place on the stack starting with `la` and `da` at the top of the stack and moving backward. When we use a `l*` word it simply copies the word from the location and puts it on the top.
 
     la     (c b a -- c b a a)
     le     (c b a -- c b a b)
     li     (c b a -- c b a c)
 
-Now can say awesome things like a `la de da`, and have actually means something straight up technical!
+Where as `d*` words will do the same but also drop the object from the location; except for `da` which will just remove it (since it is useless to remove it and put it right back).
 
-    de build la report
+    da     (c b a -- c b)
+    de     (c b a -- c a b)
+    di     (c b a -- b a c)
 
-It would be nice if we could translate this to English, but all I can think of is `this` and `that`, which doesn't give us a whole lot to work with.
+Now we can say awesome things like `la de da`, and have it actually means something straight up technical. I mean how awesome is that! :wink:
+
+Alas, strange terminology aside, there is a problem with this design. Once a word is used the stack changes, subsequently these words no longer correspond to the same objects they would have prior. While logical, it is very difficult for the human mind to keep track of these "shifting sands". This is not how we use pronouns in actual language. Once a pronoun is used in a sentence it sticks to its reference. And there, I believe, in lies the *whole problem with stack manipulation from the outset*.
+
+Okay, so we've had our fun. March won't be implementing loglna/lojban pronouns (at least not until people start speaking those languages commonly). But we have learned a valuable lesson, and fear not, there is a silver lining.
+
+### Local Variables
+
+Now we can get serious about *stack pronouns*. The idea is actually quite similar to stack transforms, but instead of arranging the local stack, we are binding it to variable names. We do this with the `<=` operator.
+
+    : avg (int int -- int)
+      (x y) <=
+      x y + 2.0 / ;
+
+By the way, if you want to use those lojban pronouns, try
+
+    (lu lo li le la) <=
+
+but only if you "po'u le logji bangu" :wink:
 
 
 ## Guards
