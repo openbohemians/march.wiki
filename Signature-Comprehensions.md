@@ -6,6 +6,35 @@ Pattern matching and comprehensions are all the rage in modern functional langua
     x + y / 2
 ```
 
+## 
+
+Probably the most notorious obstacle to the readability of Forth programs is the extensive use of stack  manipulation operations. March mitigates this problem in a few of ways.
+
+The first approach is simply a matter of convention. When performing a swap or a rotation, do not think of this as a stand-alone operation, but rather as an adjustment to the next non-stack manipulation word. In other words, think of it as as adjective. So a `swap` followed by `foo` is not just a `swap` and a `foo` but a "swap-foo". Unfortunately Forth's naming scheme for these manipulations does not lend itself to this way of thinking, so March offers some alternatives.
+     
+    TODO: What aliases? 
+
+    cross - alias for swap
+    shift - alias for -rot
+    under -
+
+In addition it doesn't hurt to arrange the words of a definition with the manipulation words to one side and everything else to the other. For example:
+
+    : foo (int int int -- int)
+        swap dup  +
+            over  /
+
+### Stack Transforms
+
+Stack transforms are another way to handle stack manipulation, using the `<$>` operator:
+
+    (a b c -- c b a) <$>
+
+With a stack transform, the arrangement of the stack can generally be arranged to meet the needs of all the following words with few if any additional stack transforms to follow. Indeed it is good indication that if it is difficult to achieve, a word is likely too long and needs refactoring. 
+
+You may notice that this is very similar alternative to creating local variables using the `!` operator.
+
+
 ## Guards
 
 When I was a child I stole a pair of safety guard badges from the principles office. (What I was doing in the principle's office to begin with is whole other story). The badges were silver and shiny and attached to bright orange shoulder bands. All I could imagine was how awesome it would be to wear such a glorious bit of bling. What eight year old child could resist? Of course, when the principle put out an all points bulletin over the intercom an hour or tow later, the friend I had confided my crime in began to panic. ...While taking a wiz wondering what the hell to do, I hit upon the most simplistic of answers. I would leave them right there, in the stall, divulging myself of any relationship with the stolen goods whatsoever. I knew the badges would be found in short order, returned to their proper place, and no one would be the wiser to who actually did the *transferring* from office to bathroom. .. school kids need cross-guards. Turns out programs benefit from guards too.
