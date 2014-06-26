@@ -47,3 +47,5 @@ Black Jack! Alright, so let's take a step back and notice something about our co
     ... TODO: Explain how `nogo` works under the hood ...
 
 Now let's talk about immutability. A natural benefit of Forth's nature is that we actually don't need immutability in the same way that other functional languages do, and for the very reason that was stated above. Very little is actually shared. Instead, when the programmer needs the equivalent of immutability he or she simply handles it manually with `copy`. (This is called `DUP` in old school Forth.) Copy will use the version tree trick we learned about before to save memory resource, but copying need not happen automatically as it does in other functional languages. This is because Forth removes objects from the stack before working on them, then puts them back if need be. It doesn't matter if they are actually the same object or not. From the point of view of the next operator down the line it may as well be a new object.
+
+**I THINK MAYBE I WAS MISGUIDED IN THIS CONCLUSION**
