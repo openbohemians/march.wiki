@@ -46,6 +46,9 @@ All types can be roughly divided into four groups based on their underlying data
 
 ## Basic Types
 
+### Error
+
+
 ### Nil
 
 The `nil` type simply represents the concept of *not applicable* or *void*. In boolean comparisons it is treated the same as `false`.
