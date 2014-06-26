@@ -21,8 +21,10 @@ The first approach is simply a matter of convention. When performing a swap or a
 In addition it doesn't hurt to arrange the words of a definition with the manipulation words to one side and everything else to the other. For example:
 
     : foo (int int int -- int)
-        swap dup  +
-            over  /
+        swap dup  +    -- "cross-duplicate addition"
+            over  /    -- "over-division"
+
+Man, now don't you sound smart!
 
 ### Stack Transforms
 
