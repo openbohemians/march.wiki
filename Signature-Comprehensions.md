@@ -37,6 +37,30 @@ With a stack transform, the arrangement of the stack can generally be arranged t
 You may notice that this is very similar alternative to creating local variables using the `!` operator.
 
 
+```
+drop       w --       core       ``drop''
+
+nip       w1 w2 -- w2       core-ext       ``nip''
+
+dup       w -- w w       core       ``dup''
+
+over       w1 w2 -- w1 w2 w1       core       ``over''
+
+tuck       w1 w2 -- w2 w1 w2       core-ext       ``tuck''
+
+swap       w1 w2 -- w2 w1       core       ``swap''
+
+rot       w1 w2 w3 -- w2 w3 w1       core       ``rote''
+
+-rot       w1 w2 w3 -- w3 w1 w2       gforth       ``not-rote''
+
+?dup       w -- w       core       ``question-dupe''
+
+pick       u -- w       core-ext       ``pick''
+
+roll       x0 x1 .. xn n -- x1 .. xn x0         core-ext       ``roll''
+```
+
 ## Guards
 
 When I was a child I stole a pair of safety guard badges from the principles office. (What I was doing in the principle's office to begin with is whole other story). The badges were silver and shiny and attached to bright orange shoulder bands. All I could imagine was how awesome it would be to wear such a glorious bit of bling. What eight year old child could resist? Of course, when the principle put out an all points bulletin over the intercom an hour or tow later, the friend I had confided my crime in began to panic. ...While taking a wiz wondering what the hell to do, I hit upon the most simplistic of answers. I would leave them right there, in the stall, divulging myself of any relationship with the stolen goods whatsoever. I knew the badges would be found in short order, returned to their proper place, and no one would be the wiser to who actually did the *transferring* from office to bathroom. .. school kids need cross-guards. Turns out programs benefit from guards too.
