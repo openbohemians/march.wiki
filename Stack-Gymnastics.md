@@ -1,14 +1,4 @@
-Pattern matching and comprehensions are all the rage in modern functional languages. While powerful, the downside can be complex, hard to read argument signatures. Take this example in Haskell:
-
-```haskell
-  foo :: int -> int -> int
-  foo = x y
-    x + y / 2
-```
-
-## Stack Gymnastics
-
-<i>I always wanted to be a gymnast. I thought there could nothing more freeing and exhilarating than flying through the air doing a twisting triple somersault. Unfortunately such endeavors take a great deal of perseverance, especially from one's parents. As good a provider as my father was, he was always working. And as loving as my mother was, she simply did not have that *driving* personality --the one that drives there kids all over hell and back.</i>
+<i>I always wanted to be a gymnast. I thought there could nothing more freeing and exhilarating than flying through the air doing a twisting triple somersault. Unfortunately such endeavors take a great deal of perseverance, especially from one's parents. As good a provider as my father was, he was always working. And as loving as my mother was, she simply did not have that *driving* personality --the one that drives there kids all over hell and back. If only there had been another way...</i>
 
 Probably the most notorious obstacle to the readability of Forth programs is the extensive use of stack  manipulation operations. March mitigates this problem in a few of ways.
 
