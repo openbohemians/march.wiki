@@ -6,12 +6,15 @@ Pattern matching and comprehensions are all the rage in modern functional langua
     x + y / 2
 ```
 
-## Stack Manipulation
+## Stack Gymnastics
+
+<i>I always wanted to be a gymnast. I thought there could nothing more freeing and exhilarating than flying through the air doing a twisting triple somersault. Unfortunately such endeavors take a great deal of perseverance, especially from one's parents. As good a provider as my father was, he was always working. And as loving as my mother was, she simply did not have that *driving* personality --the one that drives there kids all over hell and back.</i>
 
 Probably the most notorious obstacle to the readability of Forth programs is the extensive use of stack  manipulation operations. March mitigates this problem in a few of ways.
 
 The first approach is simply a matter of convention. When performing a swap or a rotation, do not think of this as a stand-alone operation, but rather as an adjustment to the next non-stack manipulation word. In other words, think of it as as adjective. So a `swap` followed by `foo` is not just a `swap` and a `foo` but a "swap-foo". Unfortunately Forth's naming scheme for these manipulations does not lend itself to this way of thinking, so March offers some alternatives.
-     
+### Stack Manipulation
+    
 TODO: What aliases? 
 
 ```
