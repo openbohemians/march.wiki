@@ -87,6 +87,27 @@ The notation of stack transformation is very similar to an alternative approach,
       (x y) <=
       x y + 2.0 / ;
 
+### Stack Pronouns
+
+Now we are really going to blow your mind. Have you ever heard of the artificial language Loglan or it's derivative Lojban? These are predicate based languages, which means, just like computer languages, the verb of a sentence takes a set of arguments in a prescribed order. But they have a clever way to rearrange that order if necessary using pronouns. These pronouns all follow a very simple pattern, a constant followed by vowel, such that the vowel conveys a position. In Loglan they are `da` ... and in Lojban, `la`, `le`, `li`, `lo` and `lu`.
+
+Can we utilize that idea in March? For kicks and giggles, lets just take these words at face value. Lets say that these words refer to a place on the stack starting with `da` and `la` at the top of the stack and moving backward. Using a `d*` word will remove that object from the stack where as a `l*` word will copy it.
+
+    da     (c b a -- c b)
+    de     (c b a -- c a b)
+    di     (c b a -- b a c)
+
+    la     (c b a -- c b a a)
+    le     (c b a -- c b a b)
+    li     (c b a -- c b a c)
+
+Now can say awesome things like a `la de da`, and have actually means something straight up technical!
+
+    de build la report
+
+It would be nice if we could translate this to English, but all I can think of is `this` and `that`, which doesn't give us a whole lot to work with.
+
+
 ## Guards
 
 <i>When I was a child I stole a pair of safety guard badges from the principles office. (What I was doing in the principle's office to begin with is whole other story). The badges were silver and shiny and attached to bright orange shoulder bands. All I could imagine was how awesome it would be to wear such a glorious bit of bling. What eight year old child could resist? Of course, when the principle put out an all points bulletin over the intercom an hour or tow later, the friend I had confided my crime in began to panic. ...While taking a wiz wondering what the hell to do, I hit upon the most simplistic of answers. I would leave them right there, in the stall, divulging myself of any relationship with the stolen goods whatsoever. I knew the badges would be found in short order, returned to their proper place, and no one would be the wiser to who actually did the *transferring* from office to bathroom. .. school kids need cross-guards. Turns out programs benefit from guards too.</i>
@@ -152,4 +173,3 @@ Running concurrently
       ($ 1 lt?) go
       ($ 0 gt?) go
       and?
-
