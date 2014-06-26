@@ -2,16 +2,10 @@
 
 Probably the most notorious obstacle to the readability of Forth programs is the extensive use of stack  manipulation operations. March mitigates this problem in a few of ways.
 
-The first approach is simply a matter of convention. When performing a swap or a rotation, do not think of this as a stand-alone operation, but rather as an adjustment to the next non-stack manipulation word. In other words, think of it as as adjective. So a `swap` followed by `foo` is not just a `swap` and a `foo` but a "swap-foo". Unfortunately Forth's naming scheme for these manipulations does not lend itself to this way of thinking, so March offers some alternatives.
 ### Stack Manipulation
-    
-TODO: What aliases? 
 
-```
-    cross - alias for swap
-    shift - alias for -rot
-    under -
-```
+The first approach is simply a matter of convention. When performing a swap or a rotation, do not think of this as a stand-alone operation, but rather as an adjustment to the next non-stack manipulation word. In other words, think of it as as adjective. So a `swap` followed by `foo` is not just a `swap` and a `foo` but a "swap-foo". Now we can talk about "swap-duplicate-addition" for `swap dup +` and "over-division" for `over /`.
+Man, now don't we sound smart! Granted the naming scheme for these manipulations does not lend itself all that well to this way of thinking. March attempts to offer some improvements in that regard, but otherwise it has all the typical Forth words.
 
 ```
     drop       (a --)
@@ -28,13 +22,11 @@ TODO: What aliases?
     roll       (xn .. x1 x0 n -- xn-1 .. x1 xi)
 ```
 
-In addition it doesn't hurt to arrange the words of a definition with the manipulation words to one side and everything else to the other. For example:
-
-    : foo (int int int -- int)
-        swap dup  +    -- "cross-duplicate addition"
-            over  /    -- "over-division"
-
-Man, now don't you sound smart!
+```
+    cross - alias for swap
+    shift - alias for -rot
+    under - alias for tuck
+```
 
 ### Stack Permutations
 
@@ -91,13 +83,22 @@ Alas, strange terminology aside, there is a problem with this design. Once a wor
 
 Okay, so we've had our fun. March won't be implementing loglna/lojban pronouns (at least not until people start speaking those languages commonly). But we have learned a valuable lesson, and fear not, there is a silver lining.
 
+    `this`    top of the local stack
+    `that`    bottom of the local stack
+    `these`   top to bottom, but excluding the bottom
+    `those`   top to bottom, but excluding the top
+
+The nice thing about these pronouns, it that even if you clear the local stack, they refer to the original.
+
 ### Local Variables
 
-Now we can get serious about *stack pronouns*. The idea is actually quite similar to stack transforms, but instead of arranging the local stack, we are binding it to variable names. We do this with the `<=` operator.
+Now let's really get serious about "pronouns". The idea is actually quite similar to stack transforms, but instead of arranging the local stack, we are binding it to variable names. We do this with the `<=` operator.
 
     : avg (int int -- int)
       (x y) <=
       x y + 2.0 / ;
+
+Local variables are great for handling complex cases, but that add a lot of unncessary weight to simple definitions, and as Chuck Moore would argue, if you are using them it's because your word definition needs to re-factored. But ultimately its best to do whatever works for you.
 
 By the way, if you want to use those lojban pronouns, try
 
