@@ -18,6 +18,20 @@ The first approach is simply a matter of convention. When performing a swap or a
     shift - alias for -rot
     under -
 
+    drop       (a --)
+    nip        (a b -- b)
+    dup        (a -- a a)
+    over       (a b -- a b a)
+    tuck       (a b -- b a b)
+    swap       (a b -- b a)
+    rot        (a b c -- b c a)
+    rot-       (a b c -- c b a)
+    dup?       (a -- a | a --)
+
+    pick       (xn .. x1 x0 n -- xn .. x1 xn)
+    roll       (xn .. x1 x0 n -- xn-1 .. x1 xi)
+```
+
 In addition it doesn't hurt to arrange the words of a definition with the manipulation words to one side and everything else to the other. For example:
 
     : foo (int int int -- int)
@@ -26,40 +40,27 @@ In addition it doesn't hurt to arrange the words of a definition with the manipu
 
 Man, now don't you sound smart!
 
+## Stack Permutations
+
+Stack permutations enumerate the order of a stack. It is easy to work out the permutations, simply order a list of this alphabetically.
+
+   0 $'   (a b c -- a b c)
+   1 $'   (a b c -- a c b)
+   2 $'   (a b c -- b a c)
+   3 $'   (a b c -- b c a)
+   4 $'   (a b c -- c a b)
+   5 $'   (a b c -- c b a)
+
+Stack permutations probably won't help much for readability, unless you've really committed this table to heart, but the `$'` operator has a another trick up it's sleeve.
+
 ### Stack Transforms
 
-Stack transforms are another way to handle stack manipulation, using the `<$>` operator:
+Stack transforms are another way to handle stack manipulation, using the `$'` operator:
 
-    (a b c -- c b a) <$>
+    (a b c -- c b a) $'
 
-With a stack transform, the arrangement of the stack can generally be arranged to meet the needs of all the following words with few if any additional stack transforms to follow. Indeed it is good indication that if it is difficult to achieve, a word is likely too long and needs refactoring. 
+With a stack transform, the arrangement of the stack can generally be arranged to meet the needs of all the following words with few if any additional stack manipulations to follow. Indeed it is good indication, if that it is difficult to achieve, a word is likely too long and needs re-factoring. You may also notice the notation is very similar to the alternative of creating local variables using the `!` operator.
 
-You may notice that this is very similar alternative to creating local variables using the `!` operator.
-
-
-```
-drop       w --       core       ``drop''
-
-nip       w1 w2 -- w2       core-ext       ``nip''
-
-dup       w -- w w       core       ``dup''
-
-over       w1 w2 -- w1 w2 w1       core       ``over''
-
-tuck       w1 w2 -- w2 w1 w2       core-ext       ``tuck''
-
-swap       w1 w2 -- w2 w1       core       ``swap''
-
-rot       w1 w2 w3 -- w2 w3 w1       core       ``rote''
-
--rot       w1 w2 w3 -- w3 w1 w2       gforth       ``not-rote''
-
-?dup       w -- w       core       ``question-dupe''
-
-pick       u -- w       core-ext       ``pick''
-
-roll       x0 x1 .. xn n -- x1 .. xn x0         core-ext       ``roll''
-```
 
 ## Guards
 
