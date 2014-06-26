@@ -6,7 +6,7 @@ Pattern matching and comprehensions are all the rage in modern functional langua
     x + y / 2
 ```
 
-## 
+## Stack Maniputlation
 
 Probably the most notorious obstacle to the readability of Forth programs is the extensive use of stack  manipulation operations. March mitigates this problem in a few of ways.
 
