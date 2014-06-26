@@ -1,42 +1,47 @@
-<i>I always wanted to be a gymnast. I thought there could nothing more freeing and exhilarating than flying through the air doing a twisting triple somersault. Unfortunately such endeavors take a great deal of perseverance, especially from one's parents. As good a provider as my father was, he was always working. And as loving as my mother was, she simply did not have that *driving* personality --the one that drives there kids all over hell and back. If only there had been another way...</i>
+<i><b>I always wanted to be a gymnast. I thought there could nothing more freeing and exhilarating than flying through the air doing a twisting triple somersault. Unfortunately such endeavors take a great deal of perseverance, especially from one's parents. As good a provider as my father was, he was always working. And as loving as my mother was, she simply did not have that *driving* personality --the one that drives there kids all over hell and back.</b></i>
 
-Probably the most notorious obstacle to the readability of Forth programs is the extensive use of stack  manipulation operations. March mitigates this problem in a few of ways.
+Probably the most notorious obstacle to the readability of Forth programs is the extensive use of stack  manipulation words. The intent of definition can quickly get lost a plague of `swap`, `drop` and `roll`. As March is a stack-based language like Forth, working with the stack is of course necessary, but for all the benefits we gain from stack-oriented programming, we should make efforts to mitigate it's short-comings too.  March does this a number of ways.
 
 ### Stack Manipulation
 
-The first approach is simply a matter of convention. When performing a swap or a rotation, do not think of this as a stand-alone operation, but rather as an adjustment to the next non-stack manipulation word. In other words, think of it as as adjective. So a `swap` followed by `foo` is not just a `swap` and a `foo` but a *swap-foo*. Now we can talk about "swap-duplicate-addition" for `swap dup +` and "over-division" for `over /`. Man, now don't we sound smart! Granted the naming scheme for these manipulations does not lend itself all that well to this way of thinking. March attempts to offer some improvements in that regard, but otherwise it has all the typical Forth words.
+The first approach is simply a matter of convention. When performing a swap or a rotation or what have you, do not think of it as an operation in itself, but rather think of it as an adjustment to the next non-manipulation word. In other words, think of it as as **adjective**. So a *swap* followed by *foo* is not just a *swap* and a *foo* but a ***swap-foo*** --a variant of *foo* with its arguments reversed. Now we can talk about things like *swap-duplicate-addition* for `swap dup +` and *over-division* for `over /`. Man, now we sound smart! Granted the naming scheme given to us by Forth does not lend itself all that well to this way of thinking. March attempts to offer some improvements in that regard, but otherwise it has all the typical Forth words.
 
-```
-    drop       (a --)
-    nip        (a b -- b)
-    dup        (a -- a a)
-    over       (a b -- a b a)
-    tuck       (a b -- b a b)
-    swap       (a b -- b a)
-    rot        (a b c -- b c a)
-    rot-       (a b c -- c b a)
-    dup?       (a -- a | a --)
+| Word    | Image                              |
+|---------|------------------------------------|
+| `drop`  | `(a --)`                           |
+| `nip`   | `(a b -- b)`                       |
+| `dup`   | `(a -- a a)`                       |
+| `rot`   | `(a b c -- b c a)`                 |
+| `rot-`  | `(a b c -- c b a)`                 |
+| `swap`  | `(a b -- b a)`                     |
+| `over`  | `(a b -- a b a)`                   |
+| `tuck`  | `(a b -- b a b)`                   |
+| `dup?`  | `(a -- a ) or ( a --)`             |
+| `pick`  | `(xn .. x1 x0 n -- xn .. x1 xn)`   |
+| `roll`  | `(xn .. x1 x0 n -- xn-1 .. x1 xi)` |
 
-    pick       (xn .. x1 x0 n -- xn .. x1 xn)
-    roll       (xn .. x1 x0 n -- xn-1 .. x1 xi)
-```
+If you are familiar with Forth you will notice we moved the `-` on `rot` and `?` on `dup` to the back instead of the front.
 
-```
-    cross - alias for swap
-    shift - alias for -rot
-    under - alias for tuck
-```
+**TODO: HOW CAN WE IMPROVE?**
+
+| Word    | Alias          |
+|---------|----------------|
+| `cross` | `swap`         |
+| `shift` | `rot-`         |
+| `under` | `tuck`         |
 
 ### Stack Permutations
 
 Stack permutations enumerate the order of a stack. It is easy to work out the permutations, simply order a list of this alphabetically.
 
-    0 $'   (a b c -- a b c)
-    1 $'   (a b c -- a c b)
-    2 $'   (a b c -- b a c)
-    3 $'   (a b c -- b c a)
-    4 $'   (a b c -- c a b)
-    5 $'   (a b c -- c b a)
+|        |                  |
+|--------|------------------|
+| `0 $'` | (a b c -- a b c) |
+| `1 $'` | (a b c -- a c b) |
+| `2 $'` | (a b c -- b a c) |
+| `3 $'` | (a b c -- b c a) |
+| `4 $'` | (a b c -- c a b) |
+| `5 $'` | (a b c -- c b a) |
 
 Stack permutations probably won't help much for readability, unless you've really committed this table to heart, but the `$'` operator has a another trick up it's sleeve.
 
@@ -64,28 +69,27 @@ Though probably the more use:
 
 Now we are really going to blow your mind. Have you ever heard of the artificial language Loglan or it's off-spring Lojban? These are predicate based languages, which means, just like computer languages, the verb of a sentence takes a set of arguments in a prescribed order. But they have a clever way to rearrange that order if necessary using pronouns. These pronouns all follow a very simple pattern, a constant followed by vowel, such that the vowel conveys a position. In Loglan they are `da`, `de`, `di`, `do`, `du` and in Lojban, `la`, `le`, `li`, `lo` and `lu`.
 
-Can we utilize that idea in March? For kicks and giggles, lets just take these words at face value. Lets say that these words refer to a place on the stack starting with `la` and `da` at the top of the stack and moving backward. When we use a `l*` word it simply copies the word from the location and puts it on the top.
+Can we utilize that idea in March? For kicks and giggles, lets just take these words at face value. Lets say that these words refer to a place on the stack starting with `la` and `da` at the top of the stack and moving backward. When we use a `l*` word it simply copies the word from the location and puts it on the top. Where as `d*` words will do the same but also drop the object from the location; except for `da` which will just remove it (since it is useless to remove it and put it right back).
 
-    la     (c b a -- c b a a)
-    le     (c b a -- c b a b)
-    li     (c b a -- c b a c)
+| Pronoun | Image              |
+|---------|--------------------|
+| `la`    | (c b a -- c b a a) |
+| `le`    | (c b a -- c b a b) |
+| `li`    | (c b a -- c b a c) |
+| `da`    | (c b a -- c b)     |
+| `de`    | (c b a -- c a b)   |
+| `di`    | (c b a -- b a c)   |
 
-Where as `d*` words will do the same but also drop the object from the location; except for `da` which will just remove it (since it is useless to remove it and put it right back).
-
-    da     (c b a -- c b)
-    de     (c b a -- c a b)
-    di     (c b a -- b a c)
-
-Now we can say awesome things like `la de da`, and have it actually means something straight up technical. I mean how awesome is that! :wink:
+Now we can say awesome things like `la de da`, and have it actually means something technical. I mean how awesome is that! :wink:
 
 Alas, strange terminology aside, there is a problem with this design. Once a word is used the stack changes, subsequently these words no longer correspond to the same objects they would have prior. While logical, it is very difficult for the human mind to keep track of these "shifting sands". This is not how we use pronouns in actual language. Once a pronoun is used in a sentence it sticks to its reference. And there in, I believe, lies the **whole problem with stack manipulation**.
 
 Okay, so we've had our fun. March won't be implementing loglna/lojban pronouns (at least not until people start speaking those languages commonly). But we have learned a valuable lesson, and fear not, there is a silver lining.
 
-    `this`    top of the local stack
-    `that`    bottom of the local stack
-    `these`   top to bottom, but excluding the bottom
-    `those`   top to bottom, but excluding the top
+* `this` - top of the local stack
+* `that` -  bottom of the local stack
+* `these` -  top to bottom, but excluding the bottom
+* `those` -  top to bottom, but excluding the top
 
 The nice thing about these pronouns, it that even if you clear the local stack, they refer to the original.
 
