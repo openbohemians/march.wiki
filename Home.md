@@ -4,8 +4,8 @@
 
 ## Overview
 
-1. [[Preface]]
-2. [[Syntax]]
+1. [[Preface|1 Preface]]
+2. [[Syntax|2 Syntax]]
 3. [[Types]]
 4. [[Stack|Stack Gymnastics]]
 5. [[Words|Word Definitions]]
