@@ -4,8 +4,7 @@ Probably the most notorious obstacle to the readability of Forth programs is the
 
 ### Stack Manipulation
 
-The first approach is simply a matter of convention. When performing a swap or a rotation, do not think of this as a stand-alone operation, but rather as an adjustment to the next non-stack manipulation word. In other words, think of it as as adjective. So a `swap` followed by `foo` is not just a `swap` and a `foo` but a "swap-foo". Now we can talk about "swap-duplicate-addition" for `swap dup +` and "over-division" for `over /`.
-Man, now don't we sound smart! Granted the naming scheme for these manipulations does not lend itself all that well to this way of thinking. March attempts to offer some improvements in that regard, but otherwise it has all the typical Forth words.
+The first approach is simply a matter of convention. When performing a swap or a rotation, do not think of this as a stand-alone operation, but rather as an adjustment to the next non-stack manipulation word. In other words, think of it as as adjective. So a `swap` followed by `foo` is not just a `swap` and a `foo` but a *swap-foo*. Now we can talk about "swap-duplicate-addition" for `swap dup +` and "over-division" for `over /`. Man, now don't we sound smart! Granted the naming scheme for these manipulations does not lend itself all that well to this way of thinking. March attempts to offer some improvements in that regard, but otherwise it has all the typical Forth words.
 
 ```
     drop       (a --)
@@ -79,7 +78,7 @@ Where as `d*` words will do the same but also drop the object from the location;
 
 Now we can say awesome things like `la de da`, and have it actually means something straight up technical. I mean how awesome is that! :wink:
 
-Alas, strange terminology aside, there is a problem with this design. Once a word is used the stack changes, subsequently these words no longer correspond to the same objects they would have prior. While logical, it is very difficult for the human mind to keep track of these "shifting sands". This is not how we use pronouns in actual language. Once a pronoun is used in a sentence it sticks to its reference. And there, I believe, in lies the *whole problem with stack manipulation from the outset*.
+Alas, strange terminology aside, there is a problem with this design. Once a word is used the stack changes, subsequently these words no longer correspond to the same objects they would have prior. While logical, it is very difficult for the human mind to keep track of these "shifting sands". This is not how we use pronouns in actual language. Once a pronoun is used in a sentence it sticks to its reference. And there in, I believe, lies the **whole problem with stack manipulation**.
 
 Okay, so we've had our fun. March won't be implementing loglna/lojban pronouns (at least not until people start speaking those languages commonly). But we have learned a valuable lesson, and fear not, there is a silver lining.
 
