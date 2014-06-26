@@ -1,17 +1,8 @@
-March is a strongly typed language. Types are significant because March is also a highly polymorphic language, which is to say that function definitions differ based on the types of arguments they accept. For this reason type signatures are required for all definitions. 
+March is a strongly typed language. Types are significant because March is also a highly polymorphic language, which is to say that word definitions are distinguished from one another not just by name, but also by the types of arguments they accept. For this reason type signatures are required for all definitions. 
 
-A type inference engine may be brought to the language at a later time, which would make the type signatures optional.
+**NOTE** *A type inference engine may be brought to the language at a later time, which would make the type signatures optional. However even with an inference engine type signatures are not always optional. Moreover the help clarify the intent of the program, so it's good to have them explicitly given in either case.*
 
-March has three kinds of types. *Primitives*, also called *concrete types*, are directly implemented in the host language (the language in which March is implemented). From these, *abstract types* are defined as specific refinements on and/or sets of concrete types. And, *composite types* are types defined in March composed of other types; some languages refer to these as records or structs.
-
- specifications can be given a name, thus creating a custom abstract type.
-
-    score: 0 100 number type
-
-So now *scores* can be used as part of the type signatures to define words.
-
-    bump: (score -- score) def
-       + 10
+March has three kinds of types. *Primitives*, also called *concrete types* because they are directly implemented in the host language (the language in which March is implemented). From these, *abstract types* are defined as specific refinements or exclusive sets of concrete types. And, *composite types* are types defined in March as compositions of other types, which some languages refer to as *records* or *structs*.
 
 If you are like me, you prefer to get a quick overview of everything upfront, and then take in the details afterward. So to that end, here is rough cheat-sheet of the all the core language types. Below is table listing all built-in types. To the left is the full canonical name of the type, followed by the common name and then aliases. The common name is what March typically uses in error messages and the like rather then the full name in order to keep messages concise. Notice also that common mathematical alias are provided, which should give mathematicians something to cheer about.
 
@@ -343,9 +334,26 @@ Lambdas are blocks of code. They can be invoked and will run with their own "min
     => 3
 
 
+## Creating Abstract Types
+
+ specifications can be given a name, thus creating a custom abstract type.
+
+    score: 0 100 number type
+
+So now *scores* can be used as part of the type signatures to define words.
+
+    bump: (score -- score) def
+       + 10
+
+
+
 ## Protocols
 
 Protocols define interfaces that types must support to... Protocols make it possible to substitute one type for another, so long as the same protocol is supported. Protocols are similar to abstract types in that they can stand for more than one actual type, .
+
+
+
+
 
 
 
@@ -376,3 +384,4 @@ One of the great benefits of types is that words can be polymorphic/overloaded, 
 
     1 2 +
     3
+
