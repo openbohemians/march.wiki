@@ -6,18 +6,21 @@ Pattern matching and comprehensions are all the rage in modern functional langua
     x + y / 2
 ```
 
-## Stack Maniputlation
+## Stack Manipulation
 
 Probably the most notorious obstacle to the readability of Forth programs is the extensive use of stack  manipulation operations. March mitigates this problem in a few of ways.
 
 The first approach is simply a matter of convention. When performing a swap or a rotation, do not think of this as a stand-alone operation, but rather as an adjustment to the next non-stack manipulation word. In other words, think of it as as adjective. So a `swap` followed by `foo` is not just a `swap` and a `foo` but a "swap-foo". Unfortunately Forth's naming scheme for these manipulations does not lend itself to this way of thinking, so March offers some alternatives.
      
-    TODO: What aliases? 
+TODO: What aliases? 
 
+```
     cross - alias for swap
     shift - alias for -rot
     under -
+```
 
+```
     drop       (a --)
     nip        (a b -- b)
     dup        (a -- a a)
@@ -40,31 +43,50 @@ In addition it doesn't hurt to arrange the words of a definition with the manipu
 
 Man, now don't you sound smart!
 
-## Stack Permutations
+### Stack Permutations
 
 Stack permutations enumerate the order of a stack. It is easy to work out the permutations, simply order a list of this alphabetically.
 
-   0 $'   (a b c -- a b c)
-   1 $'   (a b c -- a c b)
-   2 $'   (a b c -- b a c)
-   3 $'   (a b c -- b c a)
-   4 $'   (a b c -- c a b)
-   5 $'   (a b c -- c b a)
+    0 $'   (a b c -- a b c)
+    1 $'   (a b c -- a c b)
+    2 $'   (a b c -- b a c)
+    3 $'   (a b c -- b c a)
+    4 $'   (a b c -- c a b)
+    5 $'   (a b c -- c b a)
 
 Stack permutations probably won't help much for readability, unless you've really committed this table to heart, but the `$'` operator has a another trick up it's sleeve.
 
 ### Stack Transforms
 
-Stack transforms are another way to handle stack manipulation, using the `$'` operator:
+Stack transforms are another way to handle stack manipulation, using the same `$'` operator. But instead of a number we give it a symbol table.
 
     (a b c -- c b a) $'
 
-With a stack transform, the arrangement of the stack can generally be arranged to meet the needs of all the following words with few if any additional stack manipulations to follow. Indeed it is good indication, if that it is difficult to achieve, a word is likely too long and needs re-factoring. You may also notice the notation is very similar to the alternative of creating local variables using the `!` operator.
+With a stack permutations and transforms, the arrangement of stack can be adjusted once to meet the needs of all the following words with few, if any, additional stack manipulations to follow. Indeed it is good indication, if difficult to achieve, a word is likely too long and needs re-factoring. 
 
+Stack transformations can get rather clever, thanks to *pattern matching*. This allows transformations to take  into account lists.
+
+    ([x t*] -- x) $'
+
+Take the head of a list and dispose of it's tail. Or conversely,
+
+    ([x t*] -- t) $'
+
+Though probably the more use:
+
+    ([x t*] -- t x) $'
+
+### Local Variables
+
+The notation of stack transformation is very similar to an alternative approach, that of creating local variables using the `<=` operator.
+
+    : avg (int int -- int)
+      (x y) <=
+      x y + 2.0 / ;
 
 ## Guards
 
-When I was a child I stole a pair of safety guard badges from the principles office. (What I was doing in the principle's office to begin with is whole other story). The badges were silver and shiny and attached to bright orange shoulder bands. All I could imagine was how awesome it would be to wear such a glorious bit of bling. What eight year old child could resist? Of course, when the principle put out an all points bulletin over the intercom an hour or tow later, the friend I had confided my crime in began to panic. ...While taking a wiz wondering what the hell to do, I hit upon the most simplistic of answers. I would leave them right there, in the stall, divulging myself of any relationship with the stolen goods whatsoever. I knew the badges would be found in short order, returned to their proper place, and no one would be the wiser to who actually did the *transferring* from office to bathroom. .. school kids need cross-guards. Turns out programs benefit from guards too.
+<i>When I was a child I stole a pair of safety guard badges from the principles office. (What I was doing in the principle's office to begin with is whole other story). The badges were silver and shiny and attached to bright orange shoulder bands. All I could imagine was how awesome it would be to wear such a glorious bit of bling. What eight year old child could resist? Of course, when the principle put out an all points bulletin over the intercom an hour or tow later, the friend I had confided my crime in began to panic. ...While taking a wiz wondering what the hell to do, I hit upon the most simplistic of answers. I would leave them right there, in the stall, divulging myself of any relationship with the stolen goods whatsoever. I knew the badges would be found in short order, returned to their proper place, and no one would be the wiser to who actually did the *transferring* from office to bathroom. .. school kids need cross-guards. Turns out programs benefit from guards too.</i>
 
 Guards stand in place of simple type arguments. They provide a type but in addition they provide a set of conditions to be met.
 
@@ -73,7 +95,7 @@ Guards stand in place of simple type arguments. They provide a type but in addit
 
 Complex conditions can quickly become unruly and hard to read. To combat such *haskellisms*, guards can be defined separately, and (so :cool:!) like any other word.
 
-    ;; define a new type based on an old type with a guard
+    (# define a new type based on an old type with a guard )
     : zero-to-one (float)
       dup 1 lt?
           0 gt? 
@@ -127,5 +149,4 @@ Running concurrently
       ($ 1 lt?) go
       ($ 0 gt?) go
       and?
-
 
