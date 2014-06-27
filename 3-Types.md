@@ -14,33 +14,39 @@ Note that type names are not case-sensitive. So, for example, `Int` and `int` wo
 
 **NOTE THIS IS A WORK IN PROGRESS**
 
-    TYPE       SHORT ALIASES        LONG NAME                         ABSTRACT CONSTRUCTION
+    FULL NAME    COMMON NAME    ABBREVIATION    ABSTRACT CONSTRUCTION
 
-    true       t
-    false      f
-    bool       b                    boolean                           true | false
+    nil          nil            ~
+    null
 
-    number 
+    true         true           t
+    false        false          f
+    bool         boolean        b               true | false
 
+    number       num            n
+    integer      int            z
+    quotient     quo            q
+    float        float          f          
+    complex                     c
 
-    list       l
-    set        s
-    map                             mapping
-    dict       d                    dictionary
-    tree       y                    tree
-    matrix     x                    matrix
+    matrix                      x
+    list                        l
+    tree                        tr
 
-    seq                             sequence
-    rng                             range
+    set                         s
+    keyset                      ks
+    mapping    map              m
+    dictionary dict             d
+
+    sequence   seq                             
+    range      rng                             
 
     name
-    sym                             symbol
-    txt                             text
+    symbol     sym
+    text       txt
     blob
-    lambda     \
+    lambda                      \
 
-    nil
-    null
 
 All types can be roughly divided into four groups based on their underlying data structure: binary, tuple, graph and generative. Binary types are single-entity chunks of memory. Numbers are the best example of these. Tuples are ordered collections of other types. And graphs are linked collections of other types. 
 
