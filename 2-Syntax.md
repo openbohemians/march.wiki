@@ -2,7 +2,9 @@
 
 The primary units of March's syntax are *words* and *literals*. Taken together they can be thought of as the *atoms* of the language --everything else is constructed out of them. Words are *definitions* constructedfrom other words and literals which perform calculations and take actions. Words are always written a sequence of case insensitive characters without white space. Literals on the other hand, represent something directly in the source code. For example, a literal might be a number or a string of text. Literal are written as numbers, or other distinguishing syntax, or enclosed by special brackets when white space is allowed.
 
-## Postfix
+## Notation
+
+### Postfix
 
 Like Forth, March uses [postfix notation](http://en.wikipedia.org/wiki/Reverse_Polish_notation), also known as *reverse polish notation*. Postfix notation is very convenient because it simplifies the rules of precedence. Consider the typical mathematical [infix notation](http://en.wikipedia.org/wiki/Infix_notation):
 
@@ -19,7 +21,6 @@ With postfix notation this is not necessary. There is one logical way to do it, 
 Of course, this does not seem natural to use. And that is the one unfortunate downside to postfix notation. Let's be completely honest here. Our culture and education has exposed us to infix notation on a daily basis. We simply are not accustomed to it. Thus it feels quite awkward **at first**. Though it takes time to acclimate, doing so will pay dividends many times over.
 
 While our language is like Forth in its use of postfix notation, it still differs from Forth on a few significant accounts.
-
 
 ### Indention
 
@@ -44,22 +45,17 @@ Conceptually think of the code running downward adjunct to `map` rather then thi
 
 ### Spacing
 
-(NOTE: Note 100% sure about where the holds and doesn't hold yet).
-
-Another difference is that spacing rules are relaxed for certain constructs. For example, the above can also be written:
+Another distinction between March and Forth are the rules governing spacing between words. In March they are relaxed for certain constructs. For example, a prior example can also be written:
 
     [1 2 3] (2 +) map
 
-The spaces before and after bracket characters, such as `{ }`, `[ ]` and `( )`, are not necessary. We do this because we never want there to be a `((` word in contrast to a `(` word. Code simply becomes too hard to read if such patterns became too common place.
+The spaces before and after bracket characters, such as `{ }`, `[ ]` and `( )`, are not necessary. It also means words made of brackets can not be defined. We do this because brackets can be nested, and if words such as `((` could be defined, it would cause confusion with `( (`. Code simply becomes too hard to read if such patterns are allowed.
 
 HOWEVER, IT MIGHT NOT NEED TO BE A HARD RULE. A STRONGLY ENCOURAGED CONVENTION MIGHT BE ENOUGH.
 
-### Punctuation Words
+### Punctuation
 
-Mixed alphanumeric-punctuation words are quite common in Forth. Forth required such difficult to read words for memory efficiency and for its lack of polymorphism. March has no such difficulties so these kinds of words occur much less often. Words like `0=` in Forth have been replaced with more readable words like `zero?`.
-
-At the time of writing there are no hard rules about this, and it may just remain a matter convention. In time we will nail down any restrictions. At the very least trailing punctuation of `?` and `!` will always be allowed.
-
+Mixed alphanumeric-punctuation words are quite common in Forth, e.g. `0=` and `-rot`. Forth needed such difficult words for memory efficiency (it was invented in the 60s) and for its lack of polymorphism. March has no such difficulties so words like these are much less frequent. Words like `0=` have been replaced with more readable words like `zero?`. At this time there are no hard rules about this, and there might never be. It is simply a convention.
 
 ## Writing Numbers
 
