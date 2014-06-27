@@ -14,38 +14,39 @@ Note that type names are not case-sensitive. So, for example, `Int` and `int` wo
 
 **NOTE THIS IS A WORK IN PROGRESS**
 
-    FULL NAME    COMMON NAME    ABBREVIATION    ABSTRACT CONSTRUCTION
+    COMMON NAME    ABBREVIATION  FULL NAME       ABSTRACT CONSTRUCTION
 
-    nil          nil            ~
+    nil            ~
     null
 
-    true         true           t
-    false        false          f
-    bool         boolean        b               true | false
+    true           t             boolean.true
+    false          f             boolean.false
+    boolean        b             boolean         true | false
 
-    number       num            n
-    integer      int            z
-    quotient     quo            q
-    float        float          f          
-    complex                     c
+    num            n             number
+    int            z             number.integer
+    quo            q             number.quotient
+    float          f             number.float
+    complex        c             number.complex
 
-    matrix                      x
-    list                        l
-    tree                        tr
+    matrix         x             collection.matrix
+    list           l             collection.list
 
-    set                         s
-    keyset                      ks
-    mapping    map              m
-    dictionary dict             d
+    set            s             collection.set
+    keyset         ks            collection.keyset
+    map            m             collection.map
+    dict           d             collection.dictionary
 
-    sequence   seq                             
-    range      rng                             
+    tree           tr            graph.tree
+
+    sequence       seq                             
+    range          rng                             
 
     name
-    symbol     sym
-    text       txt
+    symbol         sym
+    text           txt
     blob
-    lambda                      \
+    lambda         \
 
 
 All types can be roughly divided into four groups based on their underlying data structure: binary, tuple, graph and generative. Binary types are single-entity chunks of memory. Numbers are the best example of these. Tuples are ordered collections of other types. And graphs are linked collections of other types. 
