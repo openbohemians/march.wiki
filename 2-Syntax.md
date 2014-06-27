@@ -1,14 +1,14 @@
 ## Words
 
-The primary units of March's syntax are *words* and *data*. If you are familiar with Lisp, these are essentially the same thing as *atoms*. Data are *literals* that represent something directly in the source code. For example, a number or a string of text. Words, on the other hand, are *definitions* that stand-in for other words and perform functions. Words are always a sequence of characters without white space. Where as data can be the same or enclosed by special brackets where white space are allowed. 
+The primary units of March's syntax are *words* and *literals*. Taken together they can be thought of as the *atoms* of the language --everything else is constructed out of them. Words are *definitions* constructedfrom other words and literals which perform calculations and take actions. Words are always written a sequence of case insensitive characters without white space. Literals on the other hand, represent something directly in the source code. For example, a literal might be a number or a string of text. Literal are written as numbers, or other distinguishing syntax, or enclosed by special brackets when white space is allowed.
 
 ## Postfix
 
-Just like Forth. March uses [postfix notation](http://en.wikipedia.org/wiki/Reverse_Polish_notation), also known as *reverse polish notation*. Postfix notation is very convenient because it simplifies the rules of precedence. Consider the typical mathematical [infix notation](http://en.wikipedia.org/wiki/Infix_notation):
+Like Forth, March uses [postfix notation](http://en.wikipedia.org/wiki/Reverse_Polish_notation), also known as *reverse polish notation*. Postfix notation is very convenient because it simplifies the rules of precedence. Consider the typical mathematical [infix notation](http://en.wikipedia.org/wiki/Infix_notation):
 
     2 + 5 * 3    -> 30
 
-Notice the multiplication occurred first. This is because, by default, the `*` operator always take precedence over `+`. If we really wanted to add `2` and `5` first and get `21`, we'd have to add parenthesis to indicate this desired precedence.
+Notice that the multiplication occurs first. This is because, by default, the `*` operator always takes precedence over `+`. If we really wanted to add `2` and `5` first and get `21`, we'd have to add parenthesis to indicate this desired precedence.
 
     (2 + 5) * 3  -> 21
 
@@ -16,9 +16,9 @@ With postfix notation this is not necessary. There is one logical way to do it, 
 
     2 3 + 5 *    -> 21
 
-Of course, there is one unfortunate downside to postfix notation. Let's be completely honest here. Our culture and education has exposed us to infix notation on a daily basis. We simply are not accustomed to it. Thus it feels quite awkward at first. Though it takes time to acclimate, doing so will pay dividends many times over.
+Of course, this does not seem natural to use. And that is the one unfortunate downside to postfix notation. Let's be completely honest here. Our culture and education has exposed us to infix notation on a daily basis. We simply are not accustomed to it. Thus it feels quite awkward **at first**. Though it takes time to acclimate, doing so will pay dividends many times over.
 
-While our language is like Forth in the use of postfix notation, it differs from Forth's notation on a few significant accounts.
+While our language is like Forth in its use of postfix notation, it still differs from Forth on a few significant accounts.
 
 
 ### Indention
