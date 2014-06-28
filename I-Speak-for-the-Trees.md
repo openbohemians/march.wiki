@@ -1,4 +1,6 @@
-# I Speak for the Trees
+# A2 Implementation
+
+## I Speak for the Trees
 
 Functional languages generally focus their data structures around lists. Lists, or more precisely *linked lists*, are a sequence of nodes that have two pieces of state: a value and a pointer to the next node, i.e. the link. We can depict a list easily enough as:
 
