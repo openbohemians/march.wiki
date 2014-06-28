@@ -1,4 +1,4 @@
-# A2 Implementation
+# Appendix 2 - Implementation
 
 ## I Speak for the Trees
 
