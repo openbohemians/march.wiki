@@ -58,8 +58,9 @@ The spaces before and after bracket characters, such as `{ }`, `[ ]` and `( )`, 
 
 HOWEVER, IT MIGHT NOT NEED TO BE A HARD RULE. A STRONGLY ENCOURAGED CONVENTION MIGHT BE ENOUGH.
 
+## Literals 
 
-## Writing Numbers
+### Writing Numbers
 
 Numbers are written mainly as one expect. Integers are simply numerals, `1`, `10`, `1000`. To help read large numbers, digits can be separated by `'` without effecting the meaning.
 
@@ -67,7 +68,7 @@ Rational numbers are written either a fractions, `1/2`, `10/1000`, etc. or in de
 
 March also understands complex numbers, in the form of `9+9i` where the `9` is any number.
 
-## Text, Strings and Characters
+### Text, Strings and Characters
 
 Text is written between double quotes.
 
@@ -82,7 +83,8 @@ While single characters are the same but with only one code point.
     'H'
 
 Strings are not generally used, unless speed is of paramount importance.
-## Code as Data
+
+### Symbol Tables
 
 In March code can be handled as data. To encapsulate code place it between parenthesis.
 
@@ -95,9 +97,9 @@ it some way utilized. For example, a block of code could simply by evaluated.
 
 Or it might be interpreted as a string.
 
-    (1 2 +) string make  -> '1 2 +'
+    (1 2 +) string new  -> '1 2 +'
 
-## List, Sets and Tree
+### List, Sets and Tree
 
 March has a number of modern collection types built-in. These include *tuples*, *sets*, *keysets* and *trees*. Each of these have literal notations in the syntax to make them easy to work with. 
 
@@ -125,5 +127,3 @@ You might wonder why we can't just create a tree in the fashion of Lisp, e.g.
     [ [ a1 a2 ] [ b1 b2 ] [ c1 c2 ] ]
 
 In fact we can create such a tree, but it is not exactly the same thing. These are *leafy-trees*. They only contain values at their extremities. All the tree nodes in between are simply branching nodes. Which accounts for the obvious fact that `r`, `a`, `b' and `c` are missing from the example.
-
-
