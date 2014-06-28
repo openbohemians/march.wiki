@@ -1,3 +1,5 @@
+## Stack Gymnastics
+
 <i><b>I always wanted to be a gymnast. I thought there could nothing more freeing and exhilarating than flying through the air doing a twisting triple somersault. Unfortunately such endeavors take a great deal of perseverance, especially from one's parents. As good a provider as my father was, he was always working. And as loving as my mother was, she simply did not have that *driving* personality --the one that drives there kids all over hell and back.</b></i>
 
 Probably the most notorious obstacle to the readability of Forth programs is the extensive use of stack  manipulation words. The intent of definition can quickly get lost a plague of `swap`, `drop` and `roll`. As March is a stack-based language like Forth, working with the stack is of course necessary, but for all the benefits we gain from stack-oriented programming, we should make efforts to mitigate it's short-comings too.  March does this a number of ways.
@@ -109,3 +111,24 @@ By the way, if you want to use those lojban pronouns, try
 
 but only if you "po'u le logji bangu" :wink:
 
+
+
+### Processing multiple point on the stack,
+
+    : between-zero-and-one? (int)
+      $ 1 lt?
+      $ 0 gt?
+      and?
+
+The $ represents the current local stack. It is as if the the whole local stack is copied there. One can also get a specific point in the local stack by giving a number.
+
+    ;; 1 2 3 -> 1 2 3 1 2 3
+    : foo (int int int)
+      $1 $2 $3
+
+Running concurrently
+
+    : between-zero-and-one? (int)
+      ($ 1 lt?) go
+      ($ 0 gt?) go
+      and?
