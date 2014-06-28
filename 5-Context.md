@@ -1,3 +1,21 @@
+# Context and Code Reuse
+
+March handles modularization via dictionaries. Dictionary are named sets of word definitions. At any given point in a program more than one dictionary can be in use at a time. Dictionaries are put into use by adding them to a special stack. This is called the *context stack* because the state of context stack at any given point in a program defines the *context* in which words are interpreted. Sometimes dictionaries may have the same words defined. Because they are on a stack, dictionaries on the top of the stack take precedence over dictionaries at the bottom of the stack.
+
+Adding a dictionary to the current context is done via the `use` word.
+
+    math: use
+
+Sometimes only a single word from another context is needed, without all the other words being dragged into the current context. Words can be called in this "one-off" fashion by prefixing the word with the name of the dictionary and a period.
+
+    math.pi  -> 3.14159...
+
+Dictionaries can be defined and stored in separate files. When the `use` word or prefix notation is utilized, if a dictionary by the name given is not already compiled into the program, March will go to disk to find it. A very simple conventions-based dictionary management system is used to locate dictionaries.
+
+TODO: Flesh out the dictionary management system.
+
+## WHAT?
+
 March has another unique aspect called *context*. Forth uses a single large dictionary for all words. March has a primary dictionary, but also multiple dictionaries which define different words for different contexts. These contexts are stacked, on the *context stack* naturally, so one context can be arranged to override another, as needed. Contexts can also be used at different scoping levels allowing thier application to localized. Let's see how context can be useful.
 
 By default `core` is the only context on the context stack. It defines all our primitive words and a few besides to make the programmer immediately productive. Beside  the core context, there are a couple of lower-level contexts as well. These contexts are actually always in play behind the scenes, which is a good things because they are what allow March to work. But they are *hidden* from normal use. The reason being is that they allow the system to become *imperative* rather than *functional* and allow the programmer to manipulate his or her computer at (nearly) the lowest levels.
