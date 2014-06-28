@@ -103,9 +103,9 @@ Sets are collection of values that contain no duplicates. They are written with 
 
     { 1 2 3 4 5 }
 
-Keysets are also written with curly brackets but use colons to separate keys from values. It is only the keys that cannot be duplicate.
+Keysets are also written with curly brackets but elements are taken in pairs to separate keys from values. It is only the keys that cannot be duplicate.
 
-    { a > 1  b > 2  c > 3  d > 4  e > 5 }
+    { a -> 1  b -> 2  c -> 3  d -> 4  e -> 5 }
 
 Tuples are written with square brackets, `[`...`]`, e.g.
 
@@ -113,6 +113,14 @@ Tuples are written with square brackets, `[`...`]`, e.g.
 
 Trees are also written with square brackets but use angle brackets and the pipe to separate roots from their branches.
 
-    [ root < b1  b2  b3 ]
-    [ root < b1r < ... | b2r < ... | b3r < ... ]
+    [ root -> b1 b2 b3 ]
+    [ root -> [ b1 -> b11 b12 ] [ b2 -> b21 b22 ] b3 ]
+
+You might wonder why we can't just create tree as is done in in Lisp, e.g.
+
+    [ a1 [ b1 b2 b3 ] [ c1 c2 c3 ] ]
+
+In fact we can create such a tree, but it is not exactly the same thing. These are *leafy-trees*, in that they only contain values at their extremities. All the tree nodes in between are simply branching nodes.
+
+
 
