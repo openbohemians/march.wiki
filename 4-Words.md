@@ -99,22 +99,66 @@ Stack image comprehensions differ from other comprehensions in that the swap ope
      : foo (x y -- a b)
        x y + 2 / ;
 
-### Processing multiple point on the stack,
+Monadic words do not do anything on their own. They just sit there waiting for some other word to act upon them. When that happens the monadic word is going to determine how that word gets applied, and what side effects might occur around it.
 
-    : between-zero-and-one? (int)
-      $ 1 lt?
-      $ 0 gt?
-      and?
+Let's look at the simplest of monadic words. We can call it the *identity monad* since it essentially does nothing at all --it simply takes the word puts it right back on the stack.
 
-The $ represents the current local stack. It is as if the the whole local stack is copied there. One can also get a specific point in the local stack by giving a number.
+    id: (monad) =
+        (yield) monad
 
-    ;; 1 2 3 -> 1 2 3 1 2 3
-    : foo (int int int)
-      $1 $2 $3
+    2 2 id +  -> 4
 
-Running concurrently
+Boring! Now something a little more interesting, the *maybe monad*
 
-    : between-zero-and-one? (int)
-      ($ 1 lt?) go
-      ($ 0 gt?) go
-      and?
+    maybe: (any -- monad) ;
+         null? if
+             monad
+         else
+             (yield) monad
+
+    9 maybe sqrt      -> (3)
+    null maybe sqrt   -> (null)
+
+
+#### State Monad
+
+For example for a list type the `state-func` is `(cons)`.
+
+
+    state: (any any -- monad) ;
+        (v s) var
+        monad
+            v yield
+            s v type state-func call
+
+    4 [] state sqrt  -> (4 [2])
+
+
+#### Silly Example
+
+    bi: (monad) ;
+        (2 yield) monad
+
+    3 bi +  -> 5
+    3 bi *  -> 6
+    3 bi ^  -> 9
+
+    [] bi cons -> [2]
+
+
+#### Debug Monad
+
+    !: (monad) ;
+      (str yld) monad
+        inspect yield " called." +
+        yield
+
+    9 ! sqrt  -> "sqrt called" 3
+
+### Composition of Monads
+
+
+
+Note: `name` is a primitive type
+
+
