@@ -1,6 +1,6 @@
 ## Words
 
-The primary units of March's syntax are *words* and *literals*. Taken together they can be thought of as the *atoms* of the language --everything else is constructed out of them. Words are *definitions* constructedfrom other words and literals which perform calculations and take actions. Words are always written a sequence of case insensitive characters without white space. Literals on the other hand, represent something directly in the source code. For example, a literal might be a number or a string of text. Literal are written as numbers, or other distinguishing syntax, or enclosed by special brackets when white space is allowed.
+The primary units of March's syntax are *words* and *literals*. Taken together they can be thought of as the *atoms* of the language --everything else is constructed out of them. Words are *definitions* constructed from other words and literals which perform calculations and take actions. Words are always written as a sequence of case insensitive characters without whitespace. Literals, on the other hand, are direct representations of some thing. For example, a literal might be a number or a bit of text. Literals are distinguished from words  by special syntax patterns (such as numbers) or enclosed by special brackets when white space is allowed.
 
 ## Notation
 
@@ -94,3 +94,25 @@ it some way utilized. For example, a block of code could simply by evaluated.
 Or it might be interpreted as a string.
 
     (1 2 +) string make  -> '1 2 +'
+
+## List, Sets and Tree
+
+March has a number of modern collection types built-in. These include *tuples*, *sets*, *keysets* and *trees*. Each of these have literal notations in the syntax to make them easy to work with. 
+
+Sets are collection of values that contain no duplicates. They are written with curly brackets `{`...`}`.
+
+    { 1 2 3 4 5 }
+
+Keysets are also written with curly brackets but use colons to separate keys from values. It is only the keys that cannot be duplicate.
+
+    { a > 1  b > 2  c > 3  d > 4  e > 5 }
+
+Tuples are written with square brackets, `[`...`]`, e.g.
+
+    [ 1 2 3 2 1 ]
+
+Trees are also written with square brackets but use angle brackets and the pipe to separate roots from their branches.
+
+    [ root < b1  b2  b3 ]
+    [ root < b1r < ... | b2r < ... | b3r < ... ]
+
