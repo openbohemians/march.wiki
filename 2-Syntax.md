@@ -103,7 +103,7 @@ Sets are collection of values that contain no duplicates. They are written with 
 
     { 1 2 3 4 5 }
 
-Keysets are also written with curly brackets but elements are taken in pairs to separate keys from values. It is only the keys that cannot be duplicate.
+Keysets are also written with curly brackets but arrows are used to separate keys from values. It is only the keys that cannot be duplicate.
 
     { a -> 1  b -> 2  c -> 3  d -> 4  e -> 5 }
 
@@ -111,16 +111,17 @@ Tuples are written with square brackets, `[`...`]`, e.g.
 
     [ 1 2 3 2 1 ]
 
-Trees are also written with square brackets but use angle brackets and the pipe to separate roots from their branches.
+We have chosen the term *tuple* carefully to distinguish it from the more commonly used *array* or *list*. An arrays are stored as contiguous sequences of memory, unlike tuples. And lists are typically linked-lists, which link only one element to another. In March, tuples are actually *binary search trees* designed to the best qualities of both lists and arrays. This will be covered in more detail in the chapter on [[3 Types|types]].
 
-    [ root -> b1 b2 b3 ]
-    [ root -> [ b1 -> b11 b12 ] [ b2 -> b21 b22 ] b3 ]
+Trees are also written with square brackets but use arrows to separate roots from their branches.
 
-You might wonder why we can't just create tree as is done in in Lisp, e.g.
+    [ r -> a b c ]
+    [ r -> [ a -> a1 a2 ] [ b -> b1 b2 ] [ c -> c1 c2 ] ]
 
-    [ a1 [ b1 b2 b3 ] [ c1 c2 c3 ] ]
+You might wonder why we can't just create a tree in the fashion of Lisp, e.g.
 
-In fact we can create such a tree, but it is not exactly the same thing. These are *leafy-trees*, in that they only contain values at their extremities. All the tree nodes in between are simply branching nodes.
+    [ [ a1 a2 ] [ b1 b2 ] [ c1 c2 ] ]
 
+In fact we can create such a tree, but it is not exactly the same thing. These are *leafy-trees*. They only contain values at their extremities. All the tree nodes in between are simply branching nodes. Which accounts for the obvious fact that `r`, `a`, `b' and `c` are missing from the example.
 
 
