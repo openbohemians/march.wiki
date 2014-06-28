@@ -99,7 +99,7 @@ Or it might be interpreted as a string.
 
     (1 2 +) string new  -> '1 2 +'
 
-### List, Sets and Tree
+### Sets and Keysets
 
 March has a number of modern collection types built-in. These include *tuples*, *sets*, *keysets* and *trees*. Each of these have literal notations in the syntax to make them easy to work with. 
 
@@ -110,6 +110,10 @@ Sets are collection of values that contain no duplicates. They are written with 
 Keysets are also written with curly brackets but arrows are used to separate keys from values. It is only the keys that cannot be duplicate.
 
     { a -> 1  b -> 2  c -> 3  d -> 4  e -> 5 }
+
+### *Matrices*, *Tuples* and *Tree*
+
+In addition to sets and keysets, March supports *matrices*, *tuples* and *trees*.
 
 Tuples are written with square brackets, `[`...`]`, e.g.
 
