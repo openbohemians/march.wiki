@@ -1,3 +1,5 @@
+## Stack Images
+
 **REJECTED**
 
 It occurred to me today that it would be possible to have a Forth that is not purely postfix. In fact in need not be prefix or infix either. It would simply be based on *stack images*. For example,
