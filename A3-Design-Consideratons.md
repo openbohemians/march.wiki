@@ -1,4 +1,4 @@
-# That is the Queston
+## To Eval or Not to Eval
 
 Probably the most fundamental question of any programming language is whether it will support *eval*. In other words, will it be a static or dynamic language.
 
