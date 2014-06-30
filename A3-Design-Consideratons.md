@@ -8,43 +8,10 @@ One possible solution to this is to embrace the linking. While this moves us fur
 
 The other approach is simply to over allocate every stack. Consider that our binary tree requires five units of memory for every one of a stack this might not be such a bad trade off. The developer could even control the over allocation to help mitigate boundary breaches. For instance might say, `(100 stack new)` to create a new stack with an expected size of 100 units of memory. If the boundary is crossed then the system will reallocate with a new structure of 100 * e (`e` being the natural logarithmic constant, approx 2.7). In most cases this will work well and be very fast. However there is still the problem of contiguity. Even after over allocating, if an element needs to be inserted between two others, all the elements after that position will have to shifted downward in memory, which is a very inefficient procedure. (Makes you wonder why they haven't invented memory that can shift). However there may be a solution. Instead of moving all the elements, we can instead track a reference point, or point of origin, so to speak, and adjust that as necessary.
 
-Interestingly enough, we have already seen one way to do this. It's called the permutation number. With it any order can be enumerated. For example, three elements can be in any of six possible orders.
+HAT to the rescue ...
 
-    1  1 2 3
-    2  1 3 2
-    3  2 1 3
-    4  2 3 1
-    5  3 1 2
-    6  3 2 1
 
-The permutations are simply listed in numerical sort order. If permutation number can be calculated very quickly, than it is a simple matter of placing the inserted item on the stack and modifying the permutation number to suit. However, the permutation number grows very quickly. It is the factorial of the size of the stack. So, for instance, a stack with just 50 items would require a 256-bit number, or so, to enumerate all it's possible permutations. This is rather huge, albeit doable. It would be better if there were a way to limit the number of possible permutations --potentially by utilizing a small band of over allocated memory in which items could be moved around. At this point however, this is just conjecture. The more pressing issue is to determine if it is even possible to quickly calculate these permutation numbers and vice-versa. In particular we need these functions:
-
-    : perm ( int+ ) ;
-    : index ( int+ ) ;
-    : offset ( int+ ) ;
-
-    ; given a permutation number and a positional index get the memory offset
-    : offset ( perm index -> offset )
-
-    ; given a permutation number, an insertion index, and an available memory offset
-    ; return the new permutation number
-    : insert-perm ( perm offset index -> perm )
-
-    ; given a permutation number, and a deletion index return the new permutation number
-    : delete-perm ( perm offset index -> perm )
-
-I am not sure how to do this. I only know that if it can be done very efficiently then it would be possible to us ethe over allocation strategy and it would be as efficeint as these calculations.,
-
-I imagine that to do this we need to have an ordering of permutations best suited to our requirements of insertion and deletion. Since we are thinking in terms of a stack then every new entry will be pushed to the top of the actual memory, regardless of it's actual index in the order.
-
-| Insert | Given    | Result      |
-|--------|----------|-------------|
-| 1      | 1  2  3  | 1  2  3  4  |
-| 2      | 1  2  3  | 2  1  3  4  |
-| 3      | 1  2  3  | 3  1  2  4  |
-| 4      | 1  2  3  | 4  1  2  3  |
-
-Interestingly, for add an element to the top of the list the permutation number hasn't change, only the size has.
+In the end it comes down to the T*-tree or the HAT. I will run benchmarks to see which one comes out the winner.
 
 
 ## To Eval or Not to Eval
