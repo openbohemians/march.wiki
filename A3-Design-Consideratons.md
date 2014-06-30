@@ -35,6 +35,18 @@ The permutations are simply listed in numerical sort order. If permutation numbe
 
 I am not sure how to do this. I only know that if it can be done very efficiently then it would be possible to us ethe over allocation strategy and it would be as efficeint as these calculations.,
 
+I imagine that to do this we need to have an ordering of permutations best suited to our requirements of insertion and deletion. Since we are thinking in terms of a stack then every new entry will be pushed to the top of the actual memory, regardless of it's actual index in the order.
+
+  | Insert | Given    | Result      |
+  |--------|----------|-------------|
+  | 1      | 1  2  3  | 1  2  3  4  |
+  | 2      | 1  2  3  | 2  1  3  4  |
+  | 3      | 1  2  3  | 3  1  2  4  |
+  | 4      | 1  2  3  | 4  1  2  3  |
+
+Interestingly, for add an element to the top of the list the permutation number hasn't change, only the size has.
+
+
 ## To Eval or Not to Eval
 
 Probably the most fundamental question of any programming language is whether it will support *eval*. In other words, will it be a static or dynamic language.
@@ -285,4 +297,3 @@ Of course, like most things, this idea has been thought of before in one variati
 Probably the most likely argument against it would be that it not necessarily the most efficient approach because processes could end up waiting in line when they don't really have to. But I would counter that the problem is really that of the programmer's --to ensure judicious uses of these queues, avoiding their use wherever possible and using them only where necessary. Moreover both CSP and TM have there own *waiting* to do, as I highlighted in their descriptions. Besides, it is certainly a lot easier to utilize than setting up channels, passing them around and coordinating there messages. And it is certainly more efficient than all the overhead involved with ensuring atomicity via trial and error. 
 
 Unless I have missed some vital aspect to the issue of concurrency, I think this concept is really all that is needed.
-
