@@ -37,12 +37,12 @@ I am not sure how to do this. I only know that if it can be done very efficientl
 
 I imagine that to do this we need to have an ordering of permutations best suited to our requirements of insertion and deletion. Since we are thinking in terms of a stack then every new entry will be pushed to the top of the actual memory, regardless of it's actual index in the order.
 
-  | Insert | Given    | Result      |
-  |--------|----------|-------------|
-  | 1      | 1  2  3  | 1  2  3  4  |
-  | 2      | 1  2  3  | 2  1  3  4  |
-  | 3      | 1  2  3  | 3  1  2  4  |
-  | 4      | 1  2  3  | 4  1  2  3  |
+| Insert | Given    | Result      |
+|--------|----------|-------------|
+| 1      | 1  2  3  | 1  2  3  4  |
+| 2      | 1  2  3  | 2  1  3  4  |
+| 3      | 1  2  3  | 3  1  2  4  |
+| 4      | 1  2  3  | 4  1  2  3  |
 
 Interestingly, for add an element to the top of the list the permutation number hasn't change, only the size has.
 
