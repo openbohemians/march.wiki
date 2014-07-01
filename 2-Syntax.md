@@ -111,15 +111,17 @@ Keysets are also written with curly brackets but arrows are used to separate key
 
     { a -> 1  b -> 2  c -> 3  d -> 4  e -> 5 }
 
-### *Matrices*, *Tuples* and *Tree*
+### *Matrices* & *Tuples*
 
-In addition to sets and keysets, March supports *matrices*, *tuples* and *trees*.
+In addition to sets and keysets, March supports *matrices* and *tuples*. These are essentially the same data structure, but March optimizes a tuple as a matrix when the elements are all numbers.
 
 Tuples are written with square brackets, `[`...`]`, e.g.
 
     [ 1 2 3 2 1 ]
 
-We have chosen the term *tuple* carefully to distinguish it from the more commonly used *array* or *list*. An arrays are stored as contiguous sequences of memory, unlike tuples. And lists are typically linked-lists, which link only one element to another. In March, tuples are actually *binary search trees* designed to the best qualities of both lists and arrays. This will be covered in more detail in the chapter on [[3 Types|types]].
+We have chosen the term *tuple* carefully to distinguish it from the more common *array* or *linked-list*. An array is stored as contiguous sequences of memory, unlike tuples. And lists are typically linked-lists, which link only one element to another. In March, tuples are actually *binary search trees* designed to the best qualities of both lists and arrays. This will be covered in more detail in the chapter on [[3 Types|types]].
+
+### *Trees* & *Graphs*
 
 Trees are also written with square brackets but use arrows to separate roots from their branches.
 
@@ -131,3 +133,7 @@ You might wonder why we can't just create a tree in the fashion of Lisp, e.g.
     [ [ a1 a2 ] [ b1 b2 ] [ c1 c2 ] ]
 
 In fact we can create such a tree, but it is not exactly the same thing. These are *leafy-trees*. They only contain values at their extremities. All the tree nodes in between are simply branching nodes. Which accounts for the obvious fact that `r`, `a`, `b' and `c` are missing from the example.
+
+Because March supports this flexible notation for the construction of trees. It is also as easy to create graphs. Graphs are a generalization on trees that allow branches to point backward --which is simply to say that nodes can be used more than once. Here than is the simplest of graphs:
+
+    [ r -> r ]
