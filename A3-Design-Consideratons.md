@@ -149,6 +149,7 @@ So what can we do with out tree matching. Well, for starter how about a simple t
       traverse r
 
 
+# Sharing is Not All Bad
 
 Functional programming has many advantages. But it also has one very nerve-racking downside. The lack of shared state means everything a function uses must be passed to it. When you are writing a program with many deep levels of function calls it can get very tedious to pass around the same variables over and over, and argument interfaces get longer and longer. As they become longer it becomes increasingly difficult to read one's code.
 
