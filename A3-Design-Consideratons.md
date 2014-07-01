@@ -91,7 +91,7 @@ As it turns out, a Forth-based language doesn't necessarily need immutability, e
 As it turns out however, the question of immutable data structures and efficient copying may be one and the same. The structures that can be copied most efficiently also tend to be the ones that are immutable. Nonetheless we have determined that it is not necessary for March's data structures to be strictly immutable if we do not wish them to be so, just so long as they are capable of it.
 
 
-# Pattern Matching
+## Pattern Matching
 
 List-oriented languages, such as Lisp, Erlang and Haskell, have a very handy feature called *pattern matching*. In it basic form pattern matching allows the programmer to access a link list in a very concise fashion. For example in Haskell we can define the `head` and `tail` functions using pattern matching like so:
 
@@ -149,7 +149,7 @@ So what can we do with out tree matching. Well, for starter how about a simple t
       traverse r
 
 
-# Sharing is Not All Bad
+## Sharing is Not All Bad
 
 Functional programming has many advantages. But it also has one very nerve-racking downside. The lack of shared state means everything a function uses must be passed to it. When you are writing a program with many deep levels of function calls it can get very tedious to pass around the same variables over and over, and argument interfaces get longer and longer. As they become longer it becomes increasingly difficult to read one's code.
 
