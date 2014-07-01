@@ -10,9 +10,13 @@ Secondly, all values added to the state table automatically become *constants*. 
 
 What does this mean for our programs? Well, it gives us a controlled way out of never being able to share information between functions less we *explicitly* pass it in. But it does so in very controlled way so as not to cause any issues with concurrency and functionality. Having said that, this shared state is not a panacea! Don't use it indiscriminately, but judiciously as appropriate.
 
-So how do we actually utilize this in our code? In the same way we use local variables except we use the stack sign (`$`) along with a name.
+So how do we actually utilize this in our code? In the same way he forth defines global variables.
 
-    10 '$lock
-    $lock  ;; 10
-    $lock  ;; 10
-    10 '$lock  => error: lock already set
+    10 lock !
+    lock @      -> 10
+    20 lock !   -> error: shared state `lock` already set
+
+Note, conceivably we could relax the restriction against changing shared state when running in an imperative context, or if we are willing to load them down with mutex locks (i.e. queues). On the other hand, it might not matter in a functional context b/c all the data structures will be immutable. In which case it shouldn't be in any different from passing around the shared state as if where a function argument.
+
+Will have to give this additional consideration.
+
