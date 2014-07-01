@@ -111,15 +111,26 @@ Keysets are also written with curly brackets but arrows are used to separate key
 
     { a -> 1  b -> 2  c -> 3  d -> 4  e -> 5 }
 
-### *Matrices* & *Tuples*
+### Tuples, Matrices & Stacks
 
-In addition to sets and keysets, March supports *matrices* and *tuples*. These are essentially the same data structure, but March optimizes a tuple as a matrix when the elements are all numbers.
+March has three *array*-like types. Tuples can have any type of element but their size is part of their type signature. So a 2-tuple is not considered the same type as a 3-tuple. Tuples are designed to be relatively small. If you need a collection with 100 elements, unless it will be nothing more than a look-up table, the tuple is not the appropriate type. Typically tuples are used for pairs and triplets of things, e.g. map coordinates or RGB color codes.
 
-Tuples are written with square brackets, `[`...`]`, e.g.
+    a,"foo",c
 
-    [ 1 2 3 2 1 ]
+    TODO: How are tuples written?
 
-We have chosen the term *tuple* carefully to distinguish it from the more common *array* or *linked-list*. An array is stored as contiguous sequences of memory, unlike tuples. And lists are typically linked-lists, which link only one element to another. In March, tuples are actually *binary search trees* designed to the best qualities of both lists and arrays. This will be covered in more detail in the chapter on [[3 Types|types]].
+Matrices are similar to tuples in that are designed to form tight-knit collections. But like stacks they can easily be very large. Unlike both tuples and stacks, matrices can only hold objects of the same type. Matrices of numbers are also optimized, as by-value instead of by-reference. For numerical calculation they are can be very fast. Matrices are often multi-dimentional, and one-dimension matrices are generally called *vectors*. Vectors have an orientation, column or row.
+
+    [ 1 2 3 ]
+    [ (a b) (b c) ]
+
+    [ a.b x.y.z ]  -> error: type mismatch
+
+Stacks are the big main-stay of collection types. They can hold any type and be easy scale to large sizes. They are also very flexible.
+
+Stacks are written with square brackets, `[`...`]`, e.g.
+
+    ( 1 2 3 2 1 )
 
 ### *Trees* & *Graphs*
 
