@@ -84,20 +84,19 @@ While single characters are the same but with only one code point.
 
 Strings are not generally used, unless speed is of paramount importance.
 
-### Symbol Tables
+### Stacks
 
-In March code can be handled as data. To encapsulate code place it between parenthesis.
+In March code can be treated as data. To encapsulate code place it between parenthesis.
 
     (1 2 3)
 
-Whatever is inside the parenthesis will not be immediately evaluated and has no intrinsic meaning until
-it some way utilized. For example, a block of code could simply by evaluated.
+These are called stacks because the represent *closures* over the main stack. Whatever is inside the parenthesis is not be immediately evaluated. It sits in a kind of stasis until utilized. For example, a stack can by evaluated as if it were part of top stack.
 
     (1 2 +) eval  -> 3
 
-Or it might be interpreted as a string.
+**TODO: Should this be called `unfurl` or some such instead of eval?**
 
-    (1 2 +) string new  -> '1 2 +'
+Stacks are very useful structures in March as they not only provide March's primary collection type, but also allow March to work with higher order functions.
 
 ### Sets and Keysets
 
@@ -111,7 +110,7 @@ Keysets are also written with curly brackets but arrows are used to separate key
 
     { a -> 1  b -> 2  c -> 3  d -> 4  e -> 5 }
 
-### Tuples, Matrices & Stacks
+### Tuples & Matrices
 
 March has three *array*-like types. Tuples can have any type of element but their size is part of their type signature. So a 2-tuple is not considered the same type as a 3-tuple. Tuples are designed to be relatively small. If you need a collection with 100 elements, unless it will be nothing more than a look-up table, the tuple is not the appropriate type. Typically tuples are used for pairs and triplets of things, e.g. map coordinates or RGB color codes.
 
