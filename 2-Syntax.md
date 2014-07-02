@@ -4,10 +4,7 @@ The primary units of March's syntax are *words* and *literals*. Taken together t
 
 Mixed alphanumeric-punctuation words are quite common in Forth, e.g. `0=` and `-rot`. Forth needed such difficult words for memory efficiency (it was invented in the 60s) and for its lack of polymorphism. March has no such difficulties so words like these are much less frequent. Words like `0=` have been replaced with more readable words like `zero?`. At this time there are no hard rules about this, and there might never be. It is simply a convention.
 
-
-## Notation
-
-### Postfix
+## Postfix
 
 Like Forth, March uses [postfix notation](http://en.wikipedia.org/wiki/Reverse_Polish_notation), also known as *reverse polish notation*. Postfix notation is very convenient because it simplifies the rules of precedence. Consider the typical mathematical [infix notation](http://en.wikipedia.org/wiki/Infix_notation):
 
@@ -25,7 +22,7 @@ Of course, this does not seem natural to use. And that is the one unfortunate do
 
 While our language is like Forth in its use of postfix notation, it still differs from Forth on a few significant accounts.
 
-### Indention
+## Indention
 
 March can be indention sensitive. Some words take a trailing lambda argument (a lambda is an anonymous definition), this argument can be satisfied with indented code.
 
@@ -46,7 +43,7 @@ Hmmm... what about using a trailing colon to mean "expect my last argument next 
 
 Conceptually think of the code running downward adjunct to `map` rather then thinking of it as indented code coming after `map`.
 
-### Spacing
+## Spacing
 
 Another distinction between March and Forth are the rules governing spacing between words. In March they are relaxed for certain constructs. For example, a prior example can also be written:
 
@@ -57,6 +54,13 @@ The spaces before and after bracket characters, such as `{ }`, `[ ]` and `( )`, 
 HOWEVER, IT MIGHT NOT NEED TO BE A HARD RULE. A STRONGLY ENCOURAGED CONVENTION MIGHT BE ENOUGH.
 
 ## Literals 
+
+March has a dozen or so built-in core data types. To express these types we define *literal* notations. For example, an integer is expressed as a series of digits. That might seem obvious but writing `5` sure beats writing `|||||` in sticks! And really that's the essential point of literals. They provide a convenient way to represent data. All such representations are composed of some recognizable pattern of characters.
+
+...
+
+The next chapter will delve into specific literal notations as we discuss each built-in type.
+
 
 ### Writing Numbers
 
