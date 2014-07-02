@@ -161,6 +161,8 @@ Here is a list of all the abstract numeric types:
     money      m, $                 currency
 
 
+
+
 ## Collection Types
 
 There are far too many collection types in existence and far too many nuances in their implementations to provided anything approaching a comprehensive selection of collection types. So March does the next best thing. March's primary library provides a very small set of general purpose data structures that are well suited to the vast majority of use cases, while secondary and third-party libraries provide special purpose data structures when specific performance characteristics are paramount.
@@ -173,16 +175,106 @@ Underneath the hood, collections are implemented either as HATs or BSTs. Concept
 
 Why would we want to represent a list this way? In functional languages, lists are typically *linked lists*. Linked lists are easily altered --simply link in another node, but they have terrible access times. Finding an item in a linked list takes O(n) time. Still other languages implement lists as *arrays*. These are very good at access, O(1) time, but alteration falls of a cliff at O(n). March's HATs and BSTs, on the other hand, are easily altered and yet can still locate items quickly, O(d) for HATs and O(log n/s) for BSTs. This strikes a remarkably good balance between access and alteration. Roughly speaking we are getting 80% of the performance without any of the pain.
 
-### Stacks
+### Arrays
 
-Lists are an ordered collection of values. As is discussed in [[I Speak for the Trees]] they are implemented as binary search trees instead of the typical linked list used by most other language. This bestows some marked advantages, at the expense of some memory efficiency.
+Arrays are a randomly accessible ordered collection of objects. They are essentially the same as Tuples, but are by reference rather than by value. This means they can contain any type of object, not just value types. 
 
-Stacks are the mainstay of collection types. They can hold any type and be easy scale to large sizes. 
+Arrays are useful for integer indexed lookup tables. But arrays are not dynamic and have terrible performance for for adding new elements once created. For this reason March's arrays do not even allow it. Instead that privilege of left to the HAT.
+
+Arrays have no literal notation in the language so they must be expressed as closures or HATs followed by the `array` constructor word,
+
+    ( 1 2 3 ) array
+
+The simply reason arrays have no literal notation is that HATs are almost always the better choice, and can be easily converted to arrays if required.
+
+### Hats (Stacks)
+
+Hats are the mainstay of collection types. They can hold any type and be easy scale to large sizes. 
 Stacks are written with square brackets, `[`...`]`, e.g.
 
     [ 1 2 3 2 1 ]
 
-To avoid confusion with *The Stack*, stacks are can also be called *arrays*, although technically that is a loose use of the term.
+
+### Sets
+
+Sets are like lists but they cannot contain duplicate elements. Duplicates are determined by *hash equality*. By definition, sets are also not ordered collections, however order is retained in March to address the use cases where is would be useful (this saves us from having to have yet another type).
+
+Sets are collection of values that contain no duplicates. They have a literal notation using curly brackets, `{`...`}` just as they do in mathematics, but the elements are separated by whitespace instead of commas.
+
+    { 1 2 3 4 5 }
+
+### Tables
+
+Tables (also called *key sets*) are also written with curly brackets but arrows are used to separate keys from values.
+
+    { a -> 1  b -> 2  c -> 3 }
+
+TODO: Maybe we just use `{: a 1  b 2  c 3 :}` instead?
+
+Tables are somewhat like functions. In fact, it is not a far stretch to say tables are to functions as lists are to sequences. Given a key they will return a value that is associated with that key.
+
+    [(a 1) (b 2)] table
+    a get  -> 1
+
+
+
+
+## Textual Types
+
+### Character
+
+A character is a code-point of an encoding. For example, UTF-8 is a variable-width encoding that can represent every character in the Unicode character set, whose first 7-bit code-points correspond to traditional ASCII. Every character therefore has two pieces of information: the encoding and the code-point. Characters are refereed to as `char` in March.
+
+### String
+
+March has two types of strings, the first string type is nothing more than a char vector. This is very similar to how c/c++. The other string type is the same with the exception of an additional designation of a special encoding. However, for March the char vector is almost entirely handled beyond the purview of the programmer. Instead a `text` type is used.
+
+### Encoding
+
+An encoding is a simply a special linked header that has a enumerated type and a reference to a String (or Bitmap).
+
+### Text
+
+Text is an abstraction on top of strings and encodings that place them into a tree structure. These are sometimes called *ropes*. When ever literal double-quote notation is used in March a Text instance is created.
+
+    "Hello World"
+
+Text, unlike char vectors also have an encoding. So it is possible to work a different encoding from the primary encoding.
+
+
+TODO: How to handle text styles? A style mask? Or one style set per text node?
+
+## Graph Types
+
+### Trees
+
+Trees are also written with square brackets but use arrows to separate roots from their branches.
+
+    [ r -> a b c ]
+    [ r -> [ a -> a1 a2 ] [ b -> b1 b2 ] [ c -> c1 c2 ] ]
+
+You might wonder why we can't just create a tree in the fashion of Lisp, e.g.
+
+    [ [ a1 a2 ] [ b1 b2 ] [ c1 c2 ] ]
+
+In fact we can create such a tree, but it is not exactly the same thing. These are *leafy-trees*. They only contain values at their extremities. All the tree nodes in between are simply branching nodes. Which accounts for the obvious fact that `r`, `a`, `b' and `c` are missing from the example.
+
+Trees are a branching data structure composed of nodes. Nodes contain a value and pointers to one or more other nodes. Nodes with only one value and one link form *linked lists*. (Can we call them *vines*? ^_^) Nodes can also point backward, at prior nodes along the same branch forming bidirectional links. These are called *navigational trees* since they allow the structure to be navigated in either direction. ... blah blah ... form *graphs*. 
+
+    {4 tree navigable}
+
+This would define a bidirectional tree with four links per node.
+
+### Graphs
+
+Because March supports this flexible notation for the construction of trees. It is also as easy to create graphs. Graphs are a generalization on trees that allow branches to point backward --which is simply to say that nodes can be used more than once. Here than is the simplest of graphs:
+
+    [ r -> r ]
+
+
+## Composite Types
+
+Composite types are very similar to collections in that they contain instances of other types and partake of many the same type classes. But they are unlike collections they are *value types* rather then *reference types*.
 
 ### Tuples
 
@@ -194,34 +286,9 @@ TODO: How are tuples written?
 
 Tuples are akin to anonymous Structs --where a structs elements are all given reference labels, a tuple's elements are simply ordered.
 
-### Structs and Records
+### Structs (or Records?)
 
 ...
-
-### Sets
-
-Sets are like lists but they cannot contain duplicate elements. Duplicates are determined by *hash equality*. By definition, sets are also not ordered collections, however order is retained in March to address the use cases where is would be useful (this saves us from having to have yet another type).
-
-    {number collection unique sortable}
-
-Sets are collection of values that contain no duplicates. They have a literal notation using curly brackets, `{`...`}` just as they do in mathematics, but the elements are separated by whitespace instead of commas.
-
-    { 1 2 3 4 5 }
-
-### Tables
-
-
-Keysets are kind of like functions. In fact, it is not a far stretch to say dictionaries are to functions as lists are to sequences. Keysets can be thought of as two-column look-up tables. Given a key they will return a value that is associated with that key.
-
-    [[a: 1] [b: 2]] dict
-    :a lookup  -> 1
-
-
-Tables (also called *key sets*) are also written with curly brackets but arrows are used to separate keys from values.
-
-    { a -> 1  b -> 2  c -> 3 }
-
-TODO: Maybe we just use `{: a 1  b 2  c 3 :}` instead?
 
 ### Matrices
 
@@ -266,90 +333,6 @@ Matrices are a very specialized type of collection. They can only hold *value ty
 Matrices are very fast at numerical calculations.
 
 
-### Domain Language
-
-All of these data structures can partake of the same specification language, and the interfaces of the resulting objects will be the same. The difference lies only in the underlying implementation based on the criteria given and the data types available.
-
-Lets consider an example before we get into the details of the specifications. Lets say our program requires list.
-
-    collection linkable
-
-March's primary library would translate that type specification into a *binary search tree*. A tuple is an indexed array. It can hold any type of object, but is limited to a predetermined size. However, if March's secondary `linked-list` library was imported, then the same specification would instead result in a *linked-list* type. This list, unlike a tuple, is not
-
-We could analyze the major characteristics of collection types and offer a small subset of general purpose collection types that do conform to such a system. In general collections have but a few major characteristics:
-
-  * *size* - Collections with a fixed size can often be implemented with better performance than one with an indefinite size. 
-
-  * *order* - Collections that are orderable may also be *indexable* and/or sortable. They also can be *successive*, i.e. the current node knows which node is next, and precessive, which is the opposite.
-
-  * *uniqueness* - Collections that do now allow duplicate entries and are not ordered we know as sets.
-
-  * *type* - Collections can also be limited by the type of object they may contain. For instance, a program may need a list of scores, so there is no need to allow any other type in the collection than a number. Still others may allow multiple types or any type at all.
-
-  * *performance* - Collections may vary by prioritization of performance characteristics in memory and compute efficiency. Performance can vary for different operations such as access, insertion, deletion, duplication, etc.
-
-In most strongly typed languages, collection types come in a variety of forms, all designed to target specific performance criteria. While March likewise can support such specialized types, it goes to great lengths to utilize a single type that is well suited for almost all purposes. This eliminates the need for many of these special types except in the most extreme performance driven cases.
-
-    20 number collection indexable sortable
-
-
-
-## Textual Types
-
-### Character
-
-A character is a code-point of an encoding. For example, UTF-8 is a variable-width encoding that can represent every character in the Unicode character set, whose first 7-bit code-points correspond to traditional ASCII. Every character therefore has two pieces of information: the encoding and the code-point. Characters are refereed to as `char` in March.
-
-### String
-
-March has two types of strings, the first string type is nothing more than a char vector. This is very similar to how c/c++. The other string type is the same with the exception of an additional designation of a special encoding. However, for March the char vector is almost entirely handled beyond the purview of the programmer. Instead a `text` type is used.
-
-### Encoding
-
-An encoding is a simply a special linked header that has a enumerated type and a reference to a String (or Bitmap).
-
-### Text
-
-Text is an abstraction on top of strings and encodings that place them into a tree structure. These are sometimes called *ropes*. When ever literal double-quote notation is used in March a Text instance is created.
-
-    "Hello World"
-
-Text, unlike char vectors also have an encoding. So it is possible to work a different encoding from the primary encoding.
-
-
-TODO: How to handle text styles? A style mask? Or one style set per text node?
-
-## Graph Types
-
-### Trees
-
-Trees are also written with square brackets but use arrows to separate roots from their branches.
-
-    [ r -> a b c ]
-    [ r -> [ a -> a1 a2 ] [ b -> b1 b2 ] [ c -> c1 c2 ] ]
-
-You might wonder why we can't just create a tree in the fashion of Lisp, e.g.
-
-    [ [ a1 a2 ] [ b1 b2 ] [ c1 c2 ] ]
-
-In fact we can create such a tree, but it is not exactly the same thing. These are *leafy-trees*. They only contain values at their extremities. All the tree nodes in between are simply branching nodes. Which accounts for the obvious fact that `r`, `a`, `b' and `c` are missing from the example.
-
-### Graphs
-
-Because March supports this flexible notation for the construction of trees. It is also as easy to create graphs. Graphs are a generalization on trees that allow branches to point backward --which is simply to say that nodes can be used more than once. Here than is the simplest of graphs:
-
-    [ r -> r ]
-
-
-### Trees
-
-Trees are a branching data structure composed of nodes. Nodes contain a value and pointers to one or more other nodes. Nodes with only one value and one link form *linked lists*. (Can we call them *vines*? ^_^) Nodes can also point backward, at prior nodes along the same branch forming bidirectional links. These are called *navigational trees* since they allow the structure to be navigated in either direction. ... blah blah ... form *graphs*. 
-
-    {4 tree navigable}
-
-This would define a bidirectional tree with four links per node.
-
-
 ## Functional Types
 
 ### Sequences
@@ -387,6 +370,35 @@ Lambdas are blocks of code. They can be invoked and will run with their own "min
     => 3
 
 
+
+### Domain Language
+
+All of these data structures can partake of the same specification language, and the interfaces of the resulting objects will be the same. The difference lies only in the underlying implementation based on the criteria given and the data types available.
+
+Lets consider an example before we get into the details of the specifications. Lets say our program requires list.
+
+    collection linkable
+
+March's primary library would translate that type specification into a *binary search tree*. A tuple is an indexed array. It can hold any type of object, but is limited to a predetermined size. However, if March's secondary `linked-list` library was imported, then the same specification would instead result in a *linked-list* type. This list, unlike a tuple, is not
+
+We could analyze the major characteristics of collection types and offer a small subset of general purpose collection types that do conform to such a system. In general collections have but a few major characteristics:
+
+  * *size* - Collections with a fixed size can often be implemented with better performance than one with an indefinite size. 
+
+  * *order* - Collections that are orderable may also be *indexable* and/or sortable. They also can be *successive*, i.e. the current node knows which node is next, and precessive, which is the opposite.
+
+  * *uniqueness* - Collections that do now allow duplicate entries and are not ordered we know as sets.
+
+  * *type* - Collections can also be limited by the type of object they may contain. For instance, a program may need a list of scores, so there is no need to allow any other type in the collection than a number. Still others may allow multiple types or any type at all.
+
+  * *performance* - Collections may vary by prioritization of performance characteristics in memory and compute efficiency. Performance can vary for different operations such as access, insertion, deletion, duplication, etc.
+
+In most strongly typed languages, collection types come in a variety of forms, all designed to target specific performance criteria. While March likewise can support such specialized types, it goes to great lengths to utilize a single type that is well suited for almost all purposes. This eliminates the need for many of these special types except in the most extreme performance driven cases.
+
+    20 number collection indexable sortable
+
+    number collection unique sortable
+
 ## Creating Abstract Types
 
  specifications can be given a name, thus creating a custom abstract type.
@@ -400,7 +412,7 @@ So now *scores* can be used as part of the type signatures to define words.
 
 
 
-## Protocols
+## Interfaces
 
 Protocols define interfaces that types must support to... Protocols make it possible to substitute one type for another, so long as the same protocol is supported. Protocols are similar to abstract types in that they can stand for more than one actual type, .
 
