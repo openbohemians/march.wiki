@@ -15,45 +15,7 @@ In contrast to concrete types there are also *abstract types*. An abstract type 
 
 **TODO Put the following in a cheat sheet** and just give a link here.**
 
-If you are like me, you prefer to get a quick overview of everything upfront, and then take in the details afterward. So to that end, here is rough cheat-sheet of the all the core language types. Below is table listing all built-in types. To the left is the full canonical name of the type, followed by the common name and then aliases. The common name is what March typically uses in error messages and the like rather then the full name in order to keep messages concise. Notice also that common mathematical alias are provided, which should give mathematicians something to cheer about.
-
-Note that type names are not case-sensitive. So, for example, `Int` and `int` would mean the same thing.
-
-**NOTE THIS IS A WORK IN PROGRESS**
-
-    COMMON NAME    ABBREVIATION  FULL NAME       ABSTRACT CONSTRUCTION
-
-    nil            ~
-    null
-
-    true           t             boolean.true
-    false          f             boolean.false
-    boolean        b             boolean         true | false
-
-    num            n             number
-    int            z             number.integer
-    quo            q             number.quotient
-    float          f             number.float
-    complex        c             number.complex
-
-    matrix         x             collection.matrix
-    list           l             collection.list
-
-    set            s             collection.set
-    keyset         ks            collection.keyset
-    map            m             collection.map
-    dict           d             collection.dictionary
-
-    tree           tr            graph.tree
-
-    sequence       seq                             
-    range          rng                             
-
-    name
-    symbol         sym
-    text           txt
-    blob
-    lambda         \
+If you are like me, you prefer to get a quick overview of everything upfront, and then take in the details afterward. If so check out the [[A5 Cheetsheet]] before continuing.
 
 All types can be roughly divided into four groups based on their underlying data structure: binary, tuple, graph and generative. Binary types are single-entity chunks of memory. Numbers are the best example of these. Tuples are ordered collections of other types. And graphs are linked collections of other types. 
 
