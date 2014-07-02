@@ -88,37 +88,52 @@ Strings are not generally used, unless speed is of paramount importance.
 
 In March code can be treated as data. To encapsulate code place it between parenthesis.
 
-    (1 2 3)
+    ( 1 2 3 )
 
-These are called stacks because the represent *closures* over the main stack. Whatever is inside the parenthesis is not be immediately evaluated. It sits in a kind of stasis until utilized. For example, a stack can by evaluated as if it were part of top stack.
+These are called stacks because the represent *closures* over the main stack. Whatever is inside the parenthesis is not be immediately evaluated. It sits a kind of snapshot until utilized. For example, a stack can by evaluated as if it were part of top stack.
 
     (1 2 +) eval  -> 3
 
 **TODO: Should this be called `unfurl` or some such instead of eval?**
 
-Stacks are very useful structures in March as they not only provide March's primary collection type, but also allow March to work with higher order functions.
+Stacks are a very useful structures in March as they provide the means to build any collection type and also allow March to work with higher order functions.
 
-### Sets and Keysets
+  ( 1 2 3 ) list ( 1 + ) map  -> ( 2 3 4 ) list
 
-March has a number of modern collection types built-in. These include *tuples*, *sets*, *keysets* and *trees*. Each of these have literal notations in the syntax to make them easy to work with. 
+### Sets and Tables
 
-Sets are collection of values that contain no duplicates. They are written with curly brackets `{`...`}`.
+March has a number of modern collection types built-in. Among these are *sets* and *tables*. 
+
+Sets are collection of values that contain no duplicates.  As with any collection type they can be constructed using a stack and the `set` word.
+
+    ( 1 2 3 4 5 ) set
+
+But since they are a core type they can be written more concisely with curly brackets `{`...`}`.
 
     { 1 2 3 4 5 }
 
-Keysets are also written with curly brackets but arrows are used to separate keys from values. It is only the keys that cannot be duplicate.
+Tables (also called *key sets*) are also written with curly brackets but arrows are used to separate keys from values.
 
-    { a -> 1  b -> 2  c -> 3  d -> 4  e -> 5 }
+    { a -> 1  b -> 2  c -> 3 }
+
+TODO: Maybe we just use `{: a 1  b 2  c 3 :}` instead?
+
+But, of course, the stack based constructor can also be used.
+
+    ( a 1 b 2 c 3 ) table
+
 
 ### Tuples & Matrices
 
-March has three *array*-like types. Tuples can have any type of element but their size is part of their type signature. So a 2-tuple is not considered the same type as a 3-tuple. Tuples are designed to be relatively small. If you need a collection with 100 elements, unless it will be nothing more than a look-up table, the tuple is not the appropriate type. Typically tuples are used for pairs and triplets of things, e.g. map coordinates or RGB color codes.
+March has three core collection types. 
+
+Tuples can have any type of element but their size is part of their type signature. So a 2-tuple is not considered the same type as a 3-tuple. Tuples are designed to be relatively small. If you need a collection with 100 elements, unless it will be only be used for look-up, the tuple is not the appropriate type. Typically tuples are used for pairs and triplets, e.g. map coordinates or RGB color codes.
 
     a,"foo",c
 
     TODO: How are tuples written?
 
-Matrices are similar to tuples in that are designed to form tight-knit collections. But like stacks they can easily be very large. Unlike both tuples and stacks, matrices can only hold objects of the same type. Matrices of numbers are also optimized, as by-value instead of by-reference. For numerical calculation they are can be very fast. Matrices are often multi-dimentional, and one-dimension matrices are generally called *vectors*. Vectors have an orientation, column or row.
+Matrices are very similar to tuples, but matrices can only hold objects of the same type. For numerical calculations they are can be very fast. Matrices are often multi-dimentional, and one-dimension matrices are generally called *vectors*. Vectors have an orientation, `column` or `row`.
 
     [ 1 2 3 ]
     [ (a b) (b c) ]
