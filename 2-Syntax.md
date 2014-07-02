@@ -82,24 +82,33 @@ While single characters are the same but with only one code point.
 
 Strings are not generally used, unless speed is of paramount importance.
 
+### Closures
+
+Closures are ... To create a closure wrap the content in parenthesis.
+
+    ( 2 + )
+
+Whatever is inside the parenthesis is not immediately evaluated. It sits a kind of *stack snapshot* until utilized. For example, a closure can by processed as if it were it's own mini-stack.
+
+    (1 2 +) call  -> 3
+
+For this reasons they can be thought of as *substacks*.
+
+Closures are very useful structures in March as they provide the means to build any collection type and also allow March to work with higher order functions.
+
+    ( collections.list ) use 
+    ( 1 2 3 ) list ( 1 + ) map  -> ( 2 3 4 ) list
+
+In this example we have loaded the linked-list collection type available in the secondary libraries. Then created a linked-list using a stack and the `list` constructor word. We then map over the list applying a closure as a lambda expression `( 1 + )` to each element in the list to create a new list.
+
 ### Stacks
 
-In March code can be treated as data. To encapsulate code place it between parenthesis.
+Stacks are the mainstay of collection types. They can hold any type and be easy scale to large sizes. 
+Stacks are written with square brackets, `[`...`]`, e.g.
 
-    ( 1 2 3 )
+    [ 1 2 3 2 1 ]
 
-These are called stacks because the represent *closures* over the main stack. Whatever is inside the parenthesis is not immediately evaluated. It sits a kind of snapshot until utilized. For example, a stack can by evaluated as if it were part of top stack.
-
-    (1 2 +) eval  -> 3
-
-**TODO: Should this be called `unfurl` or some such instead of eval?**
-
-Stacks are very useful structures in March as they provide the means to build any collection type and also allow March to work with higher order functions.
-
-  ( collections.list ) use 
-  ( 1 2 3 ) list ( 1 + ) map  -> ( 2 3 4 ) list
-
-In this example we have loaded the linked-list collection type available in the secondary libraries. Then created a linked-list using a stack and the `list` word. We then map over the list applying a lambda `( 1 + )` expression represented as another stack.
+To avoid confusion with *The Stack*, stacks are can also be called *arrays*, although technically that is a loose use of the term.
 
 ### Tuples & Structs
 
@@ -134,13 +143,6 @@ Matrices are a very specialized type of collection. They can only hold *value ty
     [ a:b x:y:z ]  -> error: type mismatch
 
 Matrices are very fast at numerical calculations.
-
-### Hats
-
-Stacks are the big main-stay of collection types. They can hold any type and be easy scale to large sizes. 
-Stacks are written with square brackets, `[`...`]`, e.g.
-
-    [ 1 2 3 2 1 ]
 
 ### *Trees* & *Graphs*
 
