@@ -175,6 +175,8 @@ Underneath the hood, collections are implemented either as HATs or BSTs. Concept
 
 Why would we want to represent a list this way? In functional languages, lists are typically *linked lists*. Linked lists are easily altered --simply link in another node, but they have terrible access times. Finding an item in a linked list takes O(n) time. Still other languages implement lists as *arrays*. These are very good at access, O(1) time, but alteration falls of a cliff at O(n). March's HATs and BSTs, on the other hand, are easily altered and yet can still locate items quickly, O(d) for HATs and O(log n/s) for BSTs. This strikes a remarkably good balance between access and alteration. Roughly speaking we are getting 80% of the performance without any of the pain.
 
+**TODO: I am up in the air about what to about arrays and lists. I want near O(1) for everything but it doesn't seem possible.**
+
 ### Arrays
 
 Arrays are a randomly accessible ordered collection of objects. They are essentially the same as Tuples, but are by reference rather than by value. This means they can contain any type of object, not just value types. 
