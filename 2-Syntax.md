@@ -2,8 +2,6 @@
 
 The primary units of March's syntax are *words* and *literals*. Taken together they can be thought of as the *atoms* of the language --everything else is constructed out of them. Words are *definitions* constructed from other words and literals which perform calculations and take actions. Words are always written as a sequence of case insensitive characters without whitespace. Literals, on the other hand, are direct representations of some thing. For example, a literal might be a number or a bit of text. Literals are distinguished from words  by special syntax patterns (such as numbers) or enclosed by special brackets when white space is allowed.
 
-### Concerning Punctuation
-
 Mixed alphanumeric-punctuation words are quite common in Forth, e.g. `0=` and `-rot`. Forth needed such difficult words for memory efficiency (it was invented in the 60s) and for its lack of polymorphism. March has no such difficulties so words like these are much less frequent. Words like `0=` have been replaced with more readable words like `zero?`. At this time there are no hard rules about this, and there might never be. It is simply a convention.
 
 
@@ -90,25 +88,32 @@ In March code can be treated as data. To encapsulate code place it between paren
 
     ( 1 2 3 )
 
-These are called stacks because the represent *closures* over the main stack. Whatever is inside the parenthesis is not be immediately evaluated. It sits a kind of snapshot until utilized. For example, a stack can by evaluated as if it were part of top stack.
+These are called stacks because the represent *closures* over the main stack. Whatever is inside the parenthesis is not immediately evaluated. It sits a kind of snapshot until utilized. For example, a stack can by evaluated as if it were part of top stack.
 
     (1 2 +) eval  -> 3
 
 **TODO: Should this be called `unfurl` or some such instead of eval?**
 
-Stacks are a very useful structures in March as they provide the means to build any collection type and also allow March to work with higher order functions.
+Stacks are very useful structures in March as they provide the means to build any collection type and also allow March to work with higher order functions.
 
+  ( collections.list ) use 
   ( 1 2 3 ) list ( 1 + ) map  -> ( 2 3 4 ) list
 
-### Sets and Tables
+In this example we have loaded the linked-list collection type available in the secondary libraries. Then created a linked-list using a stack and the `list` word. We then map over the list applying a lambda `( 1 + )` expression represented as another stack.
 
-March has a number of modern collection types built-in. Among these are *sets* and *tables*. 
+### Tuples & Structs
 
-Sets are collection of values that contain no duplicates.  As with any collection type they can be constructed using a stack and the `set` word.
+Tuples can contain any type of element but their size is part of their type signature. So a 2-tuple is not considered the same type as a 3-tuple. Tuples are designed to be relatively small. If you need a collection with 100 elements, unless it will be only be used for look-up, the tuple is not the appropriate type. Typically tuples are used for pairs and triplets, e.g. map coordinates or RGB color codes.
 
-    ( 1 2 3 4 5 ) set
+    1:2:3
 
-But since they are a core type they can be written more concisely with curly brackets `{`...`}`.
+TODO: How are tuples written?
+
+Tuples are akin to anonymous Structs --where a structs elements are all given reference labels, a tuple's elements are simply ordered.
+
+### Sets & Tables
+
+Sets are collection of values that contain no duplicates. They have a literal notation using curly brackets, `{`...`}` just as they do in mathematics, but the elements are separated by whitespace instead of commas.
 
     { 1 2 3 4 5 }
 
@@ -118,33 +123,24 @@ Tables (also called *key sets*) are also written with curly brackets but arrows 
 
 TODO: Maybe we just use `{: a 1  b 2  c 3 :}` instead?
 
-But, of course, the stack based constructor can also be used.
+### Matrices
 
-    ( a 1 b 2 c 3 ) table
-
-
-### Tuples & Matrices
-
-March has three core collection types. 
-
-Tuples can have any type of element but their size is part of their type signature. So a 2-tuple is not considered the same type as a 3-tuple. Tuples are designed to be relatively small. If you need a collection with 100 elements, unless it will be only be used for look-up, the tuple is not the appropriate type. Typically tuples are used for pairs and triplets, e.g. map coordinates or RGB color codes.
-
-    a,"foo",c
-
-    TODO: How are tuples written?
-
-Matrices are very similar to tuples, but matrices can only hold objects of the same type. For numerical calculations they are can be very fast. Matrices are often multi-dimentional, and one-dimension matrices are generally called *vectors*. Vectors have an orientation, `column` or `row`.
+Matrices are a very specialized type of collection. They can only hold *value types* and they must all be of the same type. Matrices can be multi-dimensional. One-dimension matrices are typically called *vectors*. Vectors can be of two kinds, `column` or `row`.
 
     [ 1 2 3 ]
-    [ (a b) (b c) ]
 
-    [ a.b x.y.z ]  -> error: type mismatch
+    [| a b | b c |]
 
-Stacks are the big main-stay of collection types. They can hold any type and be easy scale to large sizes. They are also very flexible.
+    [ a:b x:y:z ]  -> error: type mismatch
 
+Matrices are very fast at numerical calculations.
+
+### Hats
+
+Stacks are the big main-stay of collection types. They can hold any type and be easy scale to large sizes. 
 Stacks are written with square brackets, `[`...`]`, e.g.
 
-    ( 1 2 3 2 1 )
+    [ 1 2 3 2 1 ]
 
 ### *Trees* & *Graphs*
 
