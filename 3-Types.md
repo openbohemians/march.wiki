@@ -1,14 +1,21 @@
-March is a strongly typed language. Types are significant because March is also a highly polymorphic language, which is to say that word definitions are distinguished from one another not just by name, but also by the types of arguments they accept. For this reason type signatures are required for all definitions. 
+March is a strongly typed language. This feature more than any other sets March apart from FORTH. By recognizing types the language can be polymorphic, which is to say that word definitions are distinguished from one another not just by name, but also by the types of their arguments. These are called *type signatures* and are required for all definitions.
 
-**NOTE** *A type inference engine may be brought to the language at a later time, which would make the type signatures optional. However even with an inference engine type signatures are not always optional. Moreover the help clarify the intent of the program, so it's good to have them explicitly given in either case.*
+**NOTE** *A type inference engine may be brought to the language at a later time, which would make the type signatures optional. However even with an inference engine type signatures are not always optional. Moreover the help clarify the intent of a program, it's good to have them explicitly given in any case.*
 
-March has three kinds of types. *Primitives*, also called *concrete types* because they are directly implemented in the host language (the language in which March is implemented). From these, *abstract types* are defined as specific refinements or exclusive sets of concrete types. And, *composite types* are types defined in March as compositions of other types, which some languages refer to as *records* or *structs*.
+**TODO: Need a better name for derived types.**
+
+In March, like any typed language, there are *concrete types* and *abstract types*. 
+
+There are three kinds of *concrete types*. *Primitive types* are directly implemented in the host language, that is the language in which March is implemented. *Derived types* are defined as specific constraints or union sets of other types. And, *composite types* are defined as compositions of other types. In March the later are created from the *tuple* and *struct* (or *record*?) concrete types. 
+
+Concrete types are also categorized by they are represented in memory. They are either *value types* or *reference types*. Value types are types that contain no memory references. They are self contained chucks of data. Where as referential types contain pointers to other objects in memory. The former are sometimes just called *values*, in contrast to to the more general term *objects*.
+
+In contrast to concrete types there are also *abstract types*. An abstract type defines a general behavior for concrete types to follow. In other languages these are called *protocols*, *interfaces* or *type classes*. 
+
+
+**TODO Put the following in a cheat sheet** and just give a link here.**
 
 If you are like me, you prefer to get a quick overview of everything upfront, and then take in the details afterward. So to that end, here is rough cheat-sheet of the all the core language types. Below is table listing all built-in types. To the left is the full canonical name of the type, followed by the common name and then aliases. The common name is what March typically uses in error messages and the like rather then the full name in order to keep messages concise. Notice also that common mathematical alias are provided, which should give mathematicians something to cheer about.
-
-
-
-
 
 Note that type names are not case-sensitive. So, for example, `Int` and `int` would mean the same thing.
 
@@ -48,19 +55,23 @@ Note that type names are not case-sensitive. So, for example, `Int` and `int` wo
     blob
     lambda         \
 
-
 All types can be roughly divided into four groups based on their underlying data structure: binary, tuple, graph and generative. Binary types are single-entity chunks of memory. Numbers are the best example of these. Tuples are ordered collections of other types. And graphs are linked collections of other types. 
 
-## Basic Types
+## Core Concrete Types
 
 ### Error
 
+The error type ...
 
 ### Nil
 
 The `nil` type simply represents the concept of *not applicable* or *void*. In boolean comparisons it is treated the same as `false`.
 
-### Boolean
+**TODO: Do we need nil?**
+
+### True & False
+
+The types `true` and `false` are singleton types, as they are they're own instances.
 
 The `boolean` type is an abstract enumeration of `true` and `false`. In type signatures it is abbreviated as `bool` or simply `b`.
 
@@ -395,3 +406,109 @@ One of the great benefits of types is that words can be polymorphic/overloaded, 
     1 2 +
     3
 
+
+
+
+
+### Writing Numbers
+
+Numbers are written mainly as one expect. Integers are simply numerals, `1`, `10`, `1000`. To help read large numbers, digits can be separated by `'` without effecting the meaning.
+
+Rational numbers are written either a fractions, `1/2`, `10/1000`, etc. or in decimal point notation: `0.1` `0.01`, `0.625`, &c. Repeating can be designated by type the repeating numerals at least twice and appending a `+`, e.g. `0.33+`.
+
+March also understands complex numbers, in the form of `9+9i` where the `9` is any number.
+
+### Text, Strings and Characters
+
+Text is written between double quotes.
+
+    "HELLO WORLD"
+
+Strings are not the same as Text. Strings are essentially character vectors. They can be written using single quotes.
+
+    'HELLO WORD'
+
+While single characters are the same but with only one code point.
+
+    'H'
+
+Strings are not generally used, unless speed is of paramount importance.
+
+### Closures
+
+Closures are ... To create a closure wrap the content in parenthesis.
+
+    ( 2 + )
+
+Whatever is inside the parenthesis is not immediately evaluated. It sits a kind of *stack snapshot* until utilized. For example, a closure can by processed as if it were it's own mini-stack.
+
+    (1 2 +) call  -> 3
+
+For this reasons they can be thought of as *substacks*.
+
+Closures are very useful structures in March as they provide the means to build any collection type and also allow March to work with higher order functions.
+
+    ( collections.list ) use 
+    ( 1 2 3 ) list ( 1 + ) map  -> ( 2 3 4 ) list
+
+In this example we have loaded the linked-list collection type available in the secondary libraries. Then created a linked-list using a stack and the `list` constructor word. We then map over the list applying a closure as a lambda expression `( 1 + )` to each element in the list to create a new list.
+
+### Stacks
+
+Stacks are the mainstay of collection types. They can hold any type and be easy scale to large sizes. 
+Stacks are written with square brackets, `[`...`]`, e.g.
+
+    [ 1 2 3 2 1 ]
+
+To avoid confusion with *The Stack*, stacks are can also be called *arrays*, although technically that is a loose use of the term.
+
+### Tuples & Structs
+
+Tuples can contain any type of element but their size is part of their type signature. So a 2-tuple is not considered the same type as a 3-tuple. Tuples are designed to be relatively small. If you need a collection with 100 elements, unless it will be only be used for look-up, the tuple is not the appropriate type. Typically tuples are used for pairs and triplets, e.g. map coordinates or RGB color codes.
+
+    1:2:3
+
+TODO: How are tuples written?
+
+Tuples are akin to anonymous Structs --where a structs elements are all given reference labels, a tuple's elements are simply ordered.
+
+### Sets & Tables
+
+Sets are collection of values that contain no duplicates. They have a literal notation using curly brackets, `{`...`}` just as they do in mathematics, but the elements are separated by whitespace instead of commas.
+
+    { 1 2 3 4 5 }
+
+Tables (also called *key sets*) are also written with curly brackets but arrows are used to separate keys from values.
+
+    { a -> 1  b -> 2  c -> 3 }
+
+TODO: Maybe we just use `{: a 1  b 2  c 3 :}` instead?
+
+### Matrices
+
+Matrices are a very specialized type of collection. They can only hold *value types* and they must all be of the same type. Matrices can be multi-dimensional. One-dimension matrices are typically called *vectors*. Vectors can be of two kinds, `column` or `row`.
+
+    [ 1 2 3 ]
+
+    [| a b | b c |]
+
+    [ a:b x:y:z ]  -> error: type mismatch
+
+Matrices are very fast at numerical calculations.
+
+### *Trees* & *Graphs*
+
+Trees are also written with square brackets but use arrows to separate roots from their branches.
+
+    [ r -> a b c ]
+    [ r -> [ a -> a1 a2 ] [ b -> b1 b2 ] [ c -> c1 c2 ] ]
+
+You might wonder why we can't just create a tree in the fashion of Lisp, e.g.
+
+    [ [ a1 a2 ] [ b1 b2 ] [ c1 c2 ] ]
+
+In fact we can create such a tree, but it is not exactly the same thing. These are *leafy-trees*. They only contain values at their extremities. All the tree nodes in between are simply branching nodes. Which accounts for the obvious fact that `r`, `a`, `b' and `c` are missing from the example.
+
+Because March supports this flexible notation for the construction of trees. It is also as easy to create graphs. Graphs are a generalization on trees that allow branches to point backward --which is simply to say that nodes can be used more than once. Here than is the simplest of graphs:
+
+    [ r -> r ]
