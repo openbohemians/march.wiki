@@ -14,3 +14,38 @@
 | number.complex           | C              |          |
 |                          |                |          |
 
+
+
+    COMMON NAME    ABBREVIATION  FULL NAME       ABSTRACT CONSTRUCTION
+
+    nil            ~
+    null
+
+    true           t             boolean.true
+    false          f             boolean.false
+    boolean        b             boolean         true | false
+
+    num            n             number
+    int            z             number.integer
+    quo            q             number.quotient
+    float          f             number.float
+    complex        c             number.complex
+
+    matrix         x             collection.matrix
+    list           l             collection.list
+
+    set            s             collection.set
+    keyset         ks            collection.keyset
+    map            m             collection.map
+    dict           d             collection.dictionary
+
+    tree           tr            graph.tree
+
+    sequence       seq                             
+    range          rng                             
+
+    name
+    symbol         sym
+    text           txt
+    blob
+    lambda         \
