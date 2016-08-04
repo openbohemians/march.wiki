@@ -6,12 +6,12 @@ The *type* identifies the type of data, for example an integer, floating-point o
 
 The *pointer* simply point the the actual data in the Heap. In some cases it will simply point the raw data, say an integer, in other cases it point to a structure. For example a vector would will always begin with it size, followed by the type of it subsequent contents, which follow after that.
 
-| STACK |  HEAP |
-|  vec  |    3  |
-|    0  |  int  |
-|       |    1  |
-|       |    2  |
-|       |    3  |
+    | STACK |  HEAP |
+    |  vec  |    3  |
+    |    0  |  int  |
+    |       |    1  |
+    |       |    2  |
+    |       |    3  |
 
 Of course the "int" and "vec" are actually numbers that corresponds to the meaning of integer and vector, but we put the symbol instead for clarity.
 
