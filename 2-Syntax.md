@@ -86,17 +86,16 @@ While single characters are the same but with only one code point.
 
 Strings are not generally used, unless speed is of paramount importance.
 
-### Closures
 
-Closures are ... To create a closure wrap the content in parenthesis.
+### Closures & Substacks
+
+Closures are can be thought of as little internal stack, *substacks*. To create a closure wrap the content in parenthesis.
 
     ( 2 + )
 
 Whatever is inside the parenthesis is not immediately evaluated. It sits a kind of *stack snapshot* until utilized. For example, a closure can by processed as if it were it's own mini-stack.
 
-    (1 2 +) call  -> 3
-
-For this reasons they can be thought of as *substacks*.
+    (1 2 +) eval  -> 3
 
 Closures are very useful structures in March as they provide the means to build any collection type and also allow March to work with higher order functions.
 
@@ -105,48 +104,18 @@ Closures are very useful structures in March as they provide the means to build 
 
 In this example we have loaded the linked-list collection type available in the secondary libraries. Then created a linked-list using a substack and the `list` constructor word. We then map over the list applying a closure as a lambda expression `( 1 + )` to each element in the list to create a new list.
 
-### Stacks
+Stacks are the mainstay of collection types. 
 
-Stacks are the mainstay of collection types. They can hold any type and easy scale to large sizes. 
-Stacks are written with square brackets, `[`...`]`, e.g.
+  ( 1 2 + ) list  -> ( 3 ) list
 
-    [ 1 2 3 2 1 ]
-
-To avoid confusion with the *Stack*, stacks are can also be called *arrays*, although technically that is a loose use of the term.
-
-### Tuples & Structs
-
-Tuples can contain any type of element but their size is part of their type signature. So a 2-tuple is not considered the same type as a 3-tuple. Tuples are designed to be relatively small. If you need a collection with 100 elements, unless it will be only be used for look-up, the tuple is not the appropriate type. Typically tuples are most often used for pairs and triplets, e.g. map coordinates or RGB color codes.
-
-    ( 1 2 3 )
-
-TODO: How are tuples written?
-
-Tuples are akin to anonymous structs. Ehere a struct's elements are all given reference labels, a tuple's elements are simply enumerate.
-
-    ( "Tom" `name 46 `age )
-
-### Sets & Tables
-
-Sets are collection of values that contain no duplicates. A set is easily made with a tuple and the `set` word. 
-
-    ( 1 2 3 ) set
-
-They have a literal notation using curly brackets, `{`...`}` just as they do in mathematics, but the elements are separated by whitespace instead of commas.
-
-    { 1 2 3 4 5 }
-
-Tables (also called *key sets*) are also written with curly brackets but arrows are used to separate keys from values.
-
-    { a -> 1  b -> 2  c -> 3 }
-
-TODO: Maybe we just use `{: a 1  b 2  c 3 :}` instead?
 
 ### Matrices
 
-Matrices are a very specialized type of collection. They can only hold *value types* (which includes pointers) and the contents must all be of the same type. Matrices can also be multi-dimensional. One-dimension matrices are called *vectors*. Vectors can be of two kinds, `column` or `row`.
+Matrices are a very specialized type of collection. They can only hold *value types* and the contents must all be of the same type. Matrices can also be multi-dimensional. One-dimension matrices are called *vectors*. Vectors can be of two kinds, `column` or `row`.
 
-    [ 1 2 3 ]
+    ( 1 2 3 ) matrix
+
+    ( ( 1 2 3 ) ( 4 5 6 ) ) matrix
 
     [| a b | b c |]
 
@@ -154,12 +123,76 @@ Matrices are a very specialized type of collection. They can only hold *value ty
 
 Matrices are very fast at numerical calculations.
 
+
+### Tuples & Structs
+
+Tuples can contain any type of element but their size is part of their type signature. So a 2-tuple is not considered the same type as a 3-tuple. Tuples are designed to be relatively small. If you need a collection with 100 elements, unless it will be only be used for look-up, the tuple is not the appropriate type. Typically tuples are most often used for pairs and triplets, e.g. map coordinates or RGB color codes.
+
+    ( 1 2 3 ) tuple
+
+Since tuples are so common there is a operator short form
+
+    ( 1 2 3 ) #
+
+# Structs
+
+    ( str int ) ( 'name 'age ) struct
+
+    ( "Tom" 50 ) assign
+
+### Sets
+
+Sets are collection of values that contain no duplicates. A set is easily made with a closure and the `set` word. 
+
+    ( 1 2 3 ) set
+
+They have a literal notation using curly brackets, `{`...`}` just as they do in mathematics, but the elements are separated by whitespace instead of commas.
+
+    { 1 2 3 4 5 }
+
+# Key Maps
+
+    ( 100 50 ) ( x' y' ) key
+
+### Tables
+
+Tables are a generalized type often called hashes or hash maps in other languages.
+ 
+The simplest kind of table, consisting of one scalar value per label is generally called a *key-set* or *key-map* to differentiate it from more elaborate tables. Key-sets are easily formed using closure of alternating keys and values.
+
+    ( a' 1  b' 2  c' 3 ) table
+
+Mutli-column tables can be created using tuples for values.
+
+    ( a' ( 1 2 3 ) b' ( 4 5 6 ) c' ( 7 8 9 ) ) table
+
+Tables can have column headers too, just put a tuple of labels at the start.
+
+    ( ( x' y' z' ) a' ( 1 2 3 ) b' ( 4 5 6 ) c' ( 7 8 9 ) ) table
+
+Want to see something pretty cool? There is no reason we can't write a table in tabular format.
+
+     ( ( x' y' z' ) 
+    a' ( 1  2  3  )
+    b' ( 4  5  6  )
+    c' ( 7  8  9  ) ) table
+
+Tables can be easily pivoted using the `pivot` word. After a pivot the above table would be equivalent to:
+
+     ( ( a' b' c' ) 
+    x' ( 1  4  7  )
+    y' ( 2  5  8  )
+    z' ( 3  6  9  ) ) table
+
+PROBLEM: Can keys be anything but labels? That should be possible, other languages allow it. But then out column header form is problematic b/c that could be a key.
+
+
 ### *Trees* & *Graphs*
 
 Trees are also written with square brackets but use arrows to separate roots from their branches.
 
-    [ r -> a b c ]
-    [ r -> [ a -> a1 a2 ] [ b -> b1 b2 ] [ c -> c1 c2 ] ]
+    ( r ( a b c ) ) tree
+    ( r ( a ( a1 a2 ) b ( b1 b2 ) c ( c1 c2 ) tree ) tree
 
 You might wonder why we can't just create a tree in the fashion of Lisp, e.g.
 
