@@ -100,33 +100,39 @@ For this reasons they can be thought of as *substacks*.
 
 Closures are very useful structures in March as they provide the means to build any collection type and also allow March to work with higher order functions.
 
-    ( collections.list ) use 
+    march.collections.list use 
     ( 1 2 3 ) list ( 1 + ) map  -> ( 2 3 4 ) list
 
-In this example we have loaded the linked-list collection type available in the secondary libraries. Then created a linked-list using a stack and the `list` constructor word. We then map over the list applying a closure as a lambda expression `( 1 + )` to each element in the list to create a new list.
+In this example we have loaded the linked-list collection type available in the secondary libraries. Then created a linked-list using a substack and the `list` constructor word. We then map over the list applying a closure as a lambda expression `( 1 + )` to each element in the list to create a new list.
 
 ### Stacks
 
-Stacks are the mainstay of collection types. They can hold any type and be easy scale to large sizes. 
+Stacks are the mainstay of collection types. They can hold any type and easy scale to large sizes. 
 Stacks are written with square brackets, `[`...`]`, e.g.
 
     [ 1 2 3 2 1 ]
 
-To avoid confusion with *The Stack*, stacks are can also be called *arrays*, although technically that is a loose use of the term.
+To avoid confusion with the *Stack*, stacks are can also be called *arrays*, although technically that is a loose use of the term.
 
 ### Tuples & Structs
 
-Tuples can contain any type of element but their size is part of their type signature. So a 2-tuple is not considered the same type as a 3-tuple. Tuples are designed to be relatively small. If you need a collection with 100 elements, unless it will be only be used for look-up, the tuple is not the appropriate type. Typically tuples are used for pairs and triplets, e.g. map coordinates or RGB color codes.
+Tuples can contain any type of element but their size is part of their type signature. So a 2-tuple is not considered the same type as a 3-tuple. Tuples are designed to be relatively small. If you need a collection with 100 elements, unless it will be only be used for look-up, the tuple is not the appropriate type. Typically tuples are most often used for pairs and triplets, e.g. map coordinates or RGB color codes.
 
-    1:2:3
+    ( 1 2 3 )
 
 TODO: How are tuples written?
 
-Tuples are akin to anonymous Structs --where a structs elements are all given reference labels, a tuple's elements are simply ordered.
+Tuples are akin to anonymous structs. Ehere a struct's elements are all given reference labels, a tuple's elements are simply enumerate.
+
+    ( "Tom" `name 46 `age )
 
 ### Sets & Tables
 
-Sets are collection of values that contain no duplicates. They have a literal notation using curly brackets, `{`...`}` just as they do in mathematics, but the elements are separated by whitespace instead of commas.
+Sets are collection of values that contain no duplicates. A set is easily made with a tuple and the `set` word. 
+
+    ( 1 2 3 ) set
+
+They have a literal notation using curly brackets, `{`...`}` just as they do in mathematics, but the elements are separated by whitespace instead of commas.
 
     { 1 2 3 4 5 }
 
@@ -138,7 +144,7 @@ TODO: Maybe we just use `{: a 1  b 2  c 3 :}` instead?
 
 ### Matrices
 
-Matrices are a very specialized type of collection. They can only hold *value types* and they must all be of the same type. Matrices can be multi-dimensional. One-dimension matrices are typically called *vectors*. Vectors can be of two kinds, `column` or `row`.
+Matrices are a very specialized type of collection. They can only hold *value types* (which includes pointers) and the contents must all be of the same type. Matrices can also be multi-dimensional. One-dimension matrices are called *vectors*. Vectors can be of two kinds, `column` or `row`.
 
     [ 1 2 3 ]
 
