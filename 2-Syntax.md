@@ -62,7 +62,7 @@ March has a dozen or so built-in core data types. To express these types we defi
 The next chapter will delve into specific literal notations as we discuss each built-in type.
 
 
-### Numbers
+## Numbers
 
 Numbers are written mainly as one expect. Integers are simply numerals, `1`, `10`, `1000`. To help read large numbers, digits can be separated by `'` without effecting the meaning.
 
@@ -87,105 +87,56 @@ While single characters are the same but with only one code point.
 Strings are not generally used, unless speed is of paramount importance.
 
 
-### Closures & Substacks
+## Closures
 
-Closures are can be thought of as little internal stack, *substacks*. To create a closure wrap the content in parenthesis.
+Closures are can be thought of as little mini stacks, *substacks*. To create a closure wrap the content in parenthesis.
 
     ( 2 + )
 
-Whatever is inside the parenthesis is not immediately evaluated. It sits a kind of *stack snapshot* until utilized. For example, a closure can by processed as if it were it's own mini-stack.
+Whatever is inside the parenthesis is not immediately evaluated. It sits a kind of *frozen snapshot* until utilized. For example, a closure can by processed as if it were it's own mini-stack.
 
-    (1 2 +) eval  -> 3
+    (1 2 +) eval  --> 3
 
 Closures are very useful structures in March as they provide the means to build any collection type and also allow March to work with higher order functions.
 
-    march.collections.list use 
-    ( 1 2 3 ) list ( 1 + ) map  -> ( 2 3 4 ) list
+    ( 1 2 3 ) list ( 1 + ) map  --> ( 2 3 4 ) list
 
-In this example we have loaded the linked-list collection type available in the secondary libraries. Then created a linked-list using a substack and the `list` constructor word. We then map over the list applying a closure as a lambda expression `( 1 + )` to each element in the list to create a new list.
+In this example we have create a list using a substack and the `list` constructor word. We then map over the list applying a closure as a lambda expression `( 1 + )` to each element in the list to create a new list.
 
-Stacks are the mainstay of collection types. 
+It's important to recognize that the enclosures are stacks it the same vein as the top level data stack. When utilized they are evaluated in the same manner.
 
-  ( 1 2 + ) list  -> ( 3 ) list
-
-
-### Matrices
-
-Matrices are a very specialized type of collection. They can only hold *value types* and the contents must all be of the same type. 
-
-    ( 1 2 3 ) matrix
-
-One-dimension matrices are called *vectors*, and can also be define with `vector` type constructor. 
-
-    ( 1 2 3 ) vector
-
-There is no difference between the two except when substacks are elements of the vector, as will be made clear in a moment.
-
-Vectors by default are *row vectors*. To create a *column vector* simply transpose the vector.
-
-    ( 1 2 3 ) vector transpose
-
-Matrices can also be multi-dimensional.
-
-    ( ( 1 2 3 ) ( 4 5 6 ) ) matrix
-
-This mathematically equivalent to the matrix:
-
-    | 1 2 3 |
-    | 4 5 6 |
-
-Now we see how `matrix` and `vector` differ.  
-
-    ( ( 1 2 3 ) ( 4 5 6 ) ) vector
-
-This example is a one-dimensional vector of two substacks. 
-
-TODO: Is that actually possible? Maybe not and then there is no difference.
-
-Matrices are very fast and particularly useful for numerical calculations because they are implemented as single chunks of memory.
-
-    | matrix | int | 1 | 3 | 1 | 2 | 3 |
+    ( 1 2 + ) list  --> ( 3 ) list
 
 
-### Tuples
+## General Purpose Collection Types
 
-Tuples can contain any type of element but their size is part of their type signature. So a 2-tuple is not considered the same type as a 3-tuple. Tuples are designed to be relatively small. If you need a collection with 100 elements, unless it will be only be used for look-up, the tuple is not the appropriate type. Typically are often used for pairs and triplets, e.g. map coordinates or RGB color codes.
+March provides a set of general purpose collection types that are pragmatic ... The underlying implementation is the same in each case. All these types are implemented using search trees. Search trees are able to do all forms of collection manipulation in reasonable *logarithmic* times, without any limitations on their functionality. For this reason that make the perfect base type for ...
 
-    ( 1 2 3 ) tuple
+In March the *table* is *the* general purpose collection type. In computer science terms it implements the features of all the [list](), [array]() and [associative array]() abstract data types.
 
-Since tuples are so common there is a operator short form
+    ( 1 2 3 ) collect
 
-    ( 1 2 3 ) #
 
-The structure of a tuple in memory is similar to a matrix except that it stores pointers to values instead of the values themselves -- which is what allows it to contain any type element.
+TODO: These are intended to be the most common collection type so we probably should have a literal notation.
 
-    | tuple | 3 | *5 | *6 | *7 | 1 | 2 | 3 | 
+    {: 1 2 3 :}
 
-### General Collection
+By default collections have insertion order. But this can be changed.
 
-He have discussed both matrices and tuples. Both are useful data structures for purposes suited to them, but both have limitations. What about a general purpose collection type suitable for ... For this March provides a `collection` type.
-
-    ( 1 2 3 ) collection
-
-March implements these as binary search trees. Trees are able to do all forms of manipulation in reasonable times frame, namely O(log N) time.
-
-Why not linked-lists? March has linked lists and doubly-linked list data types as well. They simply need to be loaded from the standard library.
-
-    collections.doubly-linked-list use
-    ( 1 2 3 ) link-list
-
-But they are not the provided as a general purpose collection because they are suboptimal in some operations. For instance to lookup an item in a list by index takes O(N) time.
+    ( 1 2 3 ) collect ( gt ) order   -> ( 3 2 1 ) collection.ordered
 
 
 ### Sets
 
-Sets are collection of values that contain no duplicates. A set is easily made with a closure and the `set` word. 
+Sets are a subtype of collection that limits entries such that they contain no duplicate values. A set is easily made with a closure and the `set` word. 
 
     ( 1 2 3 ) set
 
 They have a literal notation using curly brackets, `{`...`}` just as they do in mathematics, but the elements are separated by whitespace instead of commas.
 
     { 1 2 3 4 5 }
+
+Collections and sets are the staple collection types that will typically be used in the development of a March program. But if there are very specific performance requirements, other collection types may come into play.
 
 ### Key Maps
 
@@ -224,9 +175,63 @@ Tables can be easily pivoted using the `pivot` word. After a pivot the above tab
 PROBLEM: Can keys be anything but labels? That should be possible, other languages allow it. But then out column header form is problematic b/c that could be a key.
 
 
-### *Trees* & *Graphs*
 
-Trees are also written with square brackets but use arrows to separate roots from their branches.
+## Special Purpose Collection Types
+
+When efficiency is of up-most importance, whether for speed or memory footprint, the general purpose collection types might be inadequate to the job. In the cases March provides a set of special purpose collection types. Keeping in mind each of these special types strength in weakness is vital to proper usage. In return for their increased efficiencies, is a hefty sacrifice in features.
+
+### Matrices
+
+Matrices are highly performant collections suited to mathematical calculation and large data storage. They are limited in that they can only hold *value types* and those types but all be the same. 
+
+    ( 1 2 3 ) matrix
+
+One-dimension matrices are generally called *vectors*, and can also be define with `vector` type constructor. 
+
+    ( 1 2 3 ) vector
+
+There is no difference between the two except when other substacks are elements of the vector, as will be made clear in a moment.
+
+Vectors by default are *row vectors*. To create a *column vector* simply transpose the vector.
+
+    ( 1 2 3 ) vector transpose
+
+Matrices can also be multi-dimensional.
+
+    ( ( 1 2 3 ) ( 4 5 6 ) ) matrix
+
+This mathematically equivalent to the matrix:
+
+    | 1 2 3 |
+    | 4 5 6 |
+
+Now we see how `matrix` and `vector` differ.  
+
+    ( ( 1 2 3 ) ( 4 5 6 ) ) vector
+
+This example is a one-dimensional vector of two substacks. 
+
+TODO: Is that actually possible? Maybe not and then there is no difference.
+
+Matrices are very fast and particularly useful for numerical calculations because they are implemented as single chunks of memory. For example, the memory image of a `( 1 2 3 ) matrix` looks something like the following.
+
+    | matrix | int | 1 | 3 | 1 | 2 | 3 |
+
+
+### Tuples
+
+Tuples are similar to matrices, but are not limited to a single type of content -- they can contain any type. A tuples size is part of their type signature. So a 2-tuple is not considered the same type as a 3-tuple. Tuples are designed to be relatively small. If you need a collection with 100 elements, unless it will be only be used for look-up, the tuple is not the appropriate type. Typically tuples are used for pairs and triplets, e.g. map coordinates or RGB color codes.
+
+    ( 1 2 3 ) tuple
+
+The structure of a tuple in memory is similar to a matrix except that it stores pointers to values instead of the values themselves -- which is what allows it to contain any type element.
+
+    | tuple | 3 | 5* | 6* | 7* | 1 | 2 | 3 | 
+
+
+### Trees
+
+Trees are probably the most powerful of the special data types. Almost any other kind of data type can be implemented with a tree with vary features and efficiencies. As mentioned above all the general purpose collection types are implemented using trees. But sometimes you need just need an actual tree.
 
     ( r ( a b c ) ) tree
     ( r ( a ( a1 a2 ) b ( b1 b2 ) c ( c1 c2 ) tree ) tree
@@ -237,10 +242,14 @@ You might wonder why we can't just create a tree in the fashion of Lisp, e.g.
 
 In fact we can create such a tree, but it is not exactly the same thing. These are *leafy-trees*. They only contain values at their extremities. All the tree nodes in between are simply branching nodes. Which accounts for the obvious fact that `r`, `a`, `b' and `c` are missing from the example.
 
+### Graphs
+
 Because March supports this flexible notation for the construction of trees. It is also as easy to create graphs. Graphs are a generalization on trees that allow branches to point backward --which is simply to say that nodes can be used more than once. Here than is the simplest of graphs:
 
     [ r -> r ]
 
+
+## Custom Data Types
 
 ### Structs
 
