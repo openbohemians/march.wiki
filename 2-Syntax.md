@@ -62,7 +62,7 @@ March has a dozen or so built-in core data types. To express these types we defi
 The next chapter will delve into specific literal notations as we discuss each built-in type.
 
 
-### Writing Numbers
+### Numbers
 
 Numbers are written mainly as one expect. Integers are simply numerals, `1`, `10`, `1000`. To help read large numbers, digits can be separated by `'` without effecting the meaning.
 
@@ -157,11 +157,25 @@ Since tuples are so common there is a operator short form
 
     ( 1 2 3 ) #
 
-# Structs
+The structure of a tuple in memory is similar to a matrix except that it stores pointers to values instead of the values themselves -- which is what allows it to contain any type element.
 
-    ( str int ) ( 'name 'age ) struct
+    | tuple | 3 | *5 | *6 | *7 | 1 | 2 | 3 | 
 
-    ( "Tom" 50 ) assign
+### General Collection
+
+He have discussed both matrices and tuples. Both are useful data structures for purposes suited to them, but both have limitations. What about a general purpose collection type suitable for ... For this March provides a `collection` type.
+
+    ( 1 2 3 ) collection
+
+March implements these as binary search trees. Trees are able to do all forms of manipulation in reasonable times frame, namely O(log N) time.
+
+Why not linked-lists? March has linked lists and doubly-linked list data types as well. They simply need to be loaded from the standard library.
+
+    collections.doubly-linked-list use
+    ( 1 2 3 ) link-list
+
+But they are not the provided as a general purpose collection because they are suboptimal in some operations. For instance to lookup an item in a list by index takes O(N) time.
+
 
 ### Sets
 
@@ -173,7 +187,7 @@ They have a literal notation using curly brackets, `{`...`}` just as they do in 
 
     { 1 2 3 4 5 }
 
-# Key Maps
+### Key Maps
 
     ( 100 50 ) ( x' y' ) key
 
@@ -226,3 +240,10 @@ In fact we can create such a tree, but it is not exactly the same thing. These a
 Because March supports this flexible notation for the construction of trees. It is also as easy to create graphs. Graphs are a generalization on trees that allow branches to point backward --which is simply to say that nodes can be used more than once. Here than is the simplest of graphs:
 
     [ r -> r ]
+
+
+### Structs
+
+    ( str int ) ( 'name 'age ) struct
+
+    ( "Tom" 50 ) assign
