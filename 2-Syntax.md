@@ -111,22 +111,45 @@ Stacks are the mainstay of collection types.
 
 ### Matrices
 
-Matrices are a very specialized type of collection. They can only hold *value types* and the contents must all be of the same type. Matrices can also be multi-dimensional. One-dimension matrices are called *vectors*. Vectors can be of two kinds, `column` or `row`.
+Matrices are a very specialized type of collection. They can only hold *value types* and the contents must all be of the same type. 
 
     ( 1 2 3 ) matrix
 
+One-dimension matrices are called *vectors*, and can also be define with `vector` type constructor. 
+
+    ( 1 2 3 ) vector
+
+There is no difference between the two except when substacks are elements of the vector, as will be made clear in a moment.
+
+Vectors by default are *row vectors*. To create a *column vector* simply transpose the vector.
+
+    ( 1 2 3 ) vector transpose
+
+Matrices can also be multi-dimensional.
+
     ( ( 1 2 3 ) ( 4 5 6 ) ) matrix
 
-    [| a b | b c |]
+This mathematically equivalent to the matrix:
 
-    [ a:b x:y:z ]  -> error: type mismatch
+    | 1 2 3 |
+    | 4 5 6 |
 
-Matrices are very fast at numerical calculations.
+Now we see how `matrix` and `vector` differ.  
+
+    ( ( 1 2 3 ) ( 4 5 6 ) ) vector
+
+This example is a one-dimensional vector of two substacks. 
+
+TODO: Is that actually possible? Maybe not and then there is no difference.
+
+Matrices are very fast and particularly useful for numerical calculations because they are implemented as single chunks of memory.
+
+    | matrix | int | 1 | 3 | 1 | 2 | 3 |
 
 
-### Tuples & Structs
+### Tuples
 
-Tuples can contain any type of element but their size is part of their type signature. So a 2-tuple is not considered the same type as a 3-tuple. Tuples are designed to be relatively small. If you need a collection with 100 elements, unless it will be only be used for look-up, the tuple is not the appropriate type. Typically tuples are most often used for pairs and triplets, e.g. map coordinates or RGB color codes.
+Tuples can contain any type of element but their size is part of their type signature. So a 2-tuple is not considered the same type as a 3-tuple. Tuples are designed to be relatively small. If you need a collection with 100 elements, unless it will be only be used for look-up, the tuple is not the appropriate type. Typically are often used for pairs and triplets, e.g. map coordinates or RGB color codes.
 
     ( 1 2 3 ) tuple
 
