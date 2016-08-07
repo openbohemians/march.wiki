@@ -87,28 +87,28 @@ While single characters are the same but with only one code point.
 Strings are not generally used, unless speed is of paramount importance.
 
 
-## Closures
+## Containers
 
-Closures are can be thought of as little mini stacks, *substacks*. To create a closure wrap the content in parenthesis.
+Containers can be thought of as little mini-stacks or sub-stacks. Container are created when the contents are wrapped in parenthesis.
 
     ( 2 + )
 
-Whatever is inside the parenthesis is not immediately evaluated. It sits a kind of *frozen snapshot* until utilized. For example, a closure can by processed as if it were it's own mini-stack.
+Whatever is inside the parenthesis is not immediately evaluated. Rather the container sits as a kind of *frozen snapshot* until utilized. For example, a container can by processed as if it were it's own the stack.
 
-    (1 2 +) eval  --> 3
+    ( 1 2 + ) eval  --> 3
 
-Closures are very useful structures in March as they provide the means to build any collection type and also allow March to work with higher order functions.
+Containers are very useful structures in March as they provide the means to build any collection type and also allow March to work with higher order functions.
 
-    ( 1 2 3 ) list ( 1 + ) map  --> ( 2 3 4 ) list
+    ( 1 2 3 ) list! ( 1 + ) map  --> ( 2 3 4 ) list!
 
-In this example we have create a list using a substack and the `list` constructor word. We then map over the list applying a closure as a lambda expression `( 1 + )` to each element in the list to create a new list.
+In this example we have created a linked-list using a container and the `list!` constructor word. We then map over the list applying a container as a lambda expression `( 1 + )` onto each element in the list to create a new list.
 
-It's important to recognize that the enclosures are stacks it the same vein as the top level data stack. When utilized they are evaluated in the same manner.
+It's important to recognize that the enclosures are stacks in the same vein as the main stack. When utilized they are evaluated in the same manner.
 
-    ( 1 2 + ) list  --> ( 3 ) list
+    ( 1 2 + ) list!  --> ( 3 ) list!
 
+Under the hood containers are essentially a data structure known as a *tuple*. This stands to reason since the main stack itself is essentially a large tuple.
 
-## General Purpose Collection Types
 
 March provides a set of general purpose collection types that are pragmatic ... The underlying implementation is the same in each case. All these types are implemented using search trees. Search trees are able to do all forms of collection manipulation in reasonable *logarithmic* times, without any limitations on their functionality. For this reason that make the perfect base type for ...
 
@@ -137,6 +137,8 @@ They have a literal notation using curly brackets, `{`...`}` just as they do in 
     { 1 2 3 4 5 }
 
 Collections and sets are the staple collection types that will typically be used in the development of a March program. But if there are very specific performance requirements, other collection types may come into play.
+
+    { x -> 1 : y' 2 : z' 3 :}
 
 ### Key Maps
 
@@ -256,3 +258,4 @@ Because March supports this flexible notation for the construction of trees. It 
     ( str int ) ( 'name 'age ) struct
 
     ( "Tom" 50 ) assign
+
