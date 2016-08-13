@@ -26,20 +26,17 @@ While our language is like Forth in its use of postfix notation, it still differ
 
 March can be indention sensitive. Some words take a trailing lambda argument (a lambda is an anonymous definition), this argument can be satisfied with indented code.
 
-    [ 1 2 3 ] : map
+    ( 1 2 3 ) map
         2 +
 
 Is the same as writing:
 
-    [ 1 2 3 ] ( 2 + ) map
+    ( 1 2 3 ) ( 2 + ) map
 
-Hmmm... what about using a trailing colon to mean "expect my last argument next and it to be a block upto the semi-colon"?
+Hmmm... what about using a colon to mean "expect this argument on the next line"?
 
-    [ 1 2 3 ] map:
-        2 + ;
-
-    ( int int avg -> quo ) :
-        + 0.5 * ;
+    ( 1 2 3 ) : map
+       ( 2 + )
 
 Conceptually think of the code running downward adjunct to `map` rather then thinking of it as indented code coming after `map`.
 
@@ -47,7 +44,7 @@ Conceptually think of the code running downward adjunct to `map` rather then thi
 
 Another distinction between March and Forth are the rules governing spacing between words. In March they are relaxed for certain constructs. For example, a prior example can also be written:
 
-    [1 2 3] (2 +) map
+    (1 2 3) (2 +) map
 
 The spaces before and after bracket characters, such as `{ }`, `[ ]` and `( )`, are not necessary. It also means words made of brackets can not be defined. We do this because brackets can be nested, and if words such as `((` could be defined, it would cause confusion with `( (`. Code simply becomes too hard to read if such patterns are allowed.
 
@@ -89,56 +86,83 @@ Strings are not generally used, unless speed is of paramount importance.
 
 ## Containers
 
+TODO: Should we use curly brackets instead of parenthesis?
+
 Containers can be thought of as little mini-stacks or sub-stacks. Container are created when the contents are wrapped in parenthesis.
 
     ( 2 + )
 
-Whatever is inside the parenthesis is not immediately evaluated. Rather the container sits as a kind of *frozen snapshot* until utilized. For example, a container can by processed as if it were it's own the stack.
+Whatever is inside the parenthesis is not immediately evaluated. Instead the container sits in a kind of limbo state until utilized.
 
-    ( 1 2 + ) eval  --> 3
+A container can by processed as if it were it's own the stack.
 
-Containers are very useful structures in March as they provide the means to build any collection type and also allow March to work with higher order functions.
+    ( 1 2 + ) eval  --> ( 3 )
 
-    ( 1 2 3 ) list! ( 1 + ) map  --> ( 2 3 4 ) list!
+TODO: Better term than `eval`?
 
-In this example we have created a linked-list using a container and the `list!` constructor word. We then map over the list applying a container as a lambda expression `( 1 + )` onto each element in the list to create a new list.
+Note currying is natural to March `( 2 + ) eval  ==> ( 2 + )`.
 
-It's important to recognize that the enclosures are stacks in the same vein as the main stack. When utilized they are evaluated in the same manner.
+    ( 1 2 + ) unwrap  --> 3    ?
+
+Containers are very useful structure in March as they allow March to work with higher-order functions.
+
+    ( 1 2 3 ) ( 1 + ) map  --> ( 2 3 4 )
+
+Here we have used a container as a *lambda* to map over another container applying the expression `( 1 + )` onto each element.
+
+Containers also provide the means to build other data types.
+
+    ( 1 2 3 ) list!
+
+In this example we have created a linked-list using a container and the `list!` constructor word.
+
+It's important to recognize that containers are stacks in the same vein as the main stack. When utilized they are evaluated in the same manner.
 
     ( 1 2 + ) list!  --> ( 3 ) list!
 
-Under the hood containers are essentially a data structure known as a *tuple*. This stands to reason since the main stack itself is essentially a large tuple.
+Under the hood an *evaluated container* is essentially a data structure known as a *tuple*. This stands to reason since the main stack itself is essentially a large tuple.
+
+    1 2 3 () cons  --> 1 2 ( 3 )
+
+    1 2 3 () 3 cons  --> ( 1 2 3 )
+
+    1 2 3 () ( cons ) 3 times  --> ( 1 2 3 )
+
+Containers are a *smart collection* type. March will optimize the concrete data structure based on usage. For example, if all the contents of a container are the same type, it will use an array, called a matrix in March, but if they differ then the data structure is a *tuple*. The difference is that an array keeps all the data in a single memory block, where as a tuple just keeps pointers.
+
+(Implementation Note: Using arrays instead of tuples is purely a speed optimization and is not strictly necessary. Remembering the *premature optimization* adage implement tuples first, and worry about arrays later.)
+
+Further, if certain operations are applied to a container, such as `insert`, then the container is converted to a *tree* (likely a T*-tree, to be specific). This gives the container the most flexibility with the least penalty to overall performance. Search trees are able to do all forms of collection manipulation in reasonable *logarithmic* times, without any limitations on their functionality. For this reason that make the ideal fallback type.
+
+This unique feature of March, to be able to analyze usage at compile time and determine the optimal concrete data structure..... Of course the programmer can still retain complete control by declaring type upfront. The mechanism is the same for initializing custom types and standard library types. For example we can make a linked-list.
+
+    list( 1 2 3 )
+
+The notation `list(` may seem odd at first, since March uses a polish notation, but it is because it is a *compiler command*. It actually put the system in a different mode until the `)` is reached. we could us a conversion word instead.
+
+    ( 1 2 3 ) list!
+
+But this is less efficient because it would require the system to first create a tuple and then convert it into a linked-list. It would also happen solely at runtime and never at compile time (although that might not matter much if you are running the program with the interrupter).
+
+Hmmm... it just occurred to me that if we have a "smart" analyzer to determine smart types we may not need these compile mode initializers, since the analyzer can see, e.g. `list!` just at would see `insert`. 
+
+March containers ...
+
+Sets are a subtype of collection that limits entries such that they contain no duplicate values. A set is easily made with a closure and the `unique!` word. 
+
+    ( 1 2 3 ) unique!
 
 
-March provides a set of general purpose collection types that are pragmatic ... The underlying implementation is the same in each case. All these types are implemented using search trees. Search trees are able to do all forms of collection manipulation in reasonable *logarithmic* times, without any limitations on their functionality. For this reason that make the perfect base type for ...
+If you are a mathmatician, you may prefer that sets have a literal notation using curly brackets, `{`...`}` just as they do in mathematics, but the elements are separated by whitespace instead of commas.
 
-In March the *table* is *the* general purpose collection type. In computer science terms it implements the features of all the [list](), [array]() and [associative array]() abstract data types.
-
-    ( 1 2 3 ) collect
-
-
-TODO: These are intended to be the most common collection type so we probably should have a literal notation.
-
-    {: 1 2 3 :}
-
-By default collections have insertion order. But this can be changed.
-
-    ( 1 2 3 ) collect ( gt ) order   -> ( 3 2 1 ) collection.ordered
-
-
-### Sets
-
-Sets are a subtype of collection that limits entries such that they contain no duplicate values. A set is easily made with a closure and the `set` word. 
-
-    ( 1 2 3 ) set
-
-They have a literal notation using curly brackets, `{`...`}` just as they do in mathematics, but the elements are separated by whitespace instead of commas.
+    {*}: (*) uniq! ;
 
     { 1 2 3 4 5 }
 
-Collections and sets are the staple collection types that will typically be used in the development of a March program. But if there are very specific performance requirements, other collection types may come into play.
 
-    { x -> 1 : y' 2 : z' 3 :}
+
+Collections are the staple collection types that will typically be used in the development of a March program. But if there are very specific performance requirements, other collection types may come into play.
+
 
 ### Key Maps
 
@@ -178,65 +202,125 @@ PROBLEM: Can keys be anything but labels? That should be possible, other languag
 
 
 
-## Special Purpose Collection Types
+## Special Types
 
-When efficiency is of up-most importance, whether for speed or memory footprint, the general purpose collection types might be inadequate to the job. In the cases March provides a set of special purpose collection types. Keeping in mind each of these special types strength in weakness is vital to proper usage. In return for their increased efficiencies, is a hefty sacrifice in features.
+When efficiency is of up-most importance, whether for speed or memory footprint, the smart collection types might be inadequate to the job. March provides a set of special purpose collection types. Keeping in mind each of these special types strengths and weaknesses is vital to proper usage. In return for their increased efficiencies, is a hefty sacrifice in features.
+
+All data types can be initialized using the types associated `name(` compile-mode word.
+
+    matrix( 1 2 3 )
+
+
+
+## Custom Data Types
+
+### Structs
+
+    ( str int ) ( 'name 'age ) struct
+
+    ( "Tom" 50 ) assign
+
+### Records
+
+
+### Others
+
+
+-------
+
+**MOVE THESE TO A DATA STRUCTURES / TYPES PAGE**
 
 ### Matrices
 
-Matrices are highly performant collections suited to mathematical calculation and large data storage. They are limited in that they can only hold *value types* and those types but all be the same. 
+Matrices are high-performance collections suited to mathematical calculation and large data storage. They are limited in that they can only hold *value types* and those types must all be the same. Matrices are provided for cases when speed is of greatest significance. 
 
-    ( 1 2 3 ) matrix
+Containers/Tuples can be transformed in matrices with the `matrix!` word.
 
-One-dimension matrices are generally called *vectors*, and can also be define with `vector` type constructor. 
+    matrix( 1 2 3 )
 
-    ( 1 2 3 ) vector
+However matrices are more efficiently written using square brackets.
 
-There is no difference between the two except when other substacks are elements of the vector, as will be made clear in a moment.
+    [ 1 2 3 ]
 
-Vectors by default are *row vectors*. To create a *column vector* simply transpose the vector.
+One-dimension matrices are generally called *vectors*. 
 
-    ( 1 2 3 ) vector transpose
+Vectors by default are *row vectors*. To create a *column vector* simply transpose the vector with the `transpose` word, or it's shorthand alias `t`.
+
+    [ 1 2 3 ] transpose
+    [ 1 2 3 ] t
 
 Matrices can also be multi-dimensional.
 
-    ( ( 1 2 3 ) ( 4 5 6 ) ) matrix
+    [ [ 1 2 3 ] [ 4 5 6 ] [ 7 8 9 ] ]
 
 This mathematically equivalent to the matrix:
 
     | 1 2 3 |
     | 4 5 6 |
-
-Now we see how `matrix` and `vector` differ.  
-
-    ( ( 1 2 3 ) ( 4 5 6 ) ) vector
-
-This example is a one-dimensional vector of two substacks. 
-
-TODO: Is that actually possible? Maybe not and then there is no difference.
+    | 7 8 9 |
 
 Matrices are very fast and particularly useful for numerical calculations because they are implemented as single chunks of memory. For example, the memory image of a `( 1 2 3 ) matrix` looks something like the following.
 
     | matrix | int | 1 | 3 | 1 | 2 | 3 |
 
+It might also be interesting to know the tuples are simply matrices whose elements are pointers.
+
+    [ 1 2 3 ] ( @ ) map
+
+    [ 1 2 3 ] ( -> ) 2 map
 
 ### Tuples
 
 Tuples are similar to matrices, but are not limited to a single type of content -- they can contain any type. A tuples size is part of their type signature. So a 2-tuple is not considered the same type as a 3-tuple. Tuples are designed to be relatively small. If you need a collection with 100 elements, unless it will be only be used for look-up, the tuple is not the appropriate type. Typically tuples are used for pairs and triplets, e.g. map coordinates or RGB color codes.
 
-    ( 1 2 3 ) tuple
+    ( 1 2 3 ) tuple!
 
 The structure of a tuple in memory is similar to a matrix except that it stores pointers to values instead of the values themselves -- which is what allows it to contain any type element.
 
     | tuple | 3 | 5* | 6* | 7* | 1 | 2 | 3 | 
 
 
-### Trees
+### Links, Lists and Trees
+
+Many languages provide data structures for reference-based data types. March has them too. But March provided something more fundamental as well which makes designing custom constructs easy.
+
+What is a linked list? 
+
+    [  A  |  B* -]--[-> B  |  C* -]--[-> C  |  ~  ]
+
+As it turns out a tuple is a generalization of a unidirectional link node. So we can make a linked-list as follows.
+
+    { A { B { C ~ } } }
+
+Of course, that isn't optimal for two reasons. It's type is still a tuple and it can report the proper size without writing a special and rather slow routine to calculate it. Nonetheless it is interesting to note.
+
+    { A B C }
+
+    () A cons B cons   --> ( A B )
+
+    (:) A : B :
+
+    {: A B C :}
+
+    < A X Y { Z Q U V } >
+
+    A ( X Y Z ) ( <- ) map-cons
+
+         A
+       ↙ ↓ ↘
+      X  Y  Z
+
+    1 ( X Y Z | + 1 ) #
+
+         A
+       ↙ ↑ ↘
+      X  Y  Z
+
 
 Trees are probably the most powerful of the special data types. Almost any other kind of data type can be implemented with a tree with vary features and efficiencies. As mentioned above all the general purpose collection types are implemented using trees. But sometimes you need just need an actual tree.
 
-    ( r ( a b c ) ) tree
-    ( r ( a ( a1 a2 ) b ( b1 b2 ) c ( c1 c2 ) tree ) tree
+    ( r a b c ) tree
+    ( r ( a a1 a2 ) ( b b1 b2 ) ( c c1 c2 ) ) tree
 
 You might wonder why we can't just create a tree in the fashion of Lisp, e.g.
 
@@ -249,13 +333,4 @@ In fact we can create such a tree, but it is not exactly the same thing. These a
 Because March supports this flexible notation for the construction of trees. It is also as easy to create graphs. Graphs are a generalization on trees that allow branches to point backward --which is simply to say that nodes can be used more than once. Here than is the simplest of graphs:
 
     [ r -> r ]
-
-
-## Custom Data Types
-
-### Structs
-
-    ( str int ) ( 'name 'age ) struct
-
-    ( "Tom" 50 ) assign
 
