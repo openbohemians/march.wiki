@@ -14,15 +14,17 @@ In contrast to concrete types there are also *abstract types*. An abstract type 
 
 If you are like me, you prefer to get a quick overview of everything upfront, and then take in the details afterward. If so check out the [[A5 Cheetsheet]] before continuing.
 
-## Basic Types
+## Primitive Types
 
 ### Nil
 
-The `nil` type simply represents the concept of *not applicable* or *void*. In boolean comparisons it is treated the same as `false`.
-
 **TODO: Do we need nil?**
 
+The `nil` type simply represents the concept of *not applicable* or *void*. In boolean comparisons it is treated the same as `false`.
+
 ### Boolean
+
+**TODO: One type with two states or just two static types, a la Ruby?**
 
 The `boolean` type is a core type with two states, `true` or `false`. In type signatures it is abbreviated as `bool` or simply `b`.
 
@@ -33,8 +35,6 @@ A name is an alphanumeric string of characters which has been assigned a number 
     10 :height jump
 
 **TODO: Do we really need labels?** Derived types might be enough. For instance in the example above, instead using a label `:height` which must accounted for as the type signature of jump, e.g.`: jump (int :height -- ) ... ;` the api could instead define a type called `height`, e.g. `: height (int) ;`, define the word as `: jump (height --) ... ;` and then call `10 height jump`.
-
-
 
 ### Bitmap
 
@@ -62,9 +62,13 @@ Since spacing is significant in March, commas and underscores are acceptable way
 
 ### Floating Point
 
+**TODO: Not too keen on the `f` suffix. Better way?**
+
 [Floating point numbers](http://en.wikipedia.org/wiki/Floating_point) are used to represent an approximation of a real number. Precision for a floating point is only an minimum average, because floating point numbers do not have uniform spacing. Floating point numbers are useful when an *approximation* is satisfactory. Floating point number's are always specified with subtending `f`, e.g. `10.5f`. If the `f` is not given the number will be interpreted as a rational number instead.
 
     1.0f 10f 10,000f .02f
+
+There is no need to be concerned about double precision. In Mr
 
 ### Complex Numbers
 
@@ -373,7 +377,43 @@ Lambdas are blocks of code. They can be invoked and will run with their own "min
 
 
 
+## Structs
+
+    (name: string age: int+) struct
+
+
+## Derived Types
+
+Creating custom types ... Type specifications can be given a name, thus creating a custom type.
+
+    score: 0 100 number type
+
+    : score (int -- int)
+       0 100 min-max!
+
+So now *scores* can be used as part of the type signatures to define words.
+
+    bump: (score -- score) def
+       + 10
+
+
+## Abstract Types
+
+For example `int` is an abstract type that includes concrete types `int+ and int-`.
+
+
+## Interfaces / Protocols  **(which name?)**
+
+Protocols define interfaces that types must support to... Protocols make it possible to substitute one type for another, so long as the same protocol is supported. Protocols are similar to abstract types in that they can stand for more than one actual type.
+
+Protocols are simply methods defined on abstract types.  **That should work right?**
+
+
 ### Domain Language
+
+**DEPRECATED: a domain language for type creation is an interesting idea, but I think it might be too complex for what we really need. Instead we are considering a automatic system, where March determines concrete types merely by usage.**
+
+The idea of a domain language for type definitions is that one could use general characteristics, such as `sortable` or `unique` and the language would pick a concrete type that best matches these requirements. Because the programmer is not specifying a concrete type directly, there can be some flexibility as too what concrete types are actually chosen. For instance, if one specified `linkable`, then a linked-list is the obvious choice, but it would be possible to override this so a tree is used -- just so long as it meets the requirements of a "linkable" type. In other words, the idea is a DSL for abstract data types that March translates into actual concrete types.
 
 All of these data structures can partake of the same specification language, and the interfaces of the resulting objects will be the same. The difference lies only in the underlying implementation based on the criteria given and the data types available.
 
@@ -395,29 +435,11 @@ We could analyze the major characteristics of collection types and offer a small
 
   * *performance* - Collections may vary by prioritization of performance characteristics in memory and compute efficiency. Performance can vary for different operations such as access, insertion, deletion, duplication, etc.
 
-In most strongly typed languages, collection types come in a variety of forms, all designed to target specific performance criteria. While March likewise can support such specialized types, it goes to great lengths to utilize a single type that is well suited for almost all purposes. This eliminates the need for many of these special types except in the most extreme performance driven cases.
+In most strongly typed languages, collection types come in a variety of forms, all designed to target specific performance criteria. While March likewise can support such specialized types, it tries to utilize a common type that is well suited to most purposes. This eliminates the need for many of these special types except in the most extreme performance driven cases.
 
-    20 number collection indexable sortable
+    type( collection of-integer indexable 1-10 sortable )
 
-    number collection unique sortable
-
-## Creating Abstract Types
-
- specifications can be given a name, thus creating a custom abstract type.
-
-    score: 0 100 number type
-
-So now *scores* can be used as part of the type signatures to define words.
-
-    bump: (score -- score) def
-       + 10
-
-
-
-## Interfaces
-
-Protocols define interfaces that types must support to... Protocols make it possible to substitute one type for another, so long as the same protocol is supported. Protocols are similar to abstract types in that they can stand for more than one actual type, .
-
+    type( collection of-number unique sortable )
 
 
 
@@ -463,6 +485,12 @@ Numbers are written mainly as one expect. Integers are simply numerals, `1`, `10
 Rational numbers are written either a fractions, `1/2`, `10/1000`, etc. or in decimal point notation: `0.1` `0.01`, `0.625`, &c. Repeating can be designated by type the repeating numerals at least twice and appending a `+`, e.g. `0.33+`.
 
 March also understands complex numbers, in the form of `9+9i` where the `9` is any number.
+
+### Characters
+
+  char: a
+
+  `a
 
 ### Text, Strings and Characters
 
