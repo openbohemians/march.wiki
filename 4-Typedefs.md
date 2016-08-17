@@ -52,3 +52,51 @@ In out first example we define a new type of *integer*.
     box-width real type-of?  --> true
 
 
+----
+
+## Limits
+
+   9 max!
+
+   0 min!
+
+   0 9 limit!
+
+
+## Rotation / Cycle
+
+Rotational numbers can be imagined as existing on a circular number line, rather than a linear one. If a number should surpass it's maximum value it will come around to it's minimum value, and vice versa. It thus makes little sense to define a cycle with an infinite sentinel.
+
+To specify a cycle, separate the two sentinels with a tilde (`~`).
+
+    0 100 cycle!
+
+March picks up the underlying type from the type of sentinels. In this example integers. For integers the default stepping is `1`, for fractional types it is the lowest sentinel. To specify an alternate precision use `%`.
+ 
+    (0 100 ~ 2 %)
+
+## Precision / Modulo
+
+    1/2 %!
+
+### Specifying Number Types
+
+** These are WHERE clauses actually!!! **
+
+When specifying a specific number type, each form has a beginning and an ending sentinel. In addition, they have an optional precision. So, for example a full type specification:
+
+    : foo ( 0 5 1 =<= 0 =< -- int )
+
+    : foo ( ( 0 > 5 < 1 mod? ) ( 0 > ) -- int )
+ 
+Which means any whole number between zero and five. Likewise, a rational example:
+
+    -0.1 0.1 0.1 precision number
+
+In this case we have specified a rational number between 0 and 1 with a precision of 1/100th. Notice we did not have to specify that the type was rational. We need only specify that it is a number. March can infer that it must be a rational type from the use of the fractional precision. March is also aware of ratios, so the above could also be written:
+
+    0 1 1/100 precision number
+
+In the underlying implementation, a CPU's natural word size is used to represent potentially infinite numbers, and only if the number surpasses the limits of the word size is it then expanded to accommodate the larger size as necessary.
+
+
