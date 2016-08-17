@@ -100,3 +100,31 @@ In this case we have specified a rational number between 0 and 1 with a precisio
 In the underlying implementation, a CPU's natural word size is used to represent potentially infinite numbers, and only if the number surpasses the limits of the word size is it then expanded to accommodate the larger size as necessary.
 
 
+## Derived Types
+
+Creating custom types ... Type specifications can be given a name, thus creating a custom type.
+
+    score: 0 100 number type
+
+    : score (int -- int)
+       0 100 min-max!
+
+So now *scores* can be used as part of the type signatures to define words.
+
+    bump: (score -- score) def
+       + 10
+
+
+## Abstract Types
+
+For example `int` is an abstract type that includes concrete types `int+ and int-`.
+
+
+## Interfaces / Protocols  **(which name?)**
+
+Protocols define interfaces that types must support to... Protocols make it possible to substitute one type for another, so long as the same protocol is supported. Protocols are similar to abstract types in that they can stand for more than one actual type.
+
+Protocols are simply methods defined on abstract types.  **That should work right?**
+
+
+
