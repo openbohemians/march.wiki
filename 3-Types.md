@@ -1,8 +1,8 @@
 March is a strongly typed language. This feature more than any other sets March apart from FORTH. By recognizing types the language can be polymorphic, which is to say that word definitions are distinguished from one another not just by name, but also by the types of their arguments. These are called *type signatures* and are required for all definitions.
 
-**NOTE** *A type inference engine may be brought to the language at a later time, which would make the type signatures optional. However even with an inference engine type signatures are not always optional. Moreover the help clarify the intent of a program, it's good to have them explicitly given in any case.*
+**NOTE** *A type inference engine is planned for the language at a later time, which would make the type signatures optional. However even with an inference engine type signatures are not always optional. Moreover the help clarify the intent of a program, it's good to have them explicitly given in any case.*
 
-**TODO: Need a better name for derived types.**
+**TODO: Need a better name for derived types ?**
 
 In March, like any typed language, there are *concrete types* and *abstract types*. 
 
@@ -99,6 +99,7 @@ Types names
     complex.positive
     complex.negative
 
+
 ### Floating Point
 
 **TODO: Not too keen on the `f` suffix. Better way?**
@@ -120,40 +121,15 @@ Technically this could be allowed to continue indefinitely to support any precis
 **NOTE: We might go as far as to support 256-bits in the future, but certainly there can't be any good reason to go beyond that. Also, we should point out the March does not support the 16-bit *half* standard, as it limitations are too severe for most cases.**
 
 
-### Specifying Number Types
-
-When specifying a specific number type, each form has a beginning and an ending sentinel. In addition, they have an optional precision. So, for example a full type specification:
-
-    0-5%1
- 
-Which means any whole number between zero and five. Likewise, a rational example:
-
-    -0.1 0.1 0.1 precision number
-
-In this case we have specified a rational number between 0 and 1 with a precision of 1/100th. Notice we did not have to specify that the type was rational. We need only specify that it is a number. March can infer that it must be a rational type from the use of the fractional precision. March is also aware of ratios, so the above could also be written:
-
-    0 1 1/100 precision number
-
-In the underlying implementation, a CPU's natural word size is used to represent potentially infinite numbers, and only if the number surpasses the limits of the word size is it then expanded to accommodate the larger size as necessary.
-
-### Rotation/Cycles
-
-Rotational numbers can be imagined as existing on a circular number line, rather than a linear one. If a number should surpass it's maximum value it will come around to it's minimum value, and vice versa. It thus makes little sense to define a cycle with an infinite sentinel.
-
-To specify a cycle, separate the two sentinels with a tilde (`~`).
-
-    (0 100 ~ 2 %)
-
-March picks up the underlying type from the type of sentinels. In this example integers. For integers the default stepping is `1`, for fractional types it is the lowest sentinel. To specify an alternate precision use `%`.
- 
-    (0 100 ~ 2 %)
-
 ### Currency
 
+** TODO: Currency might be a better as a separate library. The reason is because we should probably support a wide variety of currencies, in their various intricacies. i.e. U.S. currency will understand dollars and cents vs UK currency in pounds and pence, etc. Perhaps this in not necessary and decimal system is enough. We shall see. **
+ 
 Currency is a sub-type of rational that always uses factors of ten in the denominator. Currency, unlike floating point is perfectly precise for currency transactions. Currencies are recognized by a proceeding currency symbol. In the United States, for example, the symbol is `$`, e.g. `$9.95` and `$10,000`. The type name is simply `currency`, but can be abbreviated by an isolated currency symbol.
 
     withdraw: (account $ -> $) :
       ...
+
 
 ### Bases
 
@@ -166,6 +142,7 @@ Alternately the traditional approach of a zero followed by a base letter can be 
     0b00011111  0s51  0o57  0x1F
 
 (The `o` was always optional for octal, should we support that too?)
+
 
 ### Built-in Numerical Abstractions
 
@@ -194,6 +171,8 @@ Here is a list of all the abstract numeric types:
     int*       z*                   integer.non-negative               0  N  1
     int~       z~                   integer.non-positive              -N  0  1
 
+                                    fraction                          -1  1  0.N
+
     quo        q                    quotient                          -N.N  N.N  0.N
     quo+       q+                   quotient.positive                  1    N.N  0.N
     quo-       q-                   quotient.negative                 -N.N -1    0.N
@@ -202,13 +181,51 @@ Here is a list of all the abstract numeric types:
 
     float      fp                   floating-point
 
-    complex    c                    complex
     imaginary  ix                   imaginary
+    complex    c                    complex
 
     real       r                    number                            int  | quo  | complex | float
 
     money      m, $                 currency
 
+
+TYPEDEFS
+
+## Interval
+
+## Rotation/Cycles
+
+Rotational numbers can be imagined as existing on a circular number line, rather than a linear one. If a number should surpass it's maximum value it will come around to it's minimum value, and vice versa. It thus makes little sense to define a cycle with an infinite sentinel.
+
+To specify a cycle, separate the two sentinels with a tilde (`~`).
+
+    (0 100 ~ 2 %)
+
+March picks up the underlying type from the type of sentinels. In this example integers. For integers the default stepping is `1`, for fractional types it is the lowest sentinel. To specify an alternate precision use `%`.
+ 
+    (0 100 ~ 2 %)
+
+
+
+### Specifying Number Types
+
+** These are WHERE clauses actually!!! **
+
+When specifying a specific number type, each form has a beginning and an ending sentinel. In addition, they have an optional precision. So, for example a full type specification:
+
+    : foo ( 0 5 1 =<= 0 =< -- int )
+
+    : foo ( ( 0 > 5 < 1 mod? ) ( 0 > ) -- int )
+ 
+Which means any whole number between zero and five. Likewise, a rational example:
+
+    -0.1 0.1 0.1 precision number
+
+In this case we have specified a rational number between 0 and 1 with a precision of 1/100th. Notice we did not have to specify that the type was rational. We need only specify that it is a number. March can infer that it must be a rational type from the use of the fractional precision. March is also aware of ratios, so the above could also be written:
+
+    0 1 1/100 precision number
+
+In the underlying implementation, a CPU's natural word size is used to represent potentially infinite numbers, and only if the number surpasses the limits of the word size is it then expanded to accommodate the larger size as necessary.
 
 
 
