@@ -23,11 +23,27 @@ Any value made into a degree will always be kept within the range of 0 and 360.
     500 degree make  --> 140
 
 
-## Aliases
+## Type Aliases
 
-Sometimes we want a type to have an alternate name, such as the plural or an abbreviated name to ease typing.
+Sometimes we want a type to have an alternate name, such as the plural or an abbreviated name to ease typing. Type alias can be defined just like word aliases.
 
-   :: degrees degree
+    :: degrees degree
+
+
+## Where Clauses
+
+** NOTE: This won't be supported in initial implementations. And maybe never. **
+
+  : ( real ) bound -> real :: ( 360 gt? )
+      360  ;
+
+  : ( real ) bound -> real :: ( 0 lt? )
+      0 ;  
+
+The compiler will see these two definitions are actually for the same word but differ only in their *where-clause*. This limits the application of the function to values that meat the criteria. They are proceced in order of definition. So if the first doesn't apply, than the next will be tried, and so on.
+
+There are equivalent to Haskel's guards. **(And maybe we should do it that was instead?)**
+
 
 ## Type Hierarchy
 
