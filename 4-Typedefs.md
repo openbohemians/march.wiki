@@ -34,11 +34,11 @@ Sometimes we want a type to have an alternate name, such as the plural or an abb
 
 ** NOTE: This won't be supported in initial implementations. And maybe never. **
 
-  : ( real ) bound -> real :: ( 360 gt? )
-      360  ;
+    : ( real ) bound -> real :: ( 360 gt? )
+        360  ;
 
-  : ( real ) bound -> real :: ( 0 lt? )
-      0 ;  
+    : ( real ) bound -> real :: ( 0 lt? )
+        0 ;  
 
 The compiler will see these two definitions are actually for the same word but differ only in their *where-clause*. This limits the application of the function to values that meat the criteria. They are proceced in order of definition. So if the first doesn't apply, than the next will be tried, and so on.
 
