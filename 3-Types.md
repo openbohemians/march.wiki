@@ -411,33 +411,6 @@ Lambdas are blocks of code. They can be invoked and will run with their own "min
     (name: string age: int+) struct
 
 
-## Derived Types
-
-Creating custom types ... Type specifications can be given a name, thus creating a custom type.
-
-    score: 0 100 number type
-
-    : score (int -- int)
-       0 100 min-max!
-
-So now *scores* can be used as part of the type signatures to define words.
-
-    bump: (score -- score) def
-       + 10
-
-
-## Abstract Types
-
-For example `int` is an abstract type that includes concrete types `int+ and int-`.
-
-
-## Interfaces / Protocols  **(which name?)**
-
-Protocols define interfaces that types must support to... Protocols make it possible to substitute one type for another, so long as the same protocol is supported. Protocols are similar to abstract types in that they can stand for more than one actual type.
-
-Protocols are simply methods defined on abstract types.  **That should work right?**
-
-
 ### Domain Language
 
 **DEPRECATED: a domain language for type creation is an interesting idea, but I think it might be too complex for what we really need. Instead we are considering a automatic system, where March determines concrete types merely by usage.**
