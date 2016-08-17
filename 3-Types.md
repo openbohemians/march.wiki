@@ -14,21 +14,21 @@ In contrast to concrete types there are also *abstract types*. An abstract type 
 
 If you are like me, you prefer to get a quick overview of everything upfront, and then take in the details afterward. If so check out the [[A5 Cheetsheet]] before continuing.
 
-## Primitive Types
+# Primitive Types
 
-### Nil
+## Nil
 
 **TODO: Do we need nil?**
 
 The `nil` type simply represents the concept of *not applicable* or *void*. In boolean comparisons it is treated the same as `false`.
 
-### Boolean
+## Boolean
 
 **TODO: One type with two states or just two static types, a la Ruby?**
 
 The `boolean` type is a core type with two states, `true` or `false`. In type signatures it is abbreviated as `bool` or simply `b`.
 
-### Name (or Label?)
+## Name (or Label?)
 
 A name is an alphanumeric string of characters which has been assigned a number and stored in a global look-up table. They are used to name things such as arguments, variables and words. Labels are written as alphanumeric words followed or proceeded with a colon, `:`.
 
@@ -36,17 +36,17 @@ A name is an alphanumeric string of characters which has been assigned a number 
 
 **TODO: Do we really need labels?** Derived types might be enough. For instance in the example above, instead using a label `:height` which must accounted for as the type signature of jump, e.g.`: jump (int :height -- ) ... ;` the api could instead define a type called `height`, e.g. `: height (int) ;`, define the word as `: jump (height --) ... ;` and then call `10 height jump`.
 
-### Bitmap
+## Bitmap
 
 A bitmap is a raw window to memory. In some ways it can be thought of as an array of bits, or an array of bytes, but it is more flexible then this in that it can handle any segment size very easily.
 
-## Numerical Types
+# Numerical Types
 
 March represents numbers in a rather unique way. All numeric types have upper and lower bounds and a precision. What is most interesting about specifying numbers in March is that it is unnecessary to specify the underlying data structure used. In other languages the salient point is to define the bit-size of the numerical type, e.g. `int8`, `uint16` or `float64`. Even if not specifically given, a default bit-size remains. In March, the salient point is not the bit-size but the actual requirements of the program. A number type specifies exactly what is needed numerically and March takes care of determining the best underlying structure to provide it.
 
 Numbers come in four basic types: *integral*, *rational*, *floating point* and *complex*. Each of these can  can also be *rotational*. In March it is common to create abstract types to ensure 
 
-### Integral Numbers
+## Integral Numbers
 
 *Integral numbers* are the numbers we use to count, hence they are sometimes called the counting numbers. Starting at one, they proceed upward in an orderly fashion in natural succession, i.e. 1, 2, 3, and so on. For this reason, along with the number zero, they are also called the *natural numbers*. It's an apropos name since natural numbers are the basis for all other numbers. In March natural number are represented as one would expect.
 
@@ -84,7 +84,14 @@ The types names
     number.negative
 
 
-### Complex Numbers
+## Imaginary Numbers
+
+Imaginary numbers are ...
+
+    3i  -2i  1/2i  3.2i
+
+
+## Complex Numbers
 
 Complex number are composed of two numbers, calculated by <b>a + b<i>i</i></b>, where *i* is the square root of negative one. Shorthand for complex is simply `c`. Complex numbers are a compound types, which is to say they literally contain two numbers of other types. Complex numbers can be represented literally in the language using a compact notation (by compact we mean that no spaces can be present), e.g.
 
@@ -188,24 +195,30 @@ Here is a list of all the abstract numeric types:
 
     money      m, $                 currency
 
+## Limits
 
-TYPEDEFS
+   9 max!
 
-## Interval
+   0 min!
 
-## Rotation/Cycles
+   0 9 limit!
+
+
+## Rotation / Cycle
 
 Rotational numbers can be imagined as existing on a circular number line, rather than a linear one. If a number should surpass it's maximum value it will come around to it's minimum value, and vice versa. It thus makes little sense to define a cycle with an infinite sentinel.
 
 To specify a cycle, separate the two sentinels with a tilde (`~`).
 
-    (0 100 ~ 2 %)
+    0 100 cycle!
 
 March picks up the underlying type from the type of sentinels. In this example integers. For integers the default stepping is `1`, for fractional types it is the lowest sentinel. To specify an alternate precision use `%`.
  
     (0 100 ~ 2 %)
 
+## Precision / Modulo
 
+    1/2 %!
 
 ### Specifying Number Types
 
