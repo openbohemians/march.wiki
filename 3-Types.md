@@ -54,21 +54,35 @@ Numbers come in four basic types: *integral*, *rational*, *floating point* and *
 
 Since spacing is significant in March, commas and underscores are acceptable ways to make numbers easier to read without altering their meaning.
 
-### Rational Numbers
+    integer.positive
+    integer.negative
+  
+### Fractions
 
-*Rational numbers*, also called *quotients*, represent the ratio between two integers. This makes it possible to represent any computable number. In code rational numbers have a literal notation of `n/d` where `n` is the dividend and `d` is the divisor. Unlike almost all other languages, March favors rational numbers over floating point numbers, favoring precision over speed.
+March natively supports fractions, often called *quotients* or *rationals* by other languages, but there are some important distinctions. First, in March fractions are always less than one (which is why we call them fractions). Secondly March supports varying sizes of this data structure where-by the word size is divided into two, one part for the denominator and another for the numerator. So for instance a 16-bit fraction can track a unit as small as 1/256th parts, a 32-bit fraction, 1 in 4,294,967,296 and a 64-bit fraction 1 in 18,446,744,073,709,551,616.
 
-    1/1 1/3 5/2 10.2 .25
+Fractions are written in `n/d` notation.
 
-### Floating Point
+    1/2 3/4 99/100
 
-**TODO: Not too keen on the `f` suffix. Better way?**
+Type names for fractions are:
 
-[Floating point numbers](http://en.wikipedia.org/wiki/Floating_point) are used to represent an approximation of a real number. Precision for a floating point is only an minimum average, because floating point numbers do not have uniform spacing. Floating point numbers are useful when an *approximation* is satisfactory. Floating point number's are always specified with subtending `f`, e.g. `10.5f`. If the `f` is not given the number will be interpreted as a rational number instead.
+    fraction.positive
+    fraction.negative
 
-    1.0f 10f 10,000f .02f
 
-There is no need to be concerned about double precision. In Mr
+### Mixed Numbers
+
+Now that we have Integers and Fractions, March combines these two to form a new type called a *Mixed Number*. These have an easy to understand literal form of `w+n/d`.
+
+    1+1/2 99+99/100 0+1/4 
+
+The types names
+
+    number           (abstract)
+    number.positive
+    number.negative
+
 
 ### Complex Numbers
 
@@ -79,23 +93,38 @@ Complex number are composed of two numbers, calculated by <b>a + b<i>i</i></b>, 
     1.5+2.3i
     1/2+10/5i
 
-### Alternate Bases
+Types names
 
-Numbers can be given in different bases by prefacing the number with a the base followed by the letter `b`. March supports up to base 36. (We may try to support up 64 in the future.)
+    complex
+    complex.positive
+    complex.negative
 
-    8b00011111  6b51  8b57  16b1F
+### Floating Point
 
-Alternately the traditional approach of a zero followed by a base letter can be used: `b` for binary, `t` for ternary, `q` for quaternary, `s` for senary, `o` for octal and `x` for hexadecimal.
+**TODO: Not too keen on the `f` suffix. Better way?**
 
-    0b00011111  0s51  0o57  0x1F
+[Floating point numbers](http://en.wikipedia.org/wiki/Floating_point) are used to represent an approximation of a real number. Precision for a floating point is only a minimum average, because floating point numbers do not have uniform spacing. Floating point numbers are useful when an *approximation* is satisfactory. Floating point number's are in decimal format using a `.` and must end with an extraneous zero.
 
-(The `o` was always optional for octal, should we support that too?)
+    1.00 10.00 1,000.00 .020
+
+Notice that all of these numbers end with a mathematically unnecessary zero. This is how March knows to use a floating-point data structure instead of a quotient. These examples are all standard precision float-point numbers -- a 32 bit data structure. To increase precision to a 64-bit *double* add another zero.
+
+    1.000 10.000 1,000.000 0.0200
+
+Add yet another zero for *long double* or *double double* precision (80 or 128 bits depending on underlying hardware). 
+
+    1.0000 10.0000 1,000.0000 0.02000
+
+Technically this could be allowed to continue indefinitely to support any precision. But in practice precision beyond 80 bits, and especially 128 bits, are more precise than almost any practical application, and thus are the limits of support in FPUs. To be clear, the 80 bit standard, used by Intel, has about 18 decimal digits of precision, and the 128 bit standard has around 33 to 36 decimal digits of precision, depending on the specific implementation.
+
+**NOTE: We might go as far as to support 256-bits in the future, but certainly there can't be any good reason to go beyond that. Also, we should point out the March does not support the 16-bit *half* standard, as it limitations are too severe for most cases.**
+
 
 ### Specifying Number Types
 
 When specifying a specific number type, each form has a beginning and an ending sentinel. In addition, they have an optional precision. So, for example a full type specification:
 
-    0 5 number
+    0-5%1
  
 Which means any whole number between zero and five. Likewise, a rational example:
 
@@ -107,13 +136,17 @@ In this case we have specified a rational number between 0 and 1 with a precisio
 
 In the underlying implementation, a CPU's natural word size is used to represent potentially infinite numbers, and only if the number surpasses the limits of the word size is it then expanded to accommodate the larger size as necessary.
 
-### Rotations
+### Rotation/Cycles
 
-Rotational numbers can be imagined as existing on a circular number line, rather than a linear one. If a number should surpass it's maximum value it will come around to it's minimum value, and vice versa. It thus makes little sense to define a rotational number with an infinite sentinel.
+Rotational numbers can be imagined as existing on a circular number line, rather than a linear one. If a number should surpass it's maximum value it will come around to it's minimum value, and vice versa. It thus makes little sense to define a cycle with an infinite sentinel.
 
-    0 100 rotation
+To specify a cycle, separate the two sentinels with a tilde (`~`).
 
-TODO: rename to *cycle*?
+    (0 100 ~ 2 %)
+
+March picks up the underlying type from the type of sentinels. In this example integers. For integers the default stepping is `1`, for fractional types it is the lowest sentinel. To specify an alternate precision use `%`.
+ 
+    (0 100 ~ 2 %)
 
 ### Currency
 
@@ -121,6 +154,18 @@ Currency is a sub-type of rational that always uses factors of ten in the denomi
 
     withdraw: (account $ -> $) :
       ...
+
+### Bases
+
+Numbers can be given in different bases by prefacing the number with a the base followed by the letter `b`. March supports up to base 36. (We may try to support up 64 in the future.)
+
+    8b00011111  6b51  8b57  16b1F
+
+Alternately the traditional approach of a zero followed by a base letter can be used: `b` for binary, `t` for ternary, `q` for quaternary, `s` for senary, `o` for octal and `x` for hexadecimal.
+
+    0b00011111  0s51  0o57  0x1F
+
+(The `o` was always optional for octal, should we support that too?)
 
 ### Built-in Numerical Abstractions
 
@@ -152,8 +197,8 @@ Here is a list of all the abstract numeric types:
     quo        q                    quotient                          -N.N  N.N  0.N
     quo+       q+                   quotient.positive                  1    N.N  0.N
     quo-       q-                   quotient.negative                 -N.N -1    0.N
-    quo*       q*                   quotient.non-negative              0    N.N  0.N
-    quo~       q~                   quotient.non-positive             -N.N  0    0.N
+    quo+0      q+0                  quotient.non-negative              0    N.N  0.N
+    quo-0      q-0                  quotient.non-positive             -N.N  0    0.N
 
     float      fp                   floating-point
 
