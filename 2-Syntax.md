@@ -1,10 +1,10 @@
-## Words
+# Words
 
 The primary units of March's syntax are *words* and *literals*. Taken together they can be thought of as the *atoms* of the language --everything else is constructed out of them. Words are *definitions* constructed from other words and literals which perform calculations and take actions. Words are always written as a sequence of case insensitive characters without whitespace. Literals, on the other hand, are direct representations of some thing. For example, a literal might be a number or a bit of text. Literals are distinguished from words  by special syntax patterns (such as numbers) or enclosed by special brackets when white space is allowed.
 
 Mixed alphanumeric-punctuation words are quite common in Forth, e.g. `0=` and `-rot`. Forth needed such difficult words for memory efficiency (it was invented in the 60s) and for its lack of polymorphism. March has no such difficulties so words like these are much less frequent. Words like `0=` have been replaced with more readable words like `zero?`. At this time there are no hard rules about this, and there might never be. It is simply a convention.
 
-## Postfix
+# Postfix
 
 Like Forth, March uses [postfix notation](http://en.wikipedia.org/wiki/Reverse_Polish_notation), also known as *reverse polish notation*. Postfix notation is very convenient because it simplifies the rules of precedence. Consider the typical mathematical [infix notation](http://en.wikipedia.org/wiki/Infix_notation):
 
@@ -22,7 +22,9 @@ Of course, this does not seem natural to use. And that is the one unfortunate do
 
 While our language is like Forth in its use of postfix notation, it still differs from Forth on a few significant accounts.
 
-## Indention
+# Indention
+
+** TODO: we need to carefully consider how this is going to work, if at all. **
 
 March can be indention sensitive. Some words take a trailing lambda argument (a lambda is an anonymous definition), this argument can be satisfied with indented code.
 
@@ -40,24 +42,24 @@ Hmmm... what about using a colon to mean "expect this argument on the next line"
 
 Conceptually think of the code running downward adjunct to `map` rather then thinking of it as indented code coming after `map`.
 
-## Spacing
+# Spacing
 
-Another distinction between March and Forth are the rules governing spacing between words. In March they are relaxed for certain constructs. For example, a prior example can also be written:
+Another distinction between March and Forth are the rules governing the spacing between words. In Forth words are *always* separated by spaces. In March this rule is relaxed for certain constructs. In particular all brackets can buttress their contents as well as other brackets.
 
-    (1 2 3) (2 +) map
+    (1 2 3)    same as  ( 1 2 3 )
+    ((1 2 3))  same as  ( ( 1 2 3 ) )
+    {[1][2]}   same as  { [ 1 ] [ 2 ] }
 
-The spaces before and after bracket characters, such as `{ }`, `[ ]` and `( )`, are not necessary. It also means words made of brackets can not be defined. We do this because brackets can be nested, and if words such as `((` could be defined, it would cause confusion with `( (`. Code simply becomes too hard to read if such patterns are allowed.
+The spaces before and after bracket characters, such as `{ }`, `[ ]` and `( )`, are not necessary. And spaces with-in mono-brackets brakets such as `"`, `'` and `\`` are meaningful, so also off limits. This means words made of conjoined brackets cannot be defined. We do this because brackets can be nested, and if words such as `((` could be defined, it could easily be confused with `( (`. Code simply becomes too hard to read if such patterns are allowed. However, some exception may be made (e.g. `"""`) and this doesn't mean other combinations can't be defined. For instance, how about a pair of winky brackets.
 
-HOWEVER, IT MIGHT NOT NEED TO BE A HARD RULE. A STRONGLY ENCOURAGED CONVENTION MIGHT BE ENOUGH.
+    (; 1 2 3 ;)
 
-## Literals 
+Another limitation that makes March more readable than Forth, is that alphanumeric words have some limitations on how they can be combined with pronunciation marks. For instance, `on?` is permissible but `on??` is not. The exact rules for this are still being ironed out. **In the end this might not be a hard rule, just a prescribed common practice.**
 
-March has a dozen or so built-in core data types. To express these types we define *literal* notations. For example, an integer is expressed as a series of digits. That might seem obvious but writing `5` sure beats writing `|||||` in sticks! And really that's the essential point of literals. They provide a convenient way to represent data. All such representations are composed of some recognizable pattern of characters.
 
-...
+# Literals 
 
-The next chapter will delve into specific literal notations as we discuss each built-in type.
-
+March has a dozen or so built-in core data types. To express values in these types we define *literal* notations. For example, an integer is expressed as a series of digits. That might seem obvious, but writing `5` sure beats writing `|||||` sticks! And really that's the essential point of literals. They provide a convenient way to represent data. All such representations are composed of some recognizable pattern of characters.
 
 ## Numbers
 
@@ -67,7 +69,7 @@ Rational numbers are written either a fractions, `1/2`, `10/1000`, etc. or in de
 
 March also understands complex numbers, in the form of `9+9i` where the `9` is any number.
 
-### Text, Strings and Characters
+## Text, Strings and Characters
 
 Text is written between double quotes.
 
