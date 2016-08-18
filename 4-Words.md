@@ -52,6 +52,7 @@ We are not quite done here though. March also provides a few other conveniences.
 
 This is how we typically write word definitions in March programs.
 
+A none about defining words. Since March is multi-dispatch the most significant argument should always be the last put on the stack. This argument is often referred to as the *subject* of a call. This helps reduce the possibility of signature clashing.
 
 ## Guards
 
