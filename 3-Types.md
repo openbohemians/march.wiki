@@ -57,7 +57,7 @@ Since spacing is significant in March, commas and underscores are acceptable way
     integer.positive
     integer.negative
   
-### Fractions
+## Fractions
 
 March natively supports fractions, often called *quotients* or *rationals* by other languages, but there are some important distinctions. First, in March fractions are always less than one (which is why we call them fractions). Secondly March supports varying sizes of this data structure where-by the word size is divided into two, one part for the denominator and another for the numerator. So for instance a 16-bit fraction can track a unit as small as 1/256th parts, a 32-bit fraction, 1 in 4,294,967,296 and a 64-bit fraction 1 in 18,446,744,073,709,551,616.
 
@@ -71,7 +71,7 @@ Type names for fractions are:
     fraction.negative
 
 
-### Mixed Numbers
+## Mixed Numbers
 
 Now that we have Integers and Fractions, March combines these two to form a new type called a *Mixed Number*. These have an easy to understand literal form of `w+n/d`.
 
@@ -107,7 +107,7 @@ Types names
     complex.negative
 
 
-### Floating Point
+## Floating Point
 
 **TODO: Not too keen on the `f` suffix. Better way?**
 
@@ -128,7 +128,7 @@ Technically this could be allowed to continue indefinitely to support any precis
 **NOTE: We might go as far as to support 256-bits in the future, but certainly there can't be any good reason to go beyond that. Also, we should point out the March does not support the 16-bit *half* standard, as it limitations are too severe for most cases.**
 
 
-### Currency
+## Currency
 
 ** TODO: Currency might be a better as a separate library. The reason is because we should probably support a wide variety of currencies, in their various intricacies. i.e. U.S. currency will understand dollars and cents vs UK currency in pounds and pence, etc. Perhaps this in not necessary and decimal system is enough. We shall see. **
  
@@ -138,7 +138,7 @@ Currency is a sub-type of rational that always uses factors of ten in the denomi
       ...
 
 
-### Bases
+## Bases
 
 Numbers can be given in different bases by prefacing the number with a the base followed by the letter `b`. March supports up to base 36. (We may try to support up 64 in the future.)
 
@@ -196,7 +196,33 @@ Here is a list of all the abstract numeric types:
     money      m, $                 currency
 
 
-## Collection Types
+# Textual Types
+
+## Character
+
+A character is a code-point of an encoding. For example, UTF-8 is a variable-width encoding that can represent every character in the Unicode character set, whose first 7-bit code-points correspond to traditional ASCII. Every character therefore has two pieces of information: the encoding and the code-point. Characters are refereed to as `char` in March.
+
+## String
+
+March has two types of strings, the first string type is nothing more than a char vector. This is very similar to how c/c++. The other string type is the same with the exception of an additional designation of a special encoding. However, for March the char vector is almost entirely handled beyond the purview of the programmer. Instead a `text` type is used.
+
+## Encoding
+
+An encoding is a simply a special linked header that has a enumerated type and a reference to a String (or Bitmap).
+
+## Text
+
+Text is an abstraction on top of strings and encodings that place them into a tree structure. These are sometimes called *ropes*. When ever literal double-quote notation is used in March a Text instance is created.
+
+    "Hello World"
+
+Text, unlike char vectors also have an encoding. So it is possible to work a different encoding from the primary encoding.
+
+
+TODO: How to handle text styles? A style mask? Or one style set per text node?
+
+
+# Collection Types
 
 There are far too many collection types in existence and far too many nuances in their implementations to provided anything approaching a comprehensive selection of collection types. So March does the next best thing. March's primary library provides a very small set of general purpose data structures that are well suited to the vast majority of use cases, while secondary and third-party libraries provide special purpose data structures when specific performance characteristics are paramount.
 
@@ -251,35 +277,6 @@ Tables are somewhat like functions. In fact, it is not a far stretch to say tabl
     [(a 1) (b 2)] table
     a get  -> 1
 
-
-
-
-## Textual Types
-
-### Character
-
-A character is a code-point of an encoding. For example, UTF-8 is a variable-width encoding that can represent every character in the Unicode character set, whose first 7-bit code-points correspond to traditional ASCII. Every character therefore has two pieces of information: the encoding and the code-point. Characters are refereed to as `char` in March.
-
-### String
-
-March has two types of strings, the first string type is nothing more than a char vector. This is very similar to how c/c++. The other string type is the same with the exception of an additional designation of a special encoding. However, for March the char vector is almost entirely handled beyond the purview of the programmer. Instead a `text` type is used.
-
-### Encoding
-
-An encoding is a simply a special linked header that has a enumerated type and a reference to a String (or Bitmap).
-
-### Text
-
-Text is an abstraction on top of strings and encodings that place them into a tree structure. These are sometimes called *ropes*. When ever literal double-quote notation is used in March a Text instance is created.
-
-    "Hello World"
-
-Text, unlike char vectors also have an encoding. So it is possible to work a different encoding from the primary encoding.
-
-
-TODO: How to handle text styles? A style mask? Or one style set per text node?
-
-## Graph Types
 
 ### Trees
 
