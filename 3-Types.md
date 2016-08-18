@@ -510,3 +510,179 @@ While single characters are the same but with only one code point.
 
 Strings are not generally used, unless speed is of paramount importance.
 
+
+----
+
+Collections are the staple collection types that will typically be used in the development of a March program. But if there are very specific performance requirements, other collection types may come into play.
+
+
+### Key Maps
+
+    ( 100 50 ) ( x' y' ) key
+
+### Tables
+
+Tables are a generalized type often called hashes or hash maps in other languages.
+ 
+The simplest kind of table, consisting of one scalar value per label is generally called a *key-set* or *key-map* to differentiate it from more elaborate tables. Key-sets are easily formed using closure of alternating keys and values.
+
+    ( a' 1  b' 2  c' 3 ) table
+
+Mutli-column tables can be created using tuples for values.
+
+    ( a' ( 1 2 3 ) b' ( 4 5 6 ) c' ( 7 8 9 ) ) table
+
+Tables can have column headers too, just put a tuple of labels at the start.
+
+    ( ( x' y' z' ) a' ( 1 2 3 ) b' ( 4 5 6 ) c' ( 7 8 9 ) ) table
+
+Want to see something pretty cool? There is no reason we can't write a table in tabular format.
+
+     ( ( x' y' z' ) 
+    a' ( 1  2  3  )
+    b' ( 4  5  6  )
+    c' ( 7  8  9  ) ) table
+
+Tables can be easily pivoted using the `pivot` word. After a pivot the above table would be equivalent to:
+
+     ( ( a' b' c' ) 
+    x' ( 1  4  7  )
+    y' ( 2  5  8  )
+    z' ( 3  6  9  ) ) table
+
+PROBLEM: Can keys be anything but labels? That should be possible, other languages allow it. But then out column header form is problematic b/c that could be a key.
+
+
+
+## Special Types
+
+When efficiency is of up-most importance, whether for speed or memory footprint, the smart collection types might be inadequate to the job. March provides a set of special purpose collection types. Keeping in mind each of these special types strengths and weaknesses is vital to proper usage. In return for their increased efficiencies, is a hefty sacrifice in features.
+
+All data types can be initialized using the types associated `name(` compile-mode word.
+
+    matrix( 1 2 3 )
+
+
+
+## Custom Data Types
+
+### Structs
+
+    ( str int ) ( 'name 'age ) struct
+
+    ( "Tom" 50 ) assign
+
+### Records
+
+
+### Others
+
+
+-------
+
+**MOVE THESE TO A DATA STRUCTURES / TYPES PAGE**
+
+### Matrices
+
+Matrices are high-performance collections suited to mathematical calculation and large data storage. They are limited in that they can only hold *value types* and those types must all be the same. Matrices are provided for cases when speed is of greatest significance. 
+
+Containers/Tuples can be transformed in matrices with the `matrix!` word.
+
+    matrix( 1 2 3 )
+
+However matrices are more efficiently written using square brackets.
+
+    [ 1 2 3 ]
+
+One-dimension matrices are generally called *vectors*. 
+
+Vectors by default are *row vectors*. To create a *column vector* simply transpose the vector with the `transpose` word, or it's shorthand alias `t`.
+
+    [ 1 2 3 ] transpose
+    [ 1 2 3 ] t
+
+Matrices can also be multi-dimensional.
+
+    [ [ 1 2 3 ] [ 4 5 6 ] [ 7 8 9 ] ]
+
+This mathematically equivalent to the matrix:
+
+    | 1 2 3 |
+    | 4 5 6 |
+    | 7 8 9 |
+
+Matrices are very fast and particularly useful for numerical calculations because they are implemented as single chunks of memory. For example, the memory image of a `( 1 2 3 ) matrix` looks something like the following.
+
+    | matrix | int | 1 | 3 | 1 | 2 | 3 |
+
+It might also be interesting to know the tuples are simply matrices whose elements are pointers.
+
+    [ 1 2 3 ] ( @ ) map
+
+    [ 1 2 3 ] ( -> ) 2 map
+
+### Tuples
+
+Tuples are similar to matrices, but are not limited to a single type of content -- they can contain any type. A tuples size is part of their type signature. So a 2-tuple is not considered the same type as a 3-tuple. Tuples are designed to be relatively small. If you need a collection with 100 elements, unless it will be only be used for look-up, the tuple is not the appropriate type. Typically tuples are used for pairs and triplets, e.g. map coordinates or RGB color codes.
+
+    ( 1 2 3 ) tuple!
+
+The structure of a tuple in memory is similar to a matrix except that it stores pointers to values instead of the values themselves -- which is what allows it to contain any type element.
+
+    | tuple | 3 | 5* | 6* | 7* | 1 | 2 | 3 | 
+
+
+### Links, Lists and Trees
+
+Many languages provide data structures for reference-based data types. March has them too. But March provided something more fundamental as well which makes designing custom constructs easy.
+
+What is a linked list? 
+
+    [  A  |  B* -]--[-> B  |  C* -]--[-> C  |  ~  ]
+
+As it turns out a tuple is a generalization of a unidirectional link node. So we can make a linked-list as follows.
+
+    { A { B { C ~ } } }
+
+Of course, that isn't optimal for two reasons. It's type is still a tuple and it can report the proper size without writing a special and rather slow routine to calculate it. Nonetheless it is interesting to note.
+
+    { A B C }
+
+    () A cons B cons   --> ( A B )
+
+    (:) A : B :
+
+    {: A B C :}
+
+    < A X Y { Z Q U V } >
+
+    A ( X Y Z ) ( <- ) map-cons
+
+         A
+       ↙ ↓ ↘
+      X  Y  Z
+
+    1 ( X Y Z | + 1 ) #
+
+         A
+       ↙ ↑ ↘
+      X  Y  Z
+
+
+Trees are probably the most powerful of the special data types. Almost any other kind of data type can be implemented with a tree with vary features and efficiencies. As mentioned above all the general purpose collection types are implemented using trees. But sometimes you need just need an actual tree.
+
+    ( r a b c ) tree
+    ( r ( a a1 a2 ) ( b b1 b2 ) ( c c1 c2 ) ) tree
+
+You might wonder why we can't just create a tree in the fashion of Lisp, e.g.
+
+    [ [ a1 a2 ] [ b1 b2 ] [ c1 c2 ] ]
+
+In fact we can create such a tree, but it is not exactly the same thing. These are *leafy-trees*. They only contain values at their extremities. All the tree nodes in between are simply branching nodes. Which accounts for the obvious fact that `r`, `a`, `b' and `c` are missing from the example.
+
+### Graphs
+
+Because March supports this flexible notation for the construction of trees. It is also as easy to create graphs. Graphs are a generalization on trees that allow branches to point backward --which is simply to say that nodes can be used more than once. Here than is the simplest of graphs:
+
+    [ r -> r ]
+
