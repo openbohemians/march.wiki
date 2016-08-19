@@ -46,6 +46,12 @@ March represents numbers in a rather unique way. All numeric types have upper an
 
 Numbers come in four basic types: *integral*, *rational*, *floating point* and *complex*. Each of these can  can also be *rotational*. In March it is common to create abstract types to ensure 
 
+
+Numbers are written mainly as one expect. Integers are simply numerals, `1`, `10`, `1000`. To help read large numbers, digits can be separated by `'` without effecting the meaning.
+
+Rational numbers are written either a fractions, `1/2`, `10/1000`, etc. or in decimal point notation: `0.1` `0.01`, `0.625`, &c. Repeating can be designated by type the repeating numerals at least twice and appending a `+`, e.g. `0.33+`.
+
+
 ## Integral Numbers
 
 *Integral numbers* are the numbers we use to count, hence they are sometimes called the counting numbers. Starting at one, they proceed upward in an orderly fashion in natural succession, i.e. 1, 2, 3, and so on. For this reason, along with the number zero, they are also called the *natural numbers*. It's an apropos name since natural numbers are the basis for all other numbers. In March natural number are represented as one would expect.
@@ -202,9 +208,20 @@ Here is a list of all the abstract numeric types:
 
 A character is a code-point of an encoding. For example, UTF-8 is a variable-width encoding that can represent every character in the Unicode character set, whose first 7-bit code-points correspond to traditional ASCII. Every character therefore has two pieces of information: the encoding and the code-point. Characters are refereed to as `char` in March.
 
+While single characters are the same but with only one code point.
+
+    'H'
+
 ## String
 
 March has two types of strings, the first string type is nothing more than a char vector. This is very similar to how c/c++. The other string type is the same with the exception of an additional designation of a special encoding. However, for March the char vector is almost entirely handled beyond the purview of the programmer. Instead a `text` type is used.
+
+Strings are not the same as Text. Strings are essentially character vectors. They can be written using single quotes.
+
+    'HELLO WORD'
+
+Strings are not generally used, unless speed is of paramount importance.
+
 
 ## Encoding
 
@@ -236,6 +253,90 @@ Why would we want to represent a list this way? In functional languages, lists a
 
 **TODO: I am up in the air about what to about arrays and lists. I want near O(1) for everything but it doesn't seem possible.**
 
+
+## Matrices
+
+Matrices are high-performance collections suited to mathematical calculation and large data storage. They are limited in that they can only hold *value types* and those types must all be the same. Matrices are provided for cases when speed is of greatest significance. 
+
+Containers can be transformed in matrices with the `matrix!` word.
+
+    matrix( 1 2 3 )
+
+However matrices are more efficiently written using square brackets.
+
+    [ 1 2 3 ]
+
+One-dimension matrices are generally called *vectors*. 
+
+Vectors by default are *row vectors*. To create a *column vector* simply transpose the vector with the `transpose` word, or it's shorthand alias `t`.
+
+    [ 1 2 3 ] transpose
+    [ 1 2 3 ] t
+
+Matrices can also be multi-dimensional.
+
+    [ [ 1 2 3 ] [ 4 5 6 ] [ 7 8 9 ] ]
+
+This mathematically equivalent to the matrix:
+
+    | 1 2 3 |
+    | 4 5 6 |
+    | 7 8 9 |
+
+Matrices are very fast and particularly useful for numerical calculations because they are implemented as single chunks of memory. For example, the memory image of a `( 1 2 3 ) matrix` looks something like the following.
+
+    | matrix | int | 1 | 3 | 1 | 2 | 3 |
+
+It might also be interesting to know the tuples are simply matrices whose elements are pointers.
+
+    [ 1 2 3 ] ( @ ) map
+
+    [ 1 2 3 ] ( -> ) 2 map
+
+### Matrices
+
+To speed numerical calculations March can handle numerical collections with a special type of collection called a matrix. Matrices have a fixed size, fixed number of dimensions and are immutable. One dimensional matrices are also called *vectors*, however one dimensional matrices can also have an orientation. Row matrices are the default. To convert a row matrix to a column matrix call the `transpose` word on it, or just `t` for short. 
+
+    | 1 2 3 | t
+
+    | 1 2 3 || 3 4 5 ||| 1 2 3 || 3 4 5 | t
+
+Multiple dimensions are specified via nesting
+
+    [ [ 1 2 3 ] [ 6 7 8 ] ]
+
+    [ [ [ 1 2 3 ] [ 6 7 8 ] ] [ [ 1 2 3 ] [ 6 7 8 ] ] ]
+
+Because of the specific limitations compared to arbitrary collections, it is sometimes better to use a different collection type even if it contains only numbers.
+
+Matrices can be thought of simply as a table of values with any number of dimensions. A one dimension matrix is very much like a list, but matrices are not represented in memory in the same way. Unlike lists, matrices are generally small in size. A list could easily have 10,000 items. Matrices, on the other hand, are almost always limited to just a few items in any direction. Here's a visualization of a 3 x 3 matrix.
+
+   | a b c |
+   | d e f |
+   | g h i |
+
+Matrices can be created syntactically by nesting lists and then casting them to matrix type.
+
+    [ [ 1 2 3 ] [ 4 5 6 ] [ 7 8 9 ] ] matrix
+
+Matrices can contain any type the is represented by a fixed size number. So symbols and characters can also be used.
+
+    [ :a :b :b ]
+
+    [ 'a' 'b' 'c' ]
+
+Matrices are a very specialized type of collection. They can only hold *value types* and they must all be of the same type. Matrices can be multi-dimensional. One-dimension matrices are typically called *vectors*. Vectors can be of two kinds, `column` or `row`.
+
+    [ 1 2 3 ]
+
+    [| a b | b c |]
+
+    [ a:b x:y:z ]  -> error: type mismatch
+
+Matrices are very fast at numerical calculations.
+
+
+
 ### Arrays
 
 Arrays are a randomly accessible ordered collection of objects. They are essentially the same as Tuples, but are by reference rather than by value. This means they can contain any type of object, not just value types. 
@@ -248,15 +349,28 @@ Arrays have no literal notation in the language so they must be expressed as clo
 
 The simply reason arrays have no literal notation is that HATs are almost always the better choice, and can be easily converted to arrays if required.
 
-### Hats (Stacks)
+## Tuples
 
-Hats are the mainstay of collection types. They can hold any type and be easy scale to large sizes. 
-Stacks are written with square brackets, `[`...`]`, e.g.
+Tuples can contain any type of element but their size is part of their type signature. So a 2-tuple is not considered the same type as a 3-tuple. Tuples are designed to be relatively small. If you need a collection with 100 elements, unless it will be only be used for look-up, the tuple is not the appropriate type. Typically tuples are used for pairs and triplets, e.g. map coordinates or RGB color codes.
 
-    [ 1 2 3 2 1 ]
+    1:2:3
+
+TODO: How are tuples written?
+
+Tuples are akin to anonymous Structs --where a structs elements are all given reference labels, a tuple's elements are simply ordered.
 
 
-### Sets
+Tuples are similar to matrices, but are not limited to a single type of content -- they can contain any type. A tuples size is part of their type signature. So a 2-tuple is not considered the same type as a 3-tuple. Tuples are designed to be relatively small. If you need a collection with 100 elements, unless it will be only be used for look-up, the tuple is not the appropriate type. Typically tuples are used for pairs and triplets, e.g. map coordinates or RGB color codes.
+
+    ( 1 2 3 ) tuple!
+
+The structure of a tuple in memory is similar to a matrix except that it stores pointers to values instead of the values themselves -- which is what allows it to contain any type element.
+
+    | tuple | 3 | 5* | 6* | 7* | 1 | 2 | 3 | 
+
+
+
+## Sets
 
 Sets are like lists but they cannot contain duplicate elements. Duplicates are determined by *hash equality*. By definition, sets are also not ordered collections, however order is retained in March to address the use cases where is would be useful (this saves us from having to have yet another type).
 
@@ -308,62 +422,6 @@ Because March supports this flexible notation for the construction of trees. It 
 
 Composite types are very similar to collections in that they contain instances of other types and partake of many the same type classes. But they are unlike collections they are *value types* rather then *reference types*.
 
-### Tuples
-
-Tuples can contain any type of element but their size is part of their type signature. So a 2-tuple is not considered the same type as a 3-tuple. Tuples are designed to be relatively small. If you need a collection with 100 elements, unless it will be only be used for look-up, the tuple is not the appropriate type. Typically tuples are used for pairs and triplets, e.g. map coordinates or RGB color codes.
-
-    1:2:3
-
-TODO: How are tuples written?
-
-Tuples are akin to anonymous Structs --where a structs elements are all given reference labels, a tuple's elements are simply ordered.
-
-### Structs (or Records?)
-
-...
-
-### Matrices
-
-To speed numerical calculations March can handle numerical collections with a special type of collection called a matrix. Matrices have a fixed size, fixed number of dimensions and are immutable. One dimensional matrices are also called *vectors*, however one dimensional matrices can also have an orientation. Row matrices are the default. To convert a row matrix to a column matrix call the `transpose` word on it, or just `t` for short. 
-
-    | 1 2 3 | t
-
-    | 1 2 3 || 3 4 5 ||| 1 2 3 || 3 4 5 | t
-
-Multiple dimensions are specified via nesting
-
-    [ [ 1 2 3 ] [ 6 7 8 ] ]
-
-    [ [ [ 1 2 3 ] [ 6 7 8 ] ] [ [ 1 2 3 ] [ 6 7 8 ] ] ]
-
-Because of the specific limitations compared to arbitrary collections, it is sometimes better to use a different collection type even if it contains only numbers.
-
-Matrices can be thought of simply as a table of values with any number of dimensions. A one dimension matrix is very much like a list, but matrices are not represented in memory in the same way. Unlike lists, matrices are generally small in size. A list could easily have 10,000 items. Matrices, on the other hand, are almost always limited to just a few items in any direction. Here's a visualization of a 3 x 3 matrix.
-
-   | a b c |
-   | d e f |
-   | g h i |
-
-Matrices can be created syntactically by nesting lists and then casting them to matrix type.
-
-    [ [ 1 2 3 ] [ 4 5 6 ] [ 7 8 9 ] ] matrix
-
-Matrices can contain any type the is represented by a fixed size number. So symbols and characters can also be used.
-
-    [ :a :b :b ]
-
-    [ 'a' 'b' 'c' ]
-
-Matrices are a very specialized type of collection. They can only hold *value types* and they must all be of the same type. Matrices can be multi-dimensional. One-dimension matrices are typically called *vectors*. Vectors can be of two kinds, `column` or `row`.
-
-    [ 1 2 3 ]
-
-    [| a b | b c |]
-
-    [ a:b x:y:z ]  -> error: type mismatch
-
-Matrices are very fast at numerical calculations.
-
 
 ## Functional Types
 
@@ -374,6 +432,8 @@ Sequences represent an on going stream of values. They're interfaces are almost 
 ### Ranges
 
 Ranges are simply a sub-type of sequences that have defined sentinels. Whereas sequences can go on indefinitely, ranges have bounds which they cannot go beyond.
+
+  0..1 0...10
 
 ### Closures
 
@@ -403,9 +463,7 @@ Lambdas are blocks of code. They can be invoked and will run with their own "min
 
 
 
-## Structs
 
-    (name: string age: int+) struct
 
 
 ### Domain Language
@@ -448,69 +506,9 @@ In most strongly typed languages, collection types come in a variety of forms, a
 
 
 
-# CODE EXAMPLES
-
-    fib 0 : 0
-    fib 1 : 1
-    fib int :
-      copy 1 - swap 2 - +
-
-That last part is a throw back to old school Forth and is a little bit hard to read, so lets see if we can make it easier. Instead of copy and swap we can refer to the stack as it was when we entered the function using $i where n is the index on the stack from 1 to n.
-
-    1 -  $1 2 -  +
-
-Or we could be even more explicit and set the top of stack to a variable.
-
-    ( n ) !
-    1 -  n 2 -  +
-
-
-One of the great benefits of types is that words can be polymorphic/overloaded, so in general many fewer words are needed. For example:
-
-    "1" "2" +
-    => "12"
-
-    1 2 +
-    3
 
 
 
-
-
-### Writing Numbers
-
-Numbers are written mainly as one expect. Integers are simply numerals, `1`, `10`, `1000`. To help read large numbers, digits can be separated by `'` without effecting the meaning.
-
-Rational numbers are written either a fractions, `1/2`, `10/1000`, etc. or in decimal point notation: `0.1` `0.01`, `0.625`, &c. Repeating can be designated by type the repeating numerals at least twice and appending a `+`, e.g. `0.33+`.
-
-March also understands complex numbers, in the form of `9+9i` where the `9` is any number.
-
-### Characters
-
-  char: a
-
-  `a
-
-### Text, Strings and Characters
-
-Text is written between double quotes.
-
-    "HELLO WORLD"
-
-Strings are not the same as Text. Strings are essentially character vectors. They can be written using single quotes.
-
-    'HELLO WORD'
-
-While single characters are the same but with only one code point.
-
-    'H'
-
-Strings are not generally used, unless speed is of paramount importance.
-
-
-----
-
-Collections are the staple collection types that will typically be used in the development of a March program. But if there are very specific performance requirements, other collection types may come into play.
 
 
 ### Key Maps
@@ -551,85 +549,11 @@ PROBLEM: Can keys be anything but labels? That should be possible, other languag
 
 
 
-## Special Types
-
-When efficiency is of up-most importance, whether for speed or memory footprint, the smart collection types might be inadequate to the job. March provides a set of special purpose collection types. Keeping in mind each of these special types strengths and weaknesses is vital to proper usage. In return for their increased efficiencies, is a hefty sacrifice in features.
-
-All data types can be initialized using the types associated `name(` compile-mode word.
-
-    matrix( 1 2 3 )
 
 
 
-## Custom Data Types
 
-### Structs
-
-    ( str int ) ( 'name 'age ) struct
-
-    ( "Tom" 50 ) assign
-
-### Records
-
-
-### Others
-
-
--------
-
-**MOVE THESE TO A DATA STRUCTURES / TYPES PAGE**
-
-### Matrices
-
-Matrices are high-performance collections suited to mathematical calculation and large data storage. They are limited in that they can only hold *value types* and those types must all be the same. Matrices are provided for cases when speed is of greatest significance. 
-
-Containers/Tuples can be transformed in matrices with the `matrix!` word.
-
-    matrix( 1 2 3 )
-
-However matrices are more efficiently written using square brackets.
-
-    [ 1 2 3 ]
-
-One-dimension matrices are generally called *vectors*. 
-
-Vectors by default are *row vectors*. To create a *column vector* simply transpose the vector with the `transpose` word, or it's shorthand alias `t`.
-
-    [ 1 2 3 ] transpose
-    [ 1 2 3 ] t
-
-Matrices can also be multi-dimensional.
-
-    [ [ 1 2 3 ] [ 4 5 6 ] [ 7 8 9 ] ]
-
-This mathematically equivalent to the matrix:
-
-    | 1 2 3 |
-    | 4 5 6 |
-    | 7 8 9 |
-
-Matrices are very fast and particularly useful for numerical calculations because they are implemented as single chunks of memory. For example, the memory image of a `( 1 2 3 ) matrix` looks something like the following.
-
-    | matrix | int | 1 | 3 | 1 | 2 | 3 |
-
-It might also be interesting to know the tuples are simply matrices whose elements are pointers.
-
-    [ 1 2 3 ] ( @ ) map
-
-    [ 1 2 3 ] ( -> ) 2 map
-
-### Tuples
-
-Tuples are similar to matrices, but are not limited to a single type of content -- they can contain any type. A tuples size is part of their type signature. So a 2-tuple is not considered the same type as a 3-tuple. Tuples are designed to be relatively small. If you need a collection with 100 elements, unless it will be only be used for look-up, the tuple is not the appropriate type. Typically tuples are used for pairs and triplets, e.g. map coordinates or RGB color codes.
-
-    ( 1 2 3 ) tuple!
-
-The structure of a tuple in memory is similar to a matrix except that it stores pointers to values instead of the values themselves -- which is what allows it to contain any type element.
-
-    | tuple | 3 | 5* | 6* | 7* | 1 | 2 | 3 | 
-
-
-### Links, Lists and Trees
+## Linked Lists
 
 Many languages provide data structures for reference-based data types. March has them too. But March provided something more fundamental as well which makes designing custom constructs easy.
 
@@ -682,4 +606,71 @@ In fact we can create such a tree, but it is not exactly the same thing. These a
 Because March supports this flexible notation for the construction of trees. It is also as easy to create graphs. Graphs are a generalization on trees that allow branches to point backward --which is simply to say that nodes can be used more than once. Here than is the simplest of graphs:
 
     [ r -> r ]
+
+
+
+
+
+
+
+
+
+
+## Special Types
+
+When efficiency is of up-most importance, whether for speed or memory footprint, the smart collection types might be inadequate to the job. March provides a set of special purpose collection types. Keeping in mind each of these special types strengths and weaknesses is vital to proper usage. In return for their increased efficiencies, is a hefty sacrifice in features.
+
+All data types can be initialized using the types associated `name(` compile-mode word.
+
+    matrix( 1 2 3 )
+
+## Custom Data Types
+
+### Structs
+
+    (name: string age: int+) struct
+
+    ( str int ) ( 'name 'age ) struct
+
+    ( "Tom" 50 ) assign
+
+### Records
+
+
+
+
+
+
+
+
+
+
+
+
+# CODE EXAMPLES
+
+    fib 0 : 0
+    fib 1 : 1
+    fib int :
+      copy 1 - swap 2 - +
+
+That last part is a throw back to old school Forth and is a little bit hard to read, so lets see if we can make it easier. Instead of copy and swap we can refer to the stack as it was when we entered the function using $i where n is the index on the stack from 1 to n.
+
+    1 -  $1 2 -  +
+
+Or we could be even more explicit and set the top of stack to a variable.
+
+    ( n ) !
+    1 -  n 2 -  +
+
+
+One of the great benefits of types is that words can be polymorphic/overloaded, so in general many fewer words are needed. For example:
+
+    "1" "2" +
+    => "12"
+
+    1 2 +
+    3
+
+
 
