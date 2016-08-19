@@ -16,11 +16,11 @@ If you are like me, you prefer to get a quick overview of everything upfront, an
 
 # Primitive Types
 
-## Nil
+## None
 
-**TODO: Do we need nil?**
+**TODO: Do we need none?**
 
-The `nil` type simply represents the concept of *not applicable* or *void*. In boolean comparisons it is treated the same as `false`.
+The `none` type simply represents the concept of *nothing*, *not applicable* or *void*. In boolean comparisons it is treated the same as `false`.
 
 ## Boolean
 
@@ -36,11 +36,8 @@ A name is an alphanumeric string of characters which has been assigned a number 
 
 **TODO: Do we really need labels?** Derived types might be enough. For instance in the example above, instead using a label `:height` which must accounted for as the type signature of jump, e.g.`: jump (int :height -- ) ... ;` the api could instead define a type called `height`, e.g. `: height (int) ;`, define the word as `: jump (height --) ... ;` and then call `10 height jump`.
 
-## Bitmap
 
-A bitmap is a raw window to memory. In some ways it can be thought of as an array of bits, or an array of bytes, but it is more flexible then this in that it can handle any segment size very easily.
-
-# Numerical Types
+# Numbers
 
 March represents numbers in a rather unique way. All numeric types have upper and lower bounds and a precision. What is most interesting about specifying numbers in March is that it is unnecessary to specify the underlying data structure used. In other languages the salient point is to define the bit-size of the numerical type, e.g. `int8`, `uint16` or `float64`. Even if not specifically given, a default bit-size remains. In March, the salient point is not the bit-size but the actual requirements of the program. A number type specifies exactly what is needed numerically and March takes care of determining the best underlying structure to provide it.
 
@@ -202,44 +199,42 @@ Here is a list of all the abstract numeric types:
     money      m, $                 currency
 
 
-# Textual Types
+# Text
+
+*Ode to simpler days when ASCII reigned supreme.*
 
 ## Character
 
-A character is a code-point of an encoding. For example, UTF-8 is a variable-width encoding that can represent every character in the Unicode character set, whose first 7-bit code-points correspond to traditional ASCII. Every character therefore has two pieces of information: the encoding and the code-point. Characters are refereed to as `char` in March.
+A character is a single code-point of an encoding. For example, UTF-8 is a variable-width encoding that can represent every character in the Unicode character set, whose first 7-bit code-points correspond to traditional ASCII. 
 
-While single characters are the same but with only one code point.
+March support for characters is bit of trick, as it doesn't really have a character type independent of the string type. Rather a character is simply a pointer into a string with one code point. In effect, a `char` is the same as:
 
-    'H'
+    'A' 1 @
 
-## String
+## Strings
 
-March has two types of strings, the first string type is nothing more than a char vector. This is very similar to how c/c++. The other string type is the same with the exception of an additional designation of a special encoding. However, for March the char vector is almost entirely handled beyond the purview of the programmer. Instead a `text` type is used.
-
-Strings are not the same as Text. Strings are essentially character vectors. They can be written using single quotes.
+March strings come in different subtypes based on encodings. By default the literal notations encoding is Unicode's UTF-8, thus the type is `string.utf8`.
 
     'HELLO WORD'
+
+However, for March the string is almost entirely handled beyond the purview of the programmer. Instead a `text` type is used.
 
 Strings are not generally used, unless speed is of paramount importance.
 
 
-## Encoding
-
-An encoding is a simply a special linked header that has a enumerated type and a reference to a String (or Bitmap).
-
 ## Text
 
-Text is an abstraction on top of strings and encodings that place them into a tree structure. These are sometimes called *ropes*. When ever literal double-quote notation is used in March a Text instance is created.
+Text is an abstraction on top of strings that place them into a tree structure. These are sometimes called *ropes*. When ever literal double-quote notation is used in March a `text` instance is created.
 
     "Hello World"
 
-Text, unlike char vectors also have an encoding. So it is possible to work a different encoding from the primary encoding.
+Text, unlike strings also have an encoding. So it is possible to work a different encoding from the primary encoding.
 
 
 TODO: How to handle text styles? A style mask? Or one style set per text node?
 
 
-# Collection Types
+# Collections
 
 There are far too many collection types in existence and far too many nuances in their implementations to provided anything approaching a comprehensive selection of collection types. So March does the next best thing. March's primary library provides a very small set of general purpose data structures that are well suited to the vast majority of use cases, while secondary and third-party libraries provide special purpose data structures when specific performance characteristics are paramount.
 
@@ -612,6 +607,9 @@ Because March supports this flexible notation for the construction of trees. It 
 
 
 
+## Bitmap
+
+A bitmap is a raw window to memory. In some ways it can be thought of as an array of bits, or an array of bytes, but it is more flexible then this in that it can handle any segment size very easily.
 
 
 
