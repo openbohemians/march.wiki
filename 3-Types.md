@@ -134,23 +134,3 @@ When efficiency is of up-most importance, whether for speed or memory footprint,
 All data types can be initialized using the types associated `name(` compile-mode word.
 
     matrix( 1 2 3 )
-
-## Custom Data Types
-
-### Structs
-
-    (name: string age: int+) struct
-
-    ( str int ) ( 'name 'age ) struct
-
-    ( "Tom" 50 ) assign
-
-### Records
-
-
-
-
-
-
-
-
