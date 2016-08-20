@@ -36,40 +36,6 @@ A name is an alphanumeric string of characters which has been assigned a number 
 
 **TODO: Do we really need labels?** Derived types might be enough. For instance in the example above, instead using a label `:height` which must accounted for as the type signature of jump, e.g.`: jump (int :height -- ) ... ;` the api could instead define a type called `height`, e.g. `: height (int) ;`, define the word as `: jump (height --) ... ;` and then call `10 height jump`.
 
-# Text
-
-*Ode to simpler days when ASCII reigned supreme.*
-
-## Character
-
-A character is a single code-point of an encoding. For example, UTF-8 is a variable-width encoding that can represent every character in the Unicode character set, whose first 7-bit code-points correspond to traditional ASCII. 
-
-March support for characters is bit of trick, as it doesn't really have a character type independent of the string type. Rather a character is simply a pointer into a string with one code point. In effect, a `char` is the same as:
-
-    'A' 1 @
-
-## Strings
-
-March strings come in different subtypes based on encodings. By default the literal notations encoding is Unicode's UTF-8, thus the type is `string.utf8`.
-
-    'HELLO WORD'
-
-However, for March the string is almost entirely handled beyond the purview of the programmer. Instead a `text` type is used.
-
-Strings are not generally used, unless speed is of paramount importance.
-
-
-## Text
-
-Text is an abstraction on top of strings that place them into a tree structure. These are sometimes called *ropes*. When ever literal double-quote notation is used in March a `text` instance is created.
-
-    "Hello World"
-
-Text, unlike strings also have an encoding. So it is possible to work a different encoding from the primary encoding.
-
-
-TODO: How to handle text styles? A style mask? Or one style set per text node?
-
 
 # Collections
 
