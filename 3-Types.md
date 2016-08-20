@@ -154,34 +154,3 @@ All data types can be initialized using the types associated `name(` compile-mod
 
 
 
-
-
-
-
-# CODE EXAMPLES
-
-    fib 0 : 0
-    fib 1 : 1
-    fib int :
-      copy 1 - swap 2 - +
-
-That last part is a throw back to old school Forth and is a little bit hard to read, so lets see if we can make it easier. Instead of copy and swap we can refer to the stack as it was when we entered the function using $i where n is the index on the stack from 1 to n.
-
-    1 -  $1 2 -  +
-
-Or we could be even more explicit and set the top of stack to a variable.
-
-    ( n ) !
-    1 -  n 2 -  +
-
-
-One of the great benefits of types is that words can be polymorphic/overloaded, so in general many fewer words are needed. For example:
-
-    "1" "2" +
-    => "12"
-
-    1 2 +
-    3
-
-
-
