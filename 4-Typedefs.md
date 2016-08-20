@@ -130,6 +130,26 @@ There are equivalent to Haskel's guards. **(And maybe we should do it that was i
 
 
 
+## Custom Data Types
+
+### Structs
+
+    (name: string age: int+) struct
+
+    ( str int ) ( 'name 'age ) struct
+
+    ( "Tom" 50 ) assign
+
+### Records
+
+
+
+
+
+
+
+
+
 
 ## Interfaces / Protocols  **(which name?)**
 
