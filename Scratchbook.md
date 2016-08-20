@@ -33,3 +33,35 @@ Now there's no problem for the compiler and we basically still get the behavior 
 Also, keep in mind this is not an either or choice. We could support both flow typing and the ability to clarify the interface (which is actually just part of the language as is). I am leaning toward this "all-in" option, but we might not implement the dynamic typing feature initially.
 
 
+
+
+
+
+# CODE EXAMPLES
+
+    0 fib : 0
+    1 fib : 1
+    n fib :
+      dup 1 - swap 2 - fib swap fib +
+
+That last part is a throw back to old school Forth and is a hard to read, so lets see if we can make it easier. Instead of copying and swapping we can refer to the stack as it was when we entered the function using `$i` where `i` is the index of the item on the stack starting from 1, top to bottom.
+
+    1 - $1 2 - fib swap fib +
+
+Or we could be even more explicit and give names to specific points in the stack.
+
+    n1: 1 -
+    n2: $1 2 -
+    n1 fib n2 fib +
+
+
+One of the great benefits of types is that words can be polymorphic/overloaded, so in general many fewer words are needed. For example:
+
+    "1" "2" +
+    => "12"
+
+    1 2 +
+    3
+
+
+
