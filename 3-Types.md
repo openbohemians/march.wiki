@@ -43,9 +43,6 @@ A name is an alphanumeric string of characters which has been assigned a number 
 Composite types are very similar to collections in that they contain instances of other types and partake of many the same type classes. But they are unlike collections they are *value types* rather then *reference types*.
 
 
-## Functional Types
-
-
 ### Domain Language
 
 **DEPRECATED: a domain language for type creation is an interesting idea, but I think it might be too complex for what we really need. Instead we are considering a automatic system, where March determines concrete types merely by usage.**
