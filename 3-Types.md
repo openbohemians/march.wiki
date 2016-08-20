@@ -45,18 +45,6 @@ Composite types are very similar to collections in that they contain instances o
 
 ## Functional Types
 
-### Sequences
-
-Sequences represent an on going stream of values. They're interfaces are almost exactly the same as lists, but they do not have a specific set of elements, rather the elements are generated. Sequences utilize the `succ` and `pred` functions (short for successor and predecessor, respectively) to determine their iterative values. They are implemented lazily to prevent infinite processing.
-
-### Ranges
-
-Ranges are simply a sub-type of sequences that have defined sentinels. Whereas sequences can go on indefinitely, ranges have bounds which they cannot go beyond.
-
-  0..1 0...10
-
-
-
 
 ### Domain Language
 
