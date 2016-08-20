@@ -55,34 +55,6 @@ Ranges are simply a sub-type of sequences that have defined sentinels. Whereas s
 
   0..1 0...10
 
-### Closures
-
-Closures are ... To create a closure wrap the content in parenthesis.
-
-    ( 2 + )
-
-Whatever is inside the parenthesis is not immediately evaluated. It sits a kind of *stack snapshot* until utilized. For example, a closure can by processed as if it were it's own mini-stack.
-
-    (1 2 +) call  -> 3
-
-For this reasons they can be thought of as *substacks*.
-
-Closures are very useful structures in March as they provide the means to build any collection type and also allow March to work with higher order functions.
-
-    ( collections.list ) use 
-    ( 1 2 3 ) list ( 1 + ) map  -> ( 2 3 4 ) list
-
-In this example we have loaded the linked-list collection type available in the secondary libraries. Then created a linked-list using a stack and the `list` constructor word. We then map over the list applying a closure as a lambda expression `( 1 + )` to each element in the list to create a new list.
-
-### Lambdas
-
-Lambdas are blocks of code. They can be invoked and will run with their own "mini" stack.
-
-    \( 1 2 + ) call
-    => 3
-
-
-
 
 
 
