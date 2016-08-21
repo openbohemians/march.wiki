@@ -18,17 +18,7 @@ If you are like me, you prefer to get a quick overview of everything upfront, an
 
 # Primitive Types
 
-## None
 
-**TODO: Do we need none?**
-
-The `none` type simply represents the concept of *nothing*, *not applicable* or *void*. In boolean comparisons it is treated the same as `false`.
-
-## Boolean
-
-**TODO: One type with two states or just two static types, a la Ruby?**
-
-The `boolean` type is a core type with two states, `true` or `false`. In type signatures it is abbreviated as `bool` or simply `b`.
 
 ## Name (or Label?)
 
