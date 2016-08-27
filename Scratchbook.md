@@ -48,12 +48,22 @@ That last part is a throw back to old school Forth and is a hard to read, so let
 
     1 - $1 2 - fib swap fib +
 
+The problem with there references is that they can change, say if we rewrite our method later we may need to reevaluate all the references to make sure they actually point to the write place.
+
+Another possibility are labels. We can be explicit and give names to specific points in the stack.
+
+    n1: 1 -
+    n2: $1 2 -
+    n1 fib n2 fib +
+
+This could be a little tricky, as we have to determine the rules for labels as the stack is processed, but it should be quite doable. We could even use indirect reference, and then these labels could be jumped to in execution. Then again, does *goto* make any sense in a stack based language?
+
 What about array processing? See APL, J and APROL languages for the basic ideas. There are a few options here. We could make all arguments be a sub-stack. In other words everything is always in an implicit sub-stack --at least I think that can work. It would mean that `( (1) (2) (3) )` is equivalent to `( 1 2 3 )`. In that case the above could be as intuitive as:
 
     (n) fib:
       rep (1 2) (-) each (fib) map sum
 
-Where `rep` replicates the sub-stack contents, e.g. `(1) rep -> `(1 1)`. That's pretty nice, to say the least. But we would really need to examine this thesis. 
+Where `rep` replicates the sub-stack's contents, e.g. `(1) rep -> `(1 1)`. That's pretty nice, to say the least. But we would really need to examine this thesis. Does it really make sense for every value to be in an implicit container?
 
 Another option is to just have a hybrid approach, and we could do everything the same as above except first we need to get the number on the top of the stack into a container.
 
@@ -66,32 +76,35 @@ Here we dup the number first and then enclose the top two items into a container
     n fib:
       ( _ dup ) ...
 
-On the other hand, something about containers has continued to nag at me because they don't readily flow with the notion of manipulating the data stack. Would it make more sense to add *breaks* to stack that act as sub-stack divisions? So for example, instead of:
-
-    ( 1 2 ) ( 3 4 ) *
-
-We would write:
-
-    | 1 2 | 3 4 | *   
-
-The only problem here is we would still need sub-stacks to work as lambdas to prevent operators from being immediately evaluated, e.g. `| 1 2 3 | - | map` wouldn't work because `-` would evaluate before `map` is processed. So we would have to do this.
+We could also make the end of the stack implicitly close all open containers. 
 
     n fib:
-      dup | 1 2 (-) each (fib) map sum
+      dup ) ...
+
+On the other hand, something about containers has continued to nag at me because they don't readily flow with the notion of manipulating a stack. Would it make more sense is if the brackets were *actual* symbols placed on the stack?
+If so, we could manipulate the placement of brackets using standard stack manipulation. 
+
+    [ 1 2 3 ] 4 swap  --> [ 1 2 3 4 ]
+
+In addition, monoids (what a stupid fucking name) could be defined based on these symbols, via pattern matching. 
+
+The only problem here is we would still need sub-stacks to work as lambdas to prevent operators from being immediately evaluated, e.g. `[ 1 2 3 ] - map` wouldn't work because `-` would evaluate before `map`. So we would have to do this.
+
+    n fib:
+      dup ] 1 2 (-) each (fib) map sum
 
 Technically we could make `map` work like `:` and the lambda comes *after* the word. But if we did that we would have to do it for anything that takes such a lambda as an argument.
 
-    dup | 1 2 each - ; map fib ; sum
+    dup ] [ 1 2 ] each - ; map fib ; sum
 
-This is pretty cool, in the sense of how well it seems to fit the traditional stack, but it has a couple of problems. For one, it's going to a bit awkward for words that require more than one lambda. We might need another type of break to handle it, or not allow such words at all. Though rare that seems extreme. The bigger problem though is nested constructs. They get pretty hard to read.
+This is pretty cool, in the sense of how well it seems to fit the traditional stack, but it has a couple of problems. For one, it's going to a bit awkward for words that require more than one lambda. We might need another type of break to handle it, or not allow such words at all. Though rare, that seems extreme. The bigger problem though is nested constructs. They get pretty hard to read.
 
-    1 2 3 map 1 2 3 map 1 + ; sum + ; sum
+    [ 1 2 3 ] map [ 1 2 3 ] map 1 + ; sum + ; sum
 
-Yeah, I'd loose my mind trying understand stuff like this. Parenthesis really help readability.
-However this notation does allow for indention, which would relieve some of the readability issue.
+Yeah, I'd loose my mind trying understand stuff like this. However this notation does allow for easy indention, which would relieve some of the readability issue.
 
-    1 2 3 map 
-      1 2 3 map
+    [ 1 2 3 ] map 
+      [ 1 2 3 ] map
         1 + ;
       sum
       + ;
@@ -102,12 +115,8 @@ Another downside is that it limits our ability to treat lambdas as any other obj
     lambda + 1 ;
 
 
+ 
 
-Getting back to the original question, we could be even more explicit and give names to specific points in the stack.
-
-    n1: 1 -
-    n2: $1 2 -
-    n1 fib n2 fib +
 
 
 # Polymorphism
