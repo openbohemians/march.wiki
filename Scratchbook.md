@@ -37,7 +37,7 @@ Also, keep in mind this is not an either or choice. We could support both flow t
 
 
 
-# CODE EXAMPLES
+# Stack Gymnastics 
 
     0 fib : 0
     1 fib : 1
@@ -86,18 +86,28 @@ If so, we could manipulate the placement of brackets using standard stack manipu
 
     [ 1 2 3 ] 4 swap  --> [ 1 2 3 4 ]
 
-In addition, monoids (what a stupid fucking name) could be defined based on these symbols, via pattern matching. 
+In addition, monoids (what a stupid fucking name) could be defined based on these symbols, via pattern matching. The definition of map itself would look something like:
 
-The only problem here is we would still need sub-stacks to work as lambdas to prevent operators from being immediately evaluated, e.g. `[ 1 2 3 ] - map` wouldn't work because `-` would evaluate before `map`. So we would have to do this.
+    [ * ] map:
+        ...
+
+or
+
+    map: ( [ * ] -- [ * ] )
+        ...
+
+**UPDATE: I realize this isn't a good idea. We have other data types that will need map too, like a linked-list. We can't just depend on symbol manipulation of the stack to handle arrays. It would makes sense for a Turing machine, and maybe it would have been a great idea for Forth itself (with some adjustments).**
+
+Another problem here is we would still need sub-stacks to work as lambdas to prevent operators from being immediately evaluated, e.g. `[ 1 2 3 ] - map` wouldn't work because `-` would evaluate before `map`. So we would still have to do this:
 
     n fib:
       dup ] 1 2 (-) each (fib) map sum
 
-Technically we could make `map` work like `:` and the lambda comes *after* the word. But if we did that we would have to do it for anything that takes such a lambda as an argument.
+We could make `map` work like `:` and the lambda comes *after* the word and closed by a `;`. But if we did that we would have to do it for anything that takes such a lambda as an argument.
 
     dup ] [ 1 2 ] each - ; map fib ; sum
 
-This is pretty cool, in the sense of how well it seems to fit the traditional stack, but it has a couple of problems. For one, it's going to a bit awkward for words that require more than one lambda. We might need another type of break to handle it, or not allow such words at all. Though rare, that seems extreme. The bigger problem though is nested constructs. They get pretty hard to read.
+This is pretty cool in the sense of how well it seems to fit the traditional stack, but it has a couple of problems. For one, it's going to a bit awkward for words that require more than one lambda. We might need another type of break to handle it, or not allow such words at all. Though rare, that seems extreme. The bigger problem though is nested constructs. They get pretty hard to read.
 
     [ 1 2 3 ] map [ 1 2 3 ] map 1 + ; sum + ; sum
 
