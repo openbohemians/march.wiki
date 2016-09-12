@@ -37,7 +37,23 @@ Blocks are unevaluated segments of code. It is generally up to the word that acc
 
 ### 2.4 Arrays
 
-#### 2.4.1 Texts
+Arrays are *indexable* and *iterable*.
+
+
+#### 2.4.1 Matrices
+
+Matrices are ...
+
+    [ 1 2 3 ]
+
+#### 2.4.2 Tuples
+
+Tuples are like matrices, expect instead of containing the element objects themselves, the tuple holds only pointers to the elements. This allows them to contain any set of type of object.
+
+  [ a b c ]
+
+
+#### 2.4.1 Strings
 
 Texts, commonly called *strings* in other languages, are encoded chunks of data representing textual letters and other such symbols (just like the text you are presently reading). By default texts are encoded in UTF-8. Texts can be designated in code by encapsulating the letters and symbols in double-quotes.
 
@@ -47,29 +63,22 @@ Not representable code points can be designated via escape sequence, using the b
 
 #### 2.4.2 Blobs
 
-March support binary large objects, aka *blobs* out of the box. These are versitle arrays that can be accessed in any vareity of indexed views. Naturally, on a 64-bit architecture blobs are stored as a collection of 64-bit "bytes". But they can be easily accessed and manipulated in any sized *bit frame*, including one bit at a time.
+March support binary large objects, aka *blobs* out of the box. These are versatile arrays that can be accessed in any variety of indexed views. Naturally, on a 64-bit architecture blobs are stored as a collection of 64-bit. But they can be easily accessed and manipulated in any sized *bit frame*, including one bit at a time.
 
   ( 010011111101 ) blob.binary
   ( 2375 ) blob.octal
   ( 4FC ) blob.hexideciaml
 
-Any blob that does not align with the architiceture word size is padded by zeros to the nearest word. But the size in bits it kept by the object header to ensure the intended size is preserved.
+Any blob that does not align with the architecture word size is padded by zeros to the nearest word. But the size in bits it kept by the object header to ensure the intended size is preserved.
 
-#### 2.4.3 Tuples
-
-Tuples are simply arrays of objects. While tuples have their advantages, such as small memory footprint and fast indexed access times, they are generally horrid at everything else, such as element removal and insertion, so *lists* are much better suited for the majority of use cases. In general tuples should only be used for simple pairs, triplets, etc. or when very specific performce needs require it. Remember, tuples are only useful when manipulation is essentially irrelevant and maximum access performance is absolutely necessary.
-
-  ( a b c ) tuple
-
-(NOTE: We hesitate even to include them in the language, but we suppose it is better to have the option than not.)
 
 ### 2.5 Sequences
 
-Sequences are ordered collections. March supports three types of sequences: finite sequences, functional sequences and finite functional sequences, called *lists, *streams* and *ranges*, respeciviely.
+Sequences are ordered collections. March supports three types of sequences: finite sequences, functional sequences and finite functional sequences, called *lists, *streams* and *ranges*, respectively.
 
 #### 2.5.1 Lists
 
-In March, a *list* is a finite sequence. They work much like lists in other functional programming languages. However, in March lists are implemented as [balanced search trees](http://). This makes them suitable for usecases where other languages would have to resort to arrays or tuples. Arrays are good as random access, but they are horrid at manipulation. The converse is true for linked lists. Binary search tress, on the other hand, are good for both uses. By implementing lists in this way, March allows the programmer to focus on the problem at hand rather than worry about the percise data structure to use.
+In March, a *list* is a finite sequence. They work much like lists in other functional programming languages. However, in March lists are implemented as [balanced search trees](http://). This makes them suitable for use cases where other languages would have to resort to arrays or tuples. Arrays are good as random access, but they are horrid at manipulation. The converse is true for linked lists. Binary search tress, on the other hand, are good for both uses. By implementing lists in this way, March allows the programmer to focus on the problem at hand rather than worry about the percise data structure to use.
 
 Lists can be created from blocks using the `list` word.
 
@@ -85,29 +94,24 @@ Lists ...
 
 Sequences do not have to be defined as a finite set of values. Instead they can be defined functionally, generating the next value from the previous value. These functional sequences are called *streams*. We can build a stream given a value and a function for computing the next value from it.
 
-    1 (-1 *) stream
+    1 ( -1 * ) stream
     => { 1 -1 1 ... }
 
 The can also be defined using the `...` notation.
 
-    { 1 (-1 *) ... }
+    { 1 ( -1 * ) ... }
 
-Simple sequences can be inferred by March using `...` and at least three elements.
-
-    { 6 8 10 ... }
-
-The way this works is very simple. March looks for a common difference between the elements, failing that it looks for a common multiple. If neither can be determined it throws an error.
 
 #### 2.5.3 Ranges
 
 Ranges are like streams in that the elements are determined functionally, but they are like lists in that they are finite in extent by having definite terminating sentinels.
 
-    4 8 (2 +) range
+    4 8 ( 2 + ) range
     => { 4 6 8 }
 
 Or a predicate block can be used instead of a fixed value.
 
-    4 (8 <) (2 +) range
+    4 ( 8 < ) ( 2 + ) range
     => { 4 6 }
 
 Like inferred sequences there is also shorthand for simple ranges.
