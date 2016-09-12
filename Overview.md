@@ -261,43 +261,68 @@ Sometimes different vocabularies can have definitions for the same word, in thos
 
 ## 5 CONTROL FLOW
 
-The basis of all control flow is the lowly *goto* --actually called *jump* in assembly language. The operator simply changes the instruction pointer. A conditional form of jump is used to change the instruction pointer when some register is false. From these all other control flow operations derive.
+The basis of all control flow is the lowly *goto* --actually called *jump* in assembly language. The operator simply changes the instruction pointer. A conditional form of jump is used to change the instruction pointer when some register is false. From these all other control flow operations derive. Goto is considered a bad practice in higher
+level language. It is in fact, why subroutine functions were invented. In March and Forth they the *words*. So March, restricts usage of jumping at the normal level of functional coding. It is possible, of course, to fallback to the systems level and preform such low-level instruction pointer gymnastics, but we won't go in it here. Suffice to say it is possible if necessary.
 
-### 5.1 If Conditions
+Instead, March provides a set of easy to use *control flow* immediate words... 
 
-In March, `if` is just a word definition like any other. If takes two arguments, the first being the predicate and the later the result.
+### 5.1 Conditions
 
-    true  "does this" if  -> "does this"
-    false "does this" if  -> 
+In March, `if` is just a word definition like any other. If takes two arguments, the first being the predicate and the later the sub-stack to evaluate if the predicate is true.
 
-If a block is used for the result if is only evaluated if the predicte is true.
+    true  ( "does this" ) if
+    false ( "doesn't do this" ) if
 
-    false ("doesn't eval this") if
+The result block is only evaluated if the predicate is true. Boolean conditions can also have *else* clauses.
 
-Since if takes a block it can be written in block notation.
+    true-or-false ( "does this" ) ( "otherwise this" ) if
 
-    true if
-      "does this"
-    else
-      "not this"
+This stack-oriented notation works well for conditions with small result code. When the code blocks become larger, code readability can suffer. The obvious remedy is to place the code on multiple lines and indent it.
 
-    false if
-      "not this"
-    else
-      "does this"
+    true-or-false (
+      multiple
+      line of
+      code here
+    ) (
+      and more
+      multiple
+      lines here
+    ) if
+
+But this too is less than ideal for two reasons. First, if the blocks become especially large it is more difficult to recognize a condition, in the order that naturally read code, because the `if` is at the end. Secondly if we have nested if statements, the numerous parenthesis can start to distract from the code. As one of our guiding principle is readability March has an alternative notation.
+
+    true then:
+        do this
+        stuff if
+        it is true
+    else:
+        do this
+        stuff if
+        it is not ;
+
+or?
+
+    true ?:
+        do this
+        stuff if 
+        it is true
+    else:
+        do this
+        stuff if
+        it is not ;
 
 In indented block notation,
 
     true ("yes") ("no") ?.
 
     true ?.
-      "does this" : "not this"
+      "does this" : "not this" ;
 
     true then
-      "does this"
+      "does this" ;
 
     false else
-      "does this"
+      "does this" ;
 
 To perform an if-condition without using `else`, use the `then` word.
 
@@ -353,49 +378,39 @@ The result would leave `"three"` on the stack.
 
 ### 5.3 Iteration
 
-The ability to jump is limited to local control flow --within a definition. So there are none of the downsides of the old-school goto. For example, here is a really simplistic blackjack strategy.
 
-```
-  blackjack: () def.
-    0
-    hit-me: does
-      16 > (stand run) if
+    1 2 [
+      [ 1 + ]
+      [ 2 + ] 
+    ] zip-map
+
+Not polish:
+
+    1 2 zip-map [
+      [ + 1 ]
+      [ + 2 ]
+    ]
+
+    1 2 zip-map 
+      1 + ,
+      2 + ;
+
+Let's start with the simplistic type of iterative control structure, the *do-loop*. The simplicity of the do-loop lies in the fact that the program must manually control the looping using *redo* and *done*. Consider this simple strategy for play blackjack.
+
+    0 do:
       deal +
-      hit-me run
-    stand: does
-      21 > (bust) if
-      call
-    hit-me run
-```
+      16 < then: redo ;
+      21 > then: bust done ;
+      call done ;
 
-Even so, more often than not other iterative constructs are more convenient. For instance the above can be more easily written as:
+Here we see that `done` breaks from the current do-loop and `redo` repeats it from the beginning. The do-loop is the only kind of *procedural* loop structure in March. There are no `for`, `while` or `until` loops. All the others are instead preformed as iterations over sequences.
 
-    0
-    do
-      16 > (done) if
-      deal +
-      redo
-    21 > (bust) if
-    call
-
-Where `done` breaks from the current `do` block and `redo` repeats it.
-
-There is also the `while` loop.
-
-    0
-    (17 <) while
-      deal +
-    21 > (bust) if
-    call
-
-Even more frequently loops occur as iterations over lists and sequences.
-
-    [1 2 3] 0 (+) acc  => 6
-    [1 2 3] (1 +) map  => [2 3 4]
+    [ 1 2 3 ] 0 ( + ) acc    => 6
+    [ 1 2 3 ] ( 1 + ) map    => [ 2 3 4 ]
 
 One of the nicest thing about all March iterators is that index are implicitly provided.
 
-    [a: b: c:] (i) map  => [1 2 3]
+    [ a b c ] ( i ) map   => [ 1 2 3 ]
 
 Notice the little *i* produced the index. As you can see indicies in March start with 1, not 0. What happens if we have nested loops?
 
@@ -404,9 +419,9 @@ Notice the little *i* produced the index. As you can see indicies in March start
             [c1 c2 c3] ea
                 [d1 d2 d3] ea
                     [e1 e2 e3] ea
-                        [i ii iii iv v]
+                        [i ii iii iv v] ; ; ; ; ;
 
-Now if you are brave enough to create a nest of loops five deep like this, well, to be honest, you might want to rethink things a bit. Nonetheless, as you can see March is just using Roman numerals for the indicies and you can keep on nesting til your heart's content.
+Now if you are brave enough to create a nest of loops five deep like this, well, to be honest, you might want to rethink things a bit. Nonetheless, as you can see, March is just using Roman numerals for the indicies and you can keep on nesting to your heart's content.
 
 
 ## 6 REACTIVITY
