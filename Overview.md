@@ -37,23 +37,30 @@ Blocks are unevaluated segments of code. It is generally up to the word that acc
 
 ### 2.4 Arrays
 
-Arrays are *indexable* and *iterable*.
-
+Arrays are *indexable*, which naturally implies they are also *enumerable*.
 
 #### 2.4.1 Matrices
 
-Matrices are ...
+Matrices are allocated chunks of memory that store a collection of ordered values. Every value must be of the same type, consequently and crucially, this means every element is also the same size. Since each element takes up the same amount of memory it is easy to determine the location of any given element by index. In other words, a matrix is quite literally a segment of *random access memory*.
 
     [ 1 2 3 ]
 
+Two-dimensional matrices are also generally called *vectors*.
+
 #### 2.4.2 Tuples
 
-Tuples are like matrices, expect instead of containing the element objects themselves, the tuple holds only pointers to the elements. This allows them to contain any set of type of object.
+Tuples are just like matrices with one important exception. Instead of containing the element values, the tuple holds only pointers to those elements. This means each element of a tuple can be a different type.
 
-  [ a b c ]
+    [ 1 "two" 1.0e ]
+
+This makes tuples more flexible than matrices, but at a cost of an extra layer of indirect reference to other portions of memory.
+
+In the above two examples, you may have noticed that both matrices and tuples use square brackets for their literal notation. In so far as writing code, there is no difference in syntax. March itself will use the appropriate type according to usage.
 
 
 #### 2.4.1 Strings
+
+**NOTE: B/c of UTF-8, String might not be an array type.**
 
 Texts, commonly called *strings* in other languages, are encoded chunks of data representing textual letters and other such symbols (just like the text you are presently reading). By default texts are encoded in UTF-8. Texts can be designated in code by encapsulating the letters and symbols in double-quotes.
 
@@ -63,7 +70,7 @@ Not representable code points can be designated via escape sequence, using the b
 
 #### 2.4.2 Blobs
 
-March support binary large objects, aka *blobs* out of the box. These are versatile arrays that can be accessed in any variety of indexed views. Naturally, on a 64-bit architecture blobs are stored as a collection of 64-bit. But they can be easily accessed and manipulated in any sized *bit frame*, including one bit at a time.
+March supports binary large objects, aka *blobs* out of the box. These are versatile arrays that can be accessed in any variety of indexed views. Naturally, on a 64-bit architecture blobs are stored as a collection of 64-bit. But they can be easily accessed and manipulated in any sized *bit frame*, including one bit at a time.
 
   ( 010011111101 ) blob.binary
   ( 2375 ) blob.octal
@@ -76,12 +83,14 @@ Any blob that does not align with the architecture word size is padded by zeros 
 
 Sequences are ordered collections. March supports three types of sequences: finite sequences, functional sequences and finite functional sequences, called *lists, *streams* and *ranges*, respectively.
 
-#### 2.5.1 Lists
+#### 2.5.1 Linked Lists
 
-In March, a *list* is a finite sequence. They work much like lists in other functional programming languages. However, in March lists are implemented as [balanced search trees](http://). This makes them suitable for use cases where other languages would have to resort to arrays or tuples. Arrays are good as random access, but they are horrid at manipulation. The converse is true for linked lists. Binary search tress, on the other hand, are good for both uses. By implementing lists in this way, March allows the programmer to focus on the problem at hand rather than worry about the percise data structure to use.
+In March, a *list* is a finite sequence. They work much like lists in other functional programming languages. 
+
 
 Lists can be created from blocks using the `list` word.
 
+    ~ 1 <~ 2 <~ 3 <~
     ( 1 2 3 ) list
 
 But more conveniently the literal notation can be written using braces.
@@ -89,6 +98,14 @@ But more conveniently the literal notation can be written using braces.
     { 1 2 3 }
 
 Lists ...
+
+#### 2.5.2 Doubly Linked Lists
+
+
+#### 2.5.3 T*List
+
+However, in March lists are implemented as [balanced search trees](http://). This makes them suitable for use cases where other languages would have to resort to arrays or tuples. Arrays are good as random access, but they are horrid at manipulation. The converse is true for linked lists. Binary search tress, on the other hand, are good for both uses. By implementing lists in this way, March allows the programmer to focus on the problem at hand rather than worry about the precise data structure to use.
+
 
 #### 2.5.2 Streams
 
