@@ -14,9 +14,17 @@ In contrast to concrete types there are also *abstract types*. An abstract type 
 
 If you are like me, you prefer to get a quick overview of everything upfront, and then take in the details afterward. If so check out the [[A5 Cheetsheet]] before continuing.
 
+
+# Elemental Types
+
+The most elemental data type in March is the *cell*. A cell is simply a chunk of memory of some specified size. Cells are relative -- larger cells can contain smaller cells. It is simply a matter to relevant perspective. For instance, an array can be considered a cell, say of 100 bytes, which contains 50 cells of 16 bit integer values.
+
+One the most fundamental types of cells is a *reference cell*, sometimes called a *link cell* or *pointer cell*. Reference cells are 32 bits in size (in most systems) and store a memory pointer. Reference cells allow for the construction of *linked data types*. A *node* cell is a cell that contains one or more reference cells and a value cell.
+
+There are the elemental types that March works with. All other concrete types are built from these.
+
+
 # Primitive Types
-
-
 
 ## Name (or Label?)
 
