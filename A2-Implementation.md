@@ -70,7 +70,7 @@ By utilizing a binary search tree we gain a great deal of performance in the are
 Immutable bi-directional binary tree
 ====================================
 
-**NOTE: This is all very interesting and mostly works. However I made have failed to consider *deletion of nodes*.**
+**NOTE: This is all very interesting and mostly works. However I made have failed to consider *deletion of nodes*. However I think there is probably a way to fix it.**
 
 Ideally a programming language would require but one collection data type. This data structure would have sufficient performance in all respects such that it would work well for the vast majority, if not every use case. Of course these no such perfect collection type. The linear nature of computer memory forces various trade offs. Nonetheless there are data structures that come come fairly close to such lofty heights.
 
