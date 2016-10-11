@@ -70,6 +70,8 @@ By utilizing a binary search tree we gain a great deal of performance in the are
 Immutable bi-directional binary tree
 ====================================
 
+**NOTE: This is all very interesting and mostly works. However I made have failed to consider *deletion of nodes*.**
+
 Ideally a programming language would require but one collection data type. This data structure would have sufficient performance in all respects such that it would work well for the vast majority, if not every use case. Of course these no such perfect collection type. The linear nature of computer memory forces various trade offs. Nonetheless there are data structures that come come fairly close to such lofty heights.
 
 After studying various data structures the binary tree appears to be the most capable with good performance characteristics across the board (less than `O(log n)`). However, to make binary trees even more versatile, I did not think it enough that the nodes are linked in only one direction. When traversing to a node there is no way back unless the procedure makes a point to remember where it has been. So I took the liberty of making the links bi-directional and was satisfied that the structure would serve its purpose.
