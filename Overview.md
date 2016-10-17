@@ -6,6 +6,24 @@ March Forth is a programming language in the heritage of Forth. It is a concaten
 
 Why a stack based language? Stack-based programming is the ... simplicity. By it's very nature is memory managements, scoping, naming, ... all moot.
 
+## 2 THE STACK
+
+March programs, like Forth, revolve around the manipulation of a data stack. Data goes on the stack ... for example if you enter `1 2 +`, we are pushing the integer `1` on to the stack, then pushing the integer `2` and pushing the word `+`. When a word is pushed on to the stack March looks it up in a dictionary. In our case, if it finds a word `+` that takes two integers as input parameters it then executes the word and performs the procedure defined in `+` words definition. We will see the result, as you may have guessed, is `3`.
+
+   1 2 +
+   3
+
+Where the was a `1` and `2` on the stack, now there is only a `3`.
+
+...
+
+In addition to the data stack, March provides us with a *scratch stack*. This is a separate stack that we can use to store values we do not need at the moment, but may need later. We can push a value onto the scratch stack with the `<` word and pull a value from the top of the scratch stack with the `>` word.
+
+    1 2 < 3 + > /
+    2
+
+In this example, the `2` was moved to the scratch pad, so the stack was just `1 3` after the `<` was processed. Then `+` added the `1` and `3` to give us `4`. The `>` word brought the `2` back from the scratch stack, and we divided `4` by `2`.
+
 
 ## 2 TYPES
 
