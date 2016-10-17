@@ -10,12 +10,90 @@ Why a stack based language? Stack-based programming is the ... simplicity. By it
 
 March programs, like Forth, revolve around the manipulation of a data stack. Data goes on the stack ... for example if you enter `1 2 +`, we are pushing the integer `1` on to the stack, then pushing the integer `2` and pushing the word `+`. When a word is pushed on to the stack March looks it up in a dictionary. In our case, if it finds a word `+` that takes two integers as input parameters it then executes the word and performs the procedure defined in `+` words definition. We will see the result, as you may have guessed, is `3`.
 
-   1 2 +
-   3
+    1 2 +
+    3
 
-Where the was a `1` and `2` on the stack, now there is only a `3`.
+Where there was once a `1` and `2` on the stack, now there is only a `3`.
 
 ...
+
+
+Common to all concatenative programming languages are stack manipulation operations. 
+
+The most common of these are `swap`, `over`, `dup` and `drop` (also known as `pop`).
+
+    1 2 3 swap    -> 1 3 2
+    1 2 3 over    -> 3 2 1
+
+Also common in Forth are the ternary operations `rot` and `-rot`.
+
+    1 2 3 rot+    -> 3 1 2
+    1 2 3 rot-    -> 2 3 1
+
+Idea 
+
+    1 2 3 <>   -> 1 3 2    swap
+    1 2 3 >>   -> 3 1 2    rot
+    1 2 3 <<   -> 2 3 1    -rot
+    1 2 3 <>>  -> 3 2 1    over   
+    1 2 3 <<>  -> 2 1 3
+
+Another idea `~`/`under` adverb to work below top item
+
+    1 2 3 under swap    -> 2 1 3
+    1 2 3 4 under over  -> 3 2 1 4
+
+Actually all we need in `under` and `swap`,
+
+    3 2 1 swap                  -> 3 1 2
+    3 2 1 under swap            -> 2 3 1
+    3 2 1 swap under swap       -> 1 3 2
+    3 2 1 under swap swap       -> 2 1 3
+    3 2 1 swap under swap swap  -> 1 2 3
+
+So if me make `_` mean `under` and `~` mean swap,
+
+    3 2 1 ~
+    3 2 1 _~
+    3 2 1 ~_~
+    3 2 1 _~~
+    3 2 1 ~_~~
+
+Ideally we could use Unicode,
+
+    3 2 1 ~
+    3 2 1 ≃
+    3 2 1 ~≃
+    3 2 1 ≃~
+    3 2 1 ~≃~
+
+We can go further
+
+    4 3 2 1 ≌ 3 4 2 1
+
+Another operation is `dip` which takes a block and applies it to the stack just below the top item.
+
+    1 2 3 ( swap ) dip    -> 2 1 3
+
+These are traditional manipulations, but March has a special stack manipulation construct that makes it particularly easy to manipulate the stack order in any way required.
+
+    1 2 3 ..   ; same as `swap`
+    1 2 3 ...  ; same as `rot`
+    1 2 3 .-.  ; same as `over`
+    1 2 3 ..-  ; same as `( swap ) dip`
+
+TODO: It's cool, but I wonder if we really need this.
+
+In addition to moving data around on the stack, we can also copy and remove items.
+
+    1 2 3 dup     -> 1 2 3 3
+    1 2 3 drop    -> 1 2
+
+
+TODO: Is there a way to treat a list like a stack?
+
+    { 1 2 3 } enter swap leave
+
 
 In addition to the data stack, March provides us with a *scratch stack*. This is a separate stack that we can use to store values we do not need at the moment, but may need later. We can push a value onto the scratch stack with the `<` word and pull a value from the top of the scratch stack with the `>` word.
 
@@ -23,38 +101,6 @@ In addition to the data stack, March provides us with a *scratch stack*. This is
     2
 
 In this example, the `2` was moved to the scratch pad, so the stack was just `1 3` after the `<` was processed. Then `+` added the `1` and `3` to give us `4`. The `>` word brought the `2` back from the scratch stack, and we divided `4` by `2`.
-
-
-Common to all concatentive programming languages are stack manipulation operations. 
-
-The most common of these are `swap`, `over`, `dup` and `drop` (also known as `pop`).
-
-    1 2 3 swap    -> 1 3 2
-    1 2 3 over    -> 3 2 1
-    1 2 3 dup     -> 1 2 3 3
-    1 2 3 drop    -> 1 2
-
-And the common trinary operations `rot` and `unrot`.
-
-    1 2 3 rot     -> 3 1 2
-    1 2 3 unrot   -> 2 3 1
-
-Another operation is `dip` which takes a block an applies to the stack just below the top item.
-
-    1 2 3 (swap) dip    -> 2 1 3
-
-These are traditional manipulations, but March has a special stack manipulation construct that makes it particularly easy to manipulate the stack order in any way required.
-
-    1 2 3 ..   ; same as `swap`
-    1 2 3 ...  ; same as `rot`
-    1 2 3 .-.  ; same as `over`
-    1 2 3 ..-  ; same as `(swap) dip`
-
-TODO: It's cool, but I wonder if we really need this.
-
-TODO: Is there a way to treat a list like a stack?
-
-    { 1 2 3 } enter swap leave
 
 
 
