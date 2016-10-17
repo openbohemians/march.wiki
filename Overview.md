@@ -25,7 +25,40 @@ In addition to the data stack, March provides us with a *scratch stack*. This is
 In this example, the `2` was moved to the scratch pad, so the stack was just `1 3` after the `<` was processed. Then `+` added the `1` and `3` to give us `4`. The `>` word brought the `2` back from the scratch stack, and we divided `4` by `2`.
 
 
-## 2 TYPES
+Common to all concatentive programming languages are stack manipulation operations. 
+
+The most common of these are `swap`, `over`, `dup` and `drop` (also known as `pop`).
+
+    1 2 3 swap    -> 1 3 2
+    1 2 3 over    -> 3 2 1
+    1 2 3 dup     -> 1 2 3 3
+    1 2 3 drop    -> 1 2
+
+And the common trinary operations `rot` and `unrot`.
+
+    1 2 3 rot     -> 3 1 2
+    1 2 3 unrot   -> 2 3 1
+
+Another operation is `dip` which takes a block an applies to the stack just below the top item.
+
+    1 2 3 (swap) dip    -> 2 1 3
+
+These are traditional manipulations, but March has a special stack manipulation construct that makes it particularly easy to manipulate the stack order in any way required.
+
+    1 2 3 ..   ; same as `swap`
+    1 2 3 ...  ; same as `rot`
+    1 2 3 .-.  ; same as `over`
+    1 2 3 ..-  ; same as `(swap) dip`
+
+TODO: It's cool, but I wonder if we really need this.
+
+TODO: Is there a way to treat a list like a stack?
+
+    { 1 2 3 } enter swap leave
+
+
+
+## 3 TYPES
 
 Unlike Forth, March is a strongly typed language. There a number of built-in types and new types can be defined in the language in much the same way words are defined (see Word Definitions below).
 
@@ -223,9 +256,16 @@ Record type definitions create constructor words.
 All records have a small set of words for accessing and manipulating.
 
 
-### 2.9 Functions
+### 2.9 Words
 
-**TODO**
+Most language use the term *function*, taken from mathematic nomenclature. March and Forth use the term *word*.
+
+Unlike Forth, March words require a stack effect.
+
+    : total ( ( ... Int Name ) )
+      price * swap total + ;
+ 
+    > ( 4 soup 3 taco ) total
 
 Functions can be handled as fist-class objects. 
 
@@ -235,38 +275,6 @@ Partials can be defined through a special substitution notation.
 
 
 ## 3 STACK MANIPULATION
-
-Common to all concatentive programming languages are stack manipulation operations. 
-
-The most common of these are `swap`, `over`, `dup` and `drop` (also known as `pop`).
-
-    1 2 3 swap    -> 1 3 2
-    1 2 3 over    -> 3 2 1
-    1 2 3 dup     -> 1 2 3 3
-    1 2 3 drop    -> 1 2
-
-And the common trinary operations `rot` and `unrot`.
-
-    1 2 3 rot     -> 3 1 2
-    1 2 3 unrot   -> 2 3 1
-
-Another operation is `dip` which takes a block an applies to the stack just below the top item.
-
-    1 2 3 (swap) dip    -> 2 1 3
-
-These are traditional manipulations, but March has a special stack manipulation construct that makes it particularly easy to manipulate the stack order in any way required.
-
-    1 2 3 ..   ; same as `swap`
-    1 2 3 ...  ; same as `rot`
-    1 2 3 .-.  ; same as `over`
-    1 2 3 ..-  ; same as `(swap) dip`
-
-TODO: It's cool, but I wonder if we really need this.
-
-TODO: Is there a way to treat a list like a stack?
-
-    { 1 2 3 } enter swap leave
-
 
 ## 4 WORDS
 
