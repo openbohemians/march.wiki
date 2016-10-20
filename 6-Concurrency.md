@@ -1,51 +1,23 @@
-So I have talked about Immutability and Concurrency, and how they can be treated effectively. Now were going to (mostly) throw that all out the window. Why? As it turns our Forth, our language's heritage, is even more amazing than all that. And handled correctly we don not have to do any of those fancy concepts.
+Now we come to another rather remarkable feature of March dubbed *Natural Concurrency*. We call this model of concurrency *natural* because it is inherent in all code. We need do nothing special for it to take place.
 
-Lets consider the bread and butter of any Forth program, the data stack. And let's perform a simple operation.
+An application can always use other concurrency models when it suites the application, such the Actor Model for distributed concurrency. But natural concurrency still occurs at the fine-grain level, Independent of any higher-level design.
 
-```forth
-    1 2 + .
-    => 3
-```
+How this works... when a word takes data off the stack, it knows how many return values it will produce, it even knows what types they will be. So it puts futures/promises pf the stack as stand-ins for those future values. Then the next word, if it doesn't can start processing right away. If it doesn't need any data from previous words then there are no issues. If it does, then it simply has to wait at the point in its execution where the promise occurs. Sometimes, even when a word comes upon a promise it might not have to wait if the value of the promise is unimportant. For example the swap word doesn't need the value. It can swap the promise just like any other reference type.
 
-That will of course remove `1` and `2` from the stack, perform the addition operation and return the result back to the state leaving us `3 .` The `.` is print in Forth, so it will remove the 3 and print it to stdout. 
+So there we have our concurreny procedure, though we still need to work out how promises are fulfilled. We still need to deal with the shared memory issue however. We could use the nogo model as describe above, but I think there is a better more natural way. Of which I have two possible ideas.
 
-Now lets say we want to run the same operation, but spawn it off to a separate process. Forth doesn't have a notation for this, so let's invent one.
+The first is the compile time ownership models, like Rust. When we don't correct share data in such a way that will be thread-safe, the compiler will raise an error. We can either adjust our code to handle data with proper message passing or we can simple add a syncroniztion token onm the stack in the appropriate place. For example,
 
-```forth
-  ( 1 2 + . ) go
-  => 3
-```
+    : foo A 10 !
+    : bar A @
+    : main foo bar ;
 
-We'll use the word `go` instead of more traditional `spawn` because it is more concise and takes after the Go language, which is pretty cool after all ;). Ok, so what happens this time? Same thing. The only difference is that the code executed in a separate (light-weight) process. Now lets add some more code.
+This will raise a compiler error because both are trying to use a shared data resource. To fix, we can just specify that foo mush finish before bar can carry on using , (or its alias sync).
 
-```forth
-  ( 1 2 + . ) go 1 .
-  => 1
-  => 3
-```
+    : main foo , bar ;
 
-All we did is tell it to print a `1` to stdout. But look what happened. The program printed a `1` before it printed a `3`. This is because the program simply keeps going after it spawns the go-routine, and it just so happened that it was able to complete the printing of the `1` before the spawned routine could print it's result, clearly because it first had to add a couple of number together.
+So here we have a system that is a hybrid of Dataflow, using futures/promises, and Ownership.
 
-But what happens if the code following the go-routine needs its result? For example:
+The other idea is similar but instead of handling the ownership at compile time and adjusting synchronization ourselves, the system takes care of it automatically. The compiler will track access to shared memory and when it sees a potential race condition it will insert the sync automatically.
 
-```forth
-  ( 1 2 + . ) go 1 + .
-  => 4
-```
-
-Notice we got our result of `4`, despite the fact that we know from the previous example that the main code was ready to do its addition before the goroutine itself had finished. The answer is that the `go` call acts a like much like a CSP channel. It halts the main line of execution and waits the return of the goroutine.
-
-And that is the secret of Forth-style concurrency. It is easy as snap to spawn off a gaggle of process.
-
-```forth
-  [ ( 1 2 + ) ( 3 4 + ) ( 5 6 + ) ] ( go ) map sum
-  => 21
-```
-
-Black Jack! Alright, so let's take a step back and notice something about our code. There is no shared state. Thanks in Forth, and in our derivative of it, there really isn't a whole lot of shared state, but that doesn't mean there will never be any, and to that end we will have our `queue` word, although we are going to call it something a little more instructive, `nogo`.
-
-    ... TODO: Explain how `nogo` works under the hood ...
-
-Now let's talk about immutability. A natural benefit of Forth's nature is that we actually don't need immutability in the same way that other functional languages do, and for the very reason that was stated above. Very little is actually shared. Instead, when the programmer needs the equivalent of immutability he or she simply handles it manually with `copy`. (This is called `DUP` in old school Forth.) Copy will use the version tree trick we learned about before to save memory resource, but copying need not happen automatically as it does in other functional languages. This is because Forth removes objects from the stack before working on them, then puts them back if need be. It doesn't matter if they are actually the same object or not. From the point of view of the next operator down the line it may as well be a new object.
-
-**I THINK MAYBE I WAS MISGUIDED IN THIS CONCLUSION**
+What we will do for March, is implement the first idea initially. It sets up all the necessary infrastructure we will need in any case. Then we will work to implement the second idea later. If it proves feasible, great., If not we still have the original approach. 
