@@ -1,75 +1,74 @@
 # Words
 
-The primary units of March's syntax are *words* and *literals*. Taken together they can be thought of as the *atoms* of the language --everything else is constructed out of them. Words are *definitions* constructed from other words and literals which perform calculations and take actions. Words are always written as a sequence of case insensitive characters without whitespace. Literals, on the other hand, are direct representations of some thing. For example, a literal might be a number or a bit of text. Literals are distinguished from words  by special syntax patterns (such as numbers) or enclosed by special brackets when white space is allowed.
+The primary units of March's syntax are *words*. Some of these words are *references* and others are *literals*. These are the *atoms* of the language -- everything else is constructed out of them. Often we use the term "word" to mean just a specific type of reference word, a *definition*. Definitions are constructs of other words which perform calculations and perform actions. In other languages these are called functions or procedures. Another type of reference word is the *variable*. Literals, on the other hand, are direct representations of a thing. For example, a literal might be a number or a string of letters. Literals are distinguished from other words by special syntax patterns.
 
-Mixed alphanumeric-punctuation words are quite common in Forth, e.g. `0=` and `-rot`. Forth needed such difficult words for memory efficiency (it was invented in the 60s) and for its lack of polymorphism. March has no such difficulties so words like these are much less frequent. Words like `0=` have been replaced with more readable words like `zero?`. At this time there are no hard rules about this, and there might never be. It is simply a convention.
+In March, words are always written as a sequence of case insensitive characters without whitespace. Hence it is the whitespace that separates one word from another. There is one exception to this (although technically it is possible to define other exceptions) and these are *text strings*. Text strings are enclosed in pairs of quotes or double-quotes, e.g. `"this and that"`.
+
+Mixed alphanumeric-punctuation words are quite common in Forth, e.g. `0=` and `-rot`. Forth needed such difficult words for memory efficiency (it was invented in the 60s) and for its lack of polymorphism. March has no such difficulties, so words like these are much less frequent. Words like `0>` have been replaced with more readable words like `nat?` (short for "natural"). At this time there are no hard rules about this, and there might never be. It is simply a convention. (And of course at the moment it is very much in flux.)
 
 # Postfix
 
 Like Forth, March uses [postfix notation](http://en.wikipedia.org/wiki/Reverse_Polish_notation), also known as *reverse polish notation*. Postfix notation is very convenient because it simplifies the rules of precedence. Consider the typical mathematical [infix notation](http://en.wikipedia.org/wiki/Infix_notation):
 
-    2 + 5 * 3    -> 30
+    2 + 5 * 3    --> 30
 
-Notice that the multiplication occurs first. This is because, by default, the `*` operator always takes precedence over `+`. If we really wanted to add `2` and `5` first and get `21`, we'd have to add parenthesis to indicate this desired precedence.
+Notice that the multiplication occurs first. This is because, by convention, multiplication takes *precedence* over `+`. If we really wanted to add `2` and `5` first and get `21`, we'd have to add parenthesis to indicate this desired order of operations.
 
-    (2 + 5) * 3  -> 21
+    (2 + 5) * 3  --> 21
 
 With postfix notation this is not necessary. There is one logical way to do it, and only one, and no ancillary punctuation is required.
 
-    2 3 + 5 *    -> 21
+    2 3 + 5 *    --> 21
 
-Of course, this does not seem natural to use. And that is the one unfortunate downside to postfix notation. Let's be completely honest here. Our culture and education has exposed us to infix notation on a daily basis. We simply are not accustomed to it. Thus it feels quite awkward **at first**. Though it takes time to acclimate, doing so will pay dividends many times over.
+After years of primary education drilling infix notation into our heads, this seems very unnatural at first. And that is the most unfortunate downside to postfix notation. Let's be completely honest here. Our culture and education has exposed us to infix notation on a daily basis. We simply are not accustomed to it. Thus it feels quite awkward **at first**. Though it takes time to acclimate, doing so will pay dividends many times over. If you have no experience with RPN, you are just going to have to trust us on this for the moment.
 
-While our language is like Forth in its use of postfix notation, it still differs from Forth on a few significant accounts.
+While March and Forth are congruent in their use of postfix notation, their syntax still differs on a few significant accounts.
 
-# Indention
-
-** TODO: we need to carefully consider how this is going to work, if at all. **
-
-March can be indention sensitive. Some words take a trailing lambda argument (a lambda is an anonymous definition), this argument can be satisfied with indented code.
-
-    ( 1 2 3 ) map
-        2 +
-
-Is the same as writing:
-
-    ( 1 2 3 ) ( 2 + ) map
-
-Hmmm... what about using a colon to mean "expect this argument on the next line"?
-
-    ( 1 2 3 ) : map
-       ( 2 + )
-
-Conceptually think of the code running downward adjunct to `map` rather then thinking of it as indented code coming after `map`.
-
-# Spacing
-
-Another distinction between March and Forth are the rules governing the spacing between words. In Forth words are *always* separated by spaces. In March this rule is relaxed for certain constructs. In particular all brackets can buttress their contents as well as other brackets.
+One important distinction between March and Forth are the syntax rules governing the spacing between words. Forth words are *always* separated by spaces. In March this rule is relaxed for certain constructs. In particular all brackets can buttress their contents as well as other brackets.
 
     (1 2 3)    same as  ( 1 2 3 )
     ((1 2 3))  same as  ( ( 1 2 3 ) )
     {[1][2]}   same as  { [ 1 ] [ 2 ] }
 
-The spaces before and after bracket characters, such as `{ }`, `[ ]` and `( )`, are not necessary. And spaces with-in mono-brackets brakets such as `"`, `'` and `\`` are meaningful, so also off limits. This means words made of conjoined brackets cannot be defined. We do this because brackets can be nested, and if words such as `((` could be defined, it could easily be confused with `( (`. Code simply becomes too hard to read if such patterns are allowed. However, some exception may be made (e.g. `"""`) and this doesn't mean other combinations can't be defined. For instance, how about a pair of winky brackets.
+The spaces before and after bracket characters, such as `{ }`, `[ ]` and `( )`, are not necessary. And spaces within mono-brackets brakets such as `"`, `'` and `\`` are meaningful, so also off limits. This means words made of conjoined brackets cannot be defined. We do this because brackets can be nested, and if words such as `((` could be defined, it could easily be confused with `( (`. Code simply becomes too hard to read if such patterns are allowed. However, some exception may be made (e.g. `"""`) and this doesn't mean other combinations can't be defined. For instance, how about a pair of winky brackets.
 
     (; 1 2 3 ;)
 
-Another limitation that makes March more readable than Forth, is that alphanumeric words have some limitations on how they can be combined with pronunciation marks. For instance, `on?` is permissible but `on??` is not. The exact rules for this are still being ironed out. **In the end this might not be a hard rule, just a prescribed common practice.**
+Another limitation that makes March more readable than Forth, is that alphanumeric words have some limitations on how they can be combined with pronunciation marks. For instance, `on?` is permissible but `on??` is not. The exact rules for this are still being ironed out. 
+
+**Note: In the end these might not be a hard rules, just prescribed common practice.**
+
+## Blocks 
+
+Some words take a lambda argument (a lambda is an anonymous definition), this argument can be satisfied with a quotation.
+
+    ( 1 2 3 ) ( 2 + ) map
+
+But to improve readability it can also be satisfied with a trailing block.
+
+    ( 1 2 3 ) do-map
+        2 + 
+    end-map
 
 
-# Literals 
 
-March has a dozen or so built-in core data types. To express values in these types we define *literal* notations. For example, an integer is expressed as a series of digits. That might seem obvious, but writing `5` sure beats writing `|||||` sticks! And really that's the essential point of literals. They provide a convenient way to represent data. All such representations are composed of some recognizable pattern of characters.
+## Literals 
 
-## Numbers
+March has a dozen or so built-in core data types. To express values in these types we define *literal* notations. For example, an integer is expressed as a series of digits. That might seem obvious, but writing `5` sure beats writing `|||||` sticks! And really that's the essential point of literals. They provide a convenient way to represent *data*. All such representations are composed of some recognizable pattern of characters.
 
-Numbers are written mainly as one expect. Integers are simply numerals, `1`, `10`, `1000`. To help read large numbers, digits can be separated by `'` without effecting the meaning.
+### Numbers
 
-Rational numbers are written either a fractions, `1/2`, `10/1000`, etc. or in decimal point notation: `0.1` `0.01`, `0.625`, &c. Repeating can be designated by type the repeating numerals at least twice and appending a `+`, e.g. `0.33+`.
+Numbers are written mainly as one would expect. 
 
-March also understands complex numbers, in the form of `9+9i` where the `9` is any number.
+Integers are simply numerals, `1`, `10`, `1000`. To help read large numbers, digits can be separated by `'` without effecting the meaning. Negative numbers are prefixed with a minus sign, `-5`, and positive numbers can optionally be prefixed with a plus sign, `+5`.
 
-## Text, Strings and Characters
+Rational numbers are written either as fractions, `1/2`, `10/1000`, etc. or in decimal point notation: `0.1` `0.01`, `0.625`, &c. Repeating decimals can be designated by retyping the repeating numerals at least twice and appending an `_` at the end, e.g. `0.33_`.
+
+Floating point number are similar but use an `e+` or `e-` instead of a decimal point, e.g. `1e-5` is equivalent to `0.00001`. Floating point literals can not have a fractional ?head?. `1.5e-5` is not recognize. Instead we have to write `15e-6`. (Perhaps in the future we can change this.) 
+
+March also understands complex numbers, in the form of `9+9i` where `9` is any type of number.
+
+### Text, Strings and Characters
 
 Text is written between double quotes.
 
@@ -86,7 +85,7 @@ While single characters are the same but with only one code point.
 Strings are not generally used, unless speed is of paramount importance.
 
 
-## Containers
+### Containers
 
 TODO: Should we use curly brackets instead of parenthesis?
 
