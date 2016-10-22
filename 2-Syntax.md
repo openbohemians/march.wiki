@@ -24,33 +24,19 @@ After years of primary education drilling infix notation into our heads, this se
 
 While March and Forth are congruent in their use of postfix notation, their syntax still differs on a few significant accounts.
 
-One important distinction between March and Forth are the syntax rules governing the spacing between words. Forth words are *always* separated by spaces. In March this rule is relaxed for certain constructs. In particular all brackets can buttress their contents as well as other brackets.
+One important distinction between March and Forth are the syntax rules governing the spacing between words. Forth words are *always* separated by spaces. In March this rule is relaxed for *brackets*. In particular all brackets can buttress their contents as well as other brackets.
 
     (1 2 3)    same as  ( 1 2 3 )
     ((1 2 3))  same as  ( ( 1 2 3 ) )
     {[1][2]}   same as  { [ 1 ] [ 2 ] }
 
-The spaces before and after bracket characters, such as `{ }`, `[ ]` and `( )`, are not necessary. And spaces within mono-brackets brakets such as `"`, `'` and `\`` are meaningful, so also off limits. This means words made of conjoined brackets cannot be defined. We do this because brackets can be nested, and if words such as `((` could be defined, it could easily be confused with `( (`. Code simply becomes too hard to read if such patterns are allowed. However, some exception may be made (e.g. `"""`) and this doesn't mean other combinations can't be defined. For instance, how about a pair of winky brackets.
+The spaces within bracket pairs, such as `{ }`, `[ ]` and `( )`, are not necessary. And spaces within mono-brackets brackets such as `"`, `'` and `\`` are meaningful, so also off limits. This means words made of conjoined brackets cannot be defined. We do this because brackets can be nested, and if words such as `((` could be defined, it could easily be confused with `( (`. Code simply becomes too hard to read if such patterns are allowed. However, some exception may be made (e.g. `"""`) and this doesn't mean other combinations can't be defined. For instance, how about a pair of winky brackets.
 
     (; 1 2 3 ;)
 
 Another limitation that makes March more readable than Forth, is that alphanumeric words have some limitations on how they can be combined with pronunciation marks. For instance, `on?` is permissible but `on??` is not. The exact rules for this are still being ironed out. 
 
 **Note: In the end these might not be a hard rules, just prescribed common practice.**
-
-## Blocks 
-
-Some words take a lambda argument (a lambda is an anonymous definition), this argument can be satisfied with a quotation.
-
-    ( 1 2 3 ) ( 2 + ) map
-
-But to improve readability it can also be satisfied with a trailing block.
-
-    ( 1 2 3 ) do-map
-        2 + 
-    end-map
-
-
 
 ## Literals 
 
@@ -89,11 +75,11 @@ Strings are not generally used, unless speed is of paramount importance.
 
 TODO: Should we use curly brackets instead of parenthesis?
 
-Containers can be thought of as little mini-stacks or sub-stacks. Container are created when the contents are wrapped in parenthesis.
+Containers can be thought of as miniature stacks, or substacks. Container are created when the contents are wrapped in parenthesis.
 
     ( 2 + )
 
-Whatever is inside the parenthesis is not immediately evaluated. Instead the container sits in a kind of limbo state until utilized.
+Whatever is inside the parenthesis is not immediately evaluated. Instead the container sits in a kind of limbo state until utilized. IN Forth lingo these are called *quotations*, a term borrowed from Lisp.
 
 A container can by processed as if it were it's own the stack.
 
@@ -111,9 +97,9 @@ Containers are very useful structure in March as they allow March to work with h
 
 Here we have used a container as a *lambda* to map over another container applying the expression `( 1 + )` onto each element.
 
-Containers also provide the means to build other data types.
+Containers also provide the means to construct other sequential data types.
 
-    ( 1 2 3 ) list!
+    ( 1 2 3 ) list make
 
 In this example we have created a linked-list using a container and the `list!` constructor word.
 
@@ -145,7 +131,7 @@ The notation `list(` may seem odd at first, since March uses a polish notation, 
 
 But this is less efficient because it would require the system to first create a tuple and then convert it into a linked-list. It would also happen solely at runtime and never at compile time (although that might not matter much if you are running the program with the interrupter).
 
-Hmmm... it just occurred to me that if we have a "smart" analyzer to determine smart types we may not need these compile mode initializers, since the analyzer can see, e.g. `list!` just at would see `insert`. 
+Hmmm... it just occurred to me that if we have a "smart" analyzer to determine smart types we may not need these compile mode initializers, since the analyzer can see, e.g. `list!` just as it would see `insert`. 
 
 March containers ...
 
@@ -159,5 +145,19 @@ If you are a mathmatician, you may prefer that sets have a literal notation usin
     {*}: (*) uniq! ;
 
     { 1 2 3 4 5 }
+
+
+## Blocks 
+
+Some words take a lambda argument (a lambda is an anonymous definition), this argument can be satisfied with a quotation.
+
+    ( 1 2 3 ) ( 2 + ) map
+
+But to improve readability it can also be satisfied with a trailing block.
+
+    ( 1 2 3 ) do map
+        2 + 
+    end
+
 
 
