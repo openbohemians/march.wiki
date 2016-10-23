@@ -2,32 +2,53 @@
 
 **REJECTED**
 
-It occurred to me today that it would be possible to have a Forth that is not purely postfix. In fact in need not be prefix or infix either. It would simply be based on *stack images*. For example,
+It occurred to me today that it might be possible to have a Forth that is not purely postfix. In fact in need not be prefix or infix either. It would simply be based on *stack images*. For example,
 
     x:int avg y:int :
       x + y / 2 ;
 
     3 avg 5  -> 4
     
-It works simply enough: `3` is first put on the stack, then `avg` and finally `5`. With each addition the interpreter is looking for a *stack match*. When `5` finally makes it on the stack it matches our definition --an integer followed by a literal `avg` followed by another integer, so it preforms the calculation resulting in `4`.
+It works simply enough -- `3` is first put on the stack, then `avg` and finally `5`. With each addition the interpreter is looking for a *stack match*. When `5` finally makes it on the stack it matches our definition of an integer followed by a literal `avg` followed by another integer. So it preforms the calculation resulting in `4`.
 
-It is even possible to handle precedence with this in a very simple way. When the interpreter encounters an open paren `(`, it handles it much the same fashion as calling another definition. It puts the current content of the stack aside, and begins working on the content after the open paren until it gets to a close paren `)`. At which point is retrieves the old stack and starts adding the new *parenthetical stack* to it one token at a time. And so the processing continues as before. That's pretty cool --how basic the process while and still being purely stack based.
+It is even possible to handle precedence with this in a very simple way. When the interpreter encounters an open paren, it actually calls the `(` definition, which puts the current stack aside, and begins working on the stack after the open paren, call it the *parenthetical stack*, until it gets to a close paren `)`. At which point it goes back to the original data stack and adds the results of the paren stack to it, then continues processing. To illustrate consider the break down of `4 * ( 5 + 2 )`.
 
-One downside is that it makes local variables an absolute must, which should be clear from the example. It also make the rules of matching a little more involved. But that's a minor point --postfix has it's own quarks in that regard too, and either way it isn't terribly difficult to figure out.
+    4 * (            put stack "4 *" aside
+    5 + 2            work the paren stack
+    7 )              put paren stack "7" aside
+    4 *                bring back original
+    4 * 7              bring back parenthetical 
+    28               and carry on
 
-Some interesting consequences arise from this. Infix along with either prefix or postfix would most likely come to dominate the language, because heavy method overloading of prefix and postfix would tend to conflict. But it would be largely at the discretion of the developer for a given program. In fact it would even be possible to automatically reverse the orientation of an imported library to suite one's one tastes! But there in lies what is probably the killer issue with this approach. It's too damn flexible and could make reading code too difficult.
+That's pretty cool -- how basic the process is while still being purely stack based. 
 
-    normal-point x:int y:int :
-      x / (x + y) 
-      y / (x + y)
+One downside is that it pretty much makes local variables a must have, which should be clear from the first example. Consider how to take a stack, say of two numbers `2 5`, and then do addition if the only match is `2 + 5`? How do we get the `+` in between the numbers? So local variables become rather essential, although it is technically possible to treat definition words like any other element on the stack -- then we could swap it.
 
-    x:int y:int plot :
-      draw-point (x y normal-point);
+    2 5 + swap
 
-In the end this doesn't work. Consider above where in normal-point. If a word `int int /` is defined it is going to mess up the return value.
+But this begins to make code fairly difficult to read if there is a lot of mixed postfix, infix and prefix notations flying around. Consider another example.
+
+    : x:int op ... ;
+    : x:int op y:int ... ;
+    : x:int op y:int z:int ... ;
+
+    5 4 op swap 3
+
+So is it `5 op`, `5 op 4`, or `5 op 4 3` after the `swap` is done? We'd have to make a rule, either the shortest match wins, or the match last added to the dictionary wins. In any case, it starts to become a rather messy affair.
+
+So as cool and as doable as the idea is, it is perhaps *too flexible* for it's own good. But please correct me if I am wrong.
+
+**ADDENDUM** Someone mentioned to me that it might be possible to use a marker to distinguish between the various interpretations.
+
+    5 4 op swap . 3 .   --> 5 op 4 3 .
+    5 4 op swap . . 3   --> 5 op 4 . 3
+
+So the period here acts as sort of *match* operator. However the first form `5 op . 4 3` doesn't appear to be achievable. We would need some special words to fix this. So it's just getting even messier.
+
+When you get down to brass tax. The only way to really do this is with parenthesis, local variables, and tossing stacks to the curb. Hmm... Pattern matching Lisp anyone?
 
 
-### Stack Pronouns
+## Stack Pronouns
 
 Now we are really going to blow your mind. Have you ever heard of the artificial language Loglan or it's off-spring Lojban? These are predicate based languages, which means, just like computer languages, the verb of a sentence takes a set of arguments in a prescribed order. But they have a clever way to rearrange that order if necessary using pronouns. These pronouns all follow a very simple pattern, a constant followed by vowel, such that the vowel conveys a position. In Loglan they are `da`, `de`, `di`, `do`, `du` and in Lojban, `la`, `le`, `li`, `lo` and `lu`.
 
