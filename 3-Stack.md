@@ -67,34 +67,6 @@ Though probably the more use:
 
     ([x t*] -- t x) $'
 
-### Stack Pronouns
-
-Now we are really going to blow your mind. Have you ever heard of the artificial language Loglan or it's off-spring Lojban? These are predicate based languages, which means, just like computer languages, the verb of a sentence takes a set of arguments in a prescribed order. But they have a clever way to rearrange that order if necessary using pronouns. These pronouns all follow a very simple pattern, a constant followed by vowel, such that the vowel conveys a position. In Loglan they are `da`, `de`, `di`, `do`, `du` and in Lojban, `la`, `le`, `li`, `lo` and `lu`.
-
-Can we utilize that idea in March? For kicks and giggles, lets just take these words at face value. Lets say that these words refer to a place on the stack starting with `la` and `da` at the top of the stack and moving backward. When we use a `l*` word it simply copies the word from the location and puts it on the top. Where as `d*` words will do the same but also drop the object from the location; except for `da` which will just remove it (since it is useless to remove it and put it right back).
-
-| Pronoun | Image              |
-|---------|--------------------|
-| `la`    | (c b a -- c b a a) |
-| `le`    | (c b a -- c b a b) |
-| `li`    | (c b a -- c b a c) |
-| `da`    | (c b a -- c b)     |
-| `de`    | (c b a -- c a b)   |
-| `di`    | (c b a -- b a c)   |
-
-Now we can say awesome things like `la de da`, and have it actually means something technical. I mean how awesome is that! :wink:
-
-Alas, strange terminology aside, there is a problem with this design. Once a word is used the stack changes, subsequently these words no longer correspond to the same objects they would have prior. While logical, it is very difficult for the human mind to keep track of these "shifting sands". This is not how we use pronouns in actual language. Once a pronoun is used in a sentence it sticks to its reference. And there in, I believe, lies the **whole problem with stack manipulation**.
-
-Okay, so we've had our fun. March won't be implementing loglna/lojban pronouns (at least not until people start speaking those languages commonly). But we have learned a valuable lesson, and fear not, there is a silver lining.
-
-* `this` - top of the local stack
-* `that` -  bottom of the local stack
-* `these` -  top to bottom, but excluding the bottom
-* `those` -  top to bottom, but excluding the top
-
-The nice thing about these pronouns, it that even if you clear the local stack, they refer to the original.
-
 ### Local Variables
 
 Now let's really get serious about "pronouns". The idea is actually quite similar to stack transforms, but instead of arranging the local stack, we are binding it to variable names. We do this with the `<=` operator.
