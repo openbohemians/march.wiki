@@ -18,7 +18,7 @@ The first approach is simply a matter of convention. When performing a swap or a
 | `swap`  | `(a b -- b a)`                     |
 | `over`  | `(a b -- a b a)`                   |
 | `tuck`  | `(a b -- b a b)`                   |
-| `dup?`  | `(a -- a ) or ( a --)`             |
+| `dup?`  | `(a -- a) or (a --)`               |
 | `pick`  | `(xn .. x1 x0 n -- xn .. x1 xn)`   |
 | `roll`  | `(xn .. x1 x0 n -- xn-1 .. x1 xi)` |
 
@@ -32,40 +32,7 @@ If you are familiar with Forth you will notice we moved the `-` on `rot` and `?`
 | `shift` | `rot-`         |
 | `under` | `tuck`         |
 
-### Stack Permutations
 
-Stack permutations enumerate the order of a stack. It is easy to work out the permutations, simply order a list of this alphabetically.
-
-|        |                  |
-|--------|------------------|
-| `0 $'` | (a b c -- a b c) |
-| `1 $'` | (a b c -- a c b) |
-| `2 $'` | (a b c -- b a c) |
-| `3 $'` | (a b c -- b c a) |
-| `4 $'` | (a b c -- c a b) |
-| `5 $'` | (a b c -- c b a) |
-
-Stack permutations probably won't help much for readability, unless you've really committed this table to heart, but the `$'` operator has a another trick up it's sleeve.
-
-### Stack Transforms
-
-Stack transforms are another way to handle stack manipulation, using the same `$'` operator. But instead of a number we give it a symbol table.
-
-    (a b c -- c b a) $'
-
-With a stack permutations and transforms, the arrangement of stack can be adjusted once to meet the needs of all the following words with few, if any, additional stack manipulations to follow. Indeed it is good indication, if difficult to achieve, a word is likely too long and needs re-factoring. 
-
-Stack transformations can get rather clever, thanks to *pattern matching*. This allows transformations to take  into account lists.
-
-    ([x t*] -- x) $'
-
-Take the head of a list and dispose of it's tail. Or conversely,
-
-    ([x t*] -- t) $'
-
-Though probably the more use:
-
-    ([x t*] -- t x) $'
 
 ### Local Variables
 
@@ -162,3 +129,22 @@ So what can we do with out tree matching. Well, for starter how about a simple t
       visit c
       traverse r
 
+### Stack Transforms
+
+Stack transforms are another way to handle stack manipulation, using the same `$'` operator. But instead of a number we give it a symbol table.
+
+    (a b c -- c b a) $'
+
+With a stack permutations and transforms, the arrangement of stack can be adjusted once to meet the needs of all the following words with few, if any, additional stack manipulations to follow. Indeed it is good indication, if difficult to achieve, a word is likely too long and needs re-factoring. 
+
+Stack transformations can get rather clever, thanks to *pattern matching*. This allows transformations to take  into account lists.
+
+    ([x t*] -- x) $'
+
+Take the head of a list and dispose of it's tail. Or conversely,
+
+    ([x t*] -- t) $'
+
+Though probably the more use:
+
+    ([x t*] -- t x) $'
