@@ -76,3 +76,18 @@ Okay, so we've had our fun. March won't be implementing loglna/lojban pronouns (
 
 The nice thing about these pronouns, it that even if you clear the local stack, they refer to the original.
 
+
+## Stack Permutations
+
+Stack permutations enumerate the order of a stack. It is easy to work out the permutations, simply order a list of this alphabetically.
+
+|        |                  |
+|--------|------------------|
+| `0 $'` | (a b c -- a b c) |
+| `1 $'` | (a b c -- a c b) |
+| `2 $'` | (a b c -- b a c) |
+| `3 $'` | (a b c -- b c a) |
+| `4 $'` | (a b c -- c a b) |
+| `5 $'` | (a b c -- c b a) |
+
+Stack permutations probably won't help much for readability, unless you've really committed this table to heart, but the `$'` operator has a another trick up it's sleeve.
