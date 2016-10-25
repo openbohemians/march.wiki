@@ -76,6 +76,13 @@ Okay, so we've had our fun. March won't be implementing loglna/lojban pronouns (
 
 The nice thing about these pronouns, it that even if you clear the local stack, they refer to the original.
 
+By the way, if you want to use those lojban pronouns, you can use local variables to get something fairly close.
+
+    (lu lo li le la) <=
+
+but only if you "po'u le logji bangu" :wink:
+
+
 
 ## Stack Permutations
 
