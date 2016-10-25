@@ -91,3 +91,14 @@ Stack permutations enumerate the order of a stack. It is easy to work out the pe
 | `5 $'` | (a b c -- c b a) |
 
 Stack permutations probably won't help much for readability, unless you've really committed this table to heart, but the `$'` operator has a another trick up it's sleeve.
+
+## Hold-and-Release Notation
+
+These are traditional manipulations, but March has a special stack manipulation construct that makes it particularly easy to manipulate the stack order in any way required.
+
+    1 2 3 ..   ; same as `swap`
+    1 2 3 ...  ; same as `rot`
+    1 2 3 .-.  ; same as ``
+    1 2 3 ..-  ; same as `( swap ) dip`
+
+TODO: It's cool, but I wonder if we really need this.
