@@ -90,14 +90,6 @@ Another operation is `dip` which takes a block and applies it to the stack just 
 
     1 2 3 ( swap ) dip    -> 2 1 3
 
-These are traditional manipulations, but March has a special stack manipulation construct that makes it particularly easy to manipulate the stack order in any way required.
-
-    1 2 3 ..   ; same as `swap`
-    1 2 3 ...  ; same as `rot`
-    1 2 3 .-.  ; same as ``
-    1 2 3 ..-  ; same as `( swap ) dip`
-
-TODO: It's cool, but I wonder if we really need this.
 
 In addition to moving data around on the stack, we can also copy and remove items.
 
@@ -117,9 +109,35 @@ In addition to the data stack, March provides us with a *scratch stack*. This is
 
 In this example, the `2` was moved to the scratch pad, so the stack was just `1 3` after the `<` was processed. Then `+` added the `1` and `3` to give us `4`. The `>` word brought the `2` back from the scratch stack, and we divided `4` by `2`.
 
+In March the typical variable is a stack. This is quite different from other languages where variables are essentially synonymous with functions that return state. Or Forth, where a variable is simply a pointer to a cell in memory. March can, of course, do both of things too, but stack variables are much more flexible.
+
+Say we have a named stack variable `A`, and it has no value. In other languages that might mean A is *nil* or *undefined*. In March it simply means A is *empty*. Assignment is therefore simply a matter of pushing
+a value onto/into the variable using `push`.
+
+    A 10 push
+    A 10 |<- 
+    A 10 ⇤ 
+
+Likewise we can access the variable's value using `peek`.
+
+    A peek
+    A |=>
+    A @
+
+We can do the same while also emptying the variable with `pull` (also known a `pop`).
+
+    A pull
+    A |->
+    A ↦
+
+Why are stack variable such a powerful abstraction? Stack variables make it simply to go from scalar valur to vector values. We simply push another value into the variable.
+
+    A 10 ⇤ 20 ⇤ 30 ⇤
+ 
+If you have every programmed in Lisp, this might look somewhat familiar to you. It is essentially the same as `cons`.
 
 
-## 3 TYPES
+## 4 TYPES
 
 Unlike Forth, March is a strongly typed language. There a number of built-in types and new types can be defined in the language in much the same way words are defined (see Word Definitions below).
 
