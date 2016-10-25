@@ -92,13 +92,45 @@ Stack permutations enumerate the order of a stack. It is easy to work out the pe
 
 Stack permutations probably won't help much for readability, unless you've really committed this table to heart, but the `$'` operator has a another trick up it's sleeve.
 
+
 ## Hold-and-Release Notation
 
-These are traditional manipulations, but March has a special stack manipulation construct that makes it particularly easy to manipulate the stack order in any way required.
+One idea for a stack manipulation short-hand. Where `.` means rotate left and `-` hold in position. The number of dots or dashes indicates the number of positions effected. If a value rotates left pass this number it rotates to the beginning.
 
-    1 2 3 ..   ; same as `swap`
-    1 2 3 ...  ; same as `rot`
-    1 2 3 .-.  ; same as ``
-    1 2 3 ..-  ; same as `( swap ) dip`
+    3 2 1 0 ..      --> 3 2 0 1  ( swap )
+    3 2 1 0 ...     --> 3 1 0 2  ( rot )
+    3 2 1 0 .-.     --> 3 0 1 2 
+    3 2 1 0 ..-     --> 3 1 2 0
 
-TODO: It's cool, but I wonder if we really need this.
+This notation is easily extended to as many positions as needed.
+
+    3 2 1 0 ..--    --> 2 3 1 0
+
+Unfortunately, `-rot` equivalent is a bit long.
+
+    3 2 1 0 .-. ..  --> 3 0 2 1
+
+Also, the notation can't be compacted, `.-...` is not the same as `.-. ..`.
+
+
+## Pick Notation
+
+    3 2 1 0 .    --> 3 2 0 1
+    3 2 1 0 :    --> 3 1 0 2
+
+    3 2 1 0 .:   --> 3 0 1 2
+    3 2 1 0 :.   --> 3 1 2 0
+
+    3 2 1 0 .:.  --> 3 0 2 1
+
+Or,
+
+    3 2 1 0 ,    --> 3 2 0 1
+    3 2 1 0 ;    --> 3 1 0 2
+
+    3 2 1 0 ,;   --> 3 0 1 2
+    3 2 1 0 ;,   --> 3 1 2 0
+
+    3 2 1 0 ,;,  --> 3 0 2 1
+
+This notation can be compacted and is very concise. However it is not expendable to deeper positions with out additional symbols.
