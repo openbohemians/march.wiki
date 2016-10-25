@@ -36,6 +36,8 @@ If you are familiar with Forth you will notice we moved the `-` on `rot` and `?`
 
 ### Local Variables
 
+**Haven't decided if you will support local variables yet.**
+
 Now let's really get serious about "pronouns". The idea is actually quite similar to stack transforms, but instead of arranging the local stack, we are binding it to variable names. We do this with the `<=` operator.
 
     : avg (int int -- int)
@@ -44,33 +46,23 @@ Now let's really get serious about "pronouns". The idea is actually quite simila
 
 Local variables are great for handling complex cases, but that add a lot of unncessary weight to simple definitions, and as Chuck Moore would argue, if you are using them it's because your word definition needs to re-factored. But ultimately its best to do whatever works for you.
 
-By the way, if you want to use those lojban pronouns, try
-
-    (lu lo li le la) <=
-
-but only if you "po'u le logji bangu" :wink:
 
 
-
-### Processing multiple point on the stack,
+### Processing multiple points on the stack,
 
     : between-zero-and-one? (int)
-      $ 1 lt?
-      $ 0 gt?
-      and?
+      | 1 lt?
+      | 0 gt?
+      and ;
 
-The $ represents the current local stack. It is as if the the whole local stack is copied there. One can also get a specific point in the local stack by giving a number.
-
-    ;; 1 2 3 -> 1 2 3 1 2 3
-    : foo (int int int)
-      $1 $2 $3
-
-Running concurrently
+The `|` represents the stack as it stand upon entry of the the method. It is *as if* the the whole local stack is copied there. These behave as separate threads of execution (light-weight threads) and run concurrently. When complete the results are joined into a single stack.
 
     : between-zero-and-one? (int)
-      ($ 1 lt?) go
-      ($ 0 gt?) go
-      and?
+      | do 
+          1 lt?
+        done 
+      | 0 gt?
+      and? ;
 
 # Pattern Matching
 
