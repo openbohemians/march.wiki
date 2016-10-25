@@ -15,16 +15,30 @@ March programs, like Forth, revolve around the manipulation of a data stack. Dat
 
 Where there was once a `1` and `2` on the stack, now there is only a `3`.
 
-...
+Common to all concatenative programming languages are stack manipulation operations.
+Of these these three are essential, `swap`, `dup` and `drop`. 
 
+The primitive `swap` simply exchanges positions of the top two items.
 
-Common to all concatenative programming languages are stack manipulation operations. 
+    1 2 swap
+    2 1
 
-The most common of these are `swap`, `over`, `dup` and `drop` (also known as `pop`).
+And `copy` simply duplicate the top item.
 
-    1 2 3 swap    -> 1 3 2
-    1 2 3 over    -> 3 2 1
+    1 2 copy
+    1 2 2
 
+And as you probably guessed, `drop` removes the top item.
+
+    1 2 drop
+    1
+
+Because these operations are so common, March provides short operator symbols for them.
+
+    ~ swap 
+    " copy
+    , drop
+ 
 Also common in Forth are the ternary operations `rot` and `-rot`.
 
     1 2 3 rot+    -> 3 1 2
@@ -32,11 +46,12 @@ Also common in Forth are the ternary operations `rot` and `-rot`.
 
 Idea 
 
+    3 2 1 ><   -> 3 2
     1 2 3 <>   -> 1 3 2    swap
     1 2 3 >>   -> 3 1 2    rot
     1 2 3 <<   -> 2 3 1    -rot
-    1 2 3 <>>  -> 3 2 1    over   
-    1 2 3 <<>  -> 2 1 3
+    1 2 3 <<>  -> 3 2 1 
+    1 2 3 <>>  -> 2 1 3
 
 Another idea `~`/`under` adverb to work below top item
 
@@ -79,7 +94,7 @@ These are traditional manipulations, but March has a special stack manipulation 
 
     1 2 3 ..   ; same as `swap`
     1 2 3 ...  ; same as `rot`
-    1 2 3 .-.  ; same as `over`
+    1 2 3 .-.  ; same as ``
     1 2 3 ..-  ; same as `( swap ) dip`
 
 TODO: It's cool, but I wonder if we really need this.
