@@ -1,29 +1,36 @@
 ## Word Definitions
 
-Basically as follows -- if we are going to do everything strictly postfix, does this mean no compile mode vs. interpret mode? ANSWER: Technically, yes. Because, there has to be a word that switches to compile mode (and an immediate mode word to switch back). So while we can, in essence, dynamically compile code during runtime,
-it won't be quite the same as traditional Forth. Traditional Forth can even build other modes, directly in Forth itself, that would be unapproachable in normal interpret mode.
+March is a typed language, unlike Forth. When defining words in March some things about the word in addition to just its definition. This is the *type signature* of the word. The type signature of a word consists of three parts: the *inputs*, the *thruputs* and the *outputs*.
 
-    avg: [num num] [num] :: [
-      + 2 / 
-    ] ;
+In the future, it would be fantastic if March could infer the type signatures from the definitions. With any luck we will have that, and then coding will be nicely simplified. But until (and if) then we must provide the type signatures manually.
 
-    avg: (num num) -> (num) :: (
-      + 2 / 
-    ) ;
+In Forth new words are defined using the `: name ... ;` syntax. For example the definition of the word `squared`.
+
+    : squared ( n -- n ) dup * ;
+
+Notice the parenthetical `( n n -- n )`. This is akin to a type signature, but for Forth it is simply a comment to help the programmer know what the word takes in input parameters from the stack and output parameters it returns to the stack. In Forth lingo they are called *stack effects*. In March we explicitly specify the effect for the compiler using a `::` clause before the word definition.
+
+    :: int32 -> int32 ;
+    :: int64 -> int64 ;
+    : squared dup * ;
+
+Notice that the name `squared` does appear in the type signature definition.
+
+    type: intop
+      { Int } -> Int ;
+
+    intop: squared
+      dup * ;
+
+...
 
 First a label "avg" then a type signature which is instantiated by `::` and put on the stack. Yea weird, type signatures are first class things. Then the definition which is made by `;` word.
 
-Otherwise there is no reason not to do things just like original forth.
-
-In Forth new words are defined using the `: name ... ;` syntax, e.g.
-
-    : average (n n -- n) + 2 / ;
-
-This is implemented as a simple two-state state machine. When a Forth program is executed it starts out in *interpret* mode. When it comes to a `:` it grabs the next word, in our example `double`, setting up a definition header, and then switches to *compile* mode. In compile mode words aren't executed, instead they are translated into pointers, which point to the code they represent. These pointers added to the definition. The `;` word has a special definition. It is flagged as an immediate mode word. This means it executes even when Forth is in compile mode. So `;` finishes up the housekeeping involved with defining a word.
+This is implemented as a simple two-state state machine. When a Forth program is executed it starts out in *interpret* mode. When it comes to a `:` it grabs the next word, in our example `double`, setting up a definition header, and then switches to *compile* mode. In compile mode words aren't executed, instead they are translated into pointers, which point to the code they represent. These pointers are added to the definition. The `;` word has a special definition. It is flagged as an immediate mode word. This means it executes even when Forth is in compile mode. So `;` finishes up the housekeeping involved with defining the word.
 
 Technically the compilation (i.e. the pointers) are added to wherever a special `HERE` variable points, and one can change `HERE` and use `[` and `]` words to switch between interpret and compile mode. From the vantage of 1960's one can see how this design is really quite clever, because it allows the whole process to be controlled by Forth itself. Which means `:` can be written in Forth, and anyone can customize the compilation system as (dangerously) desired.
 
-But return in present day, the *first-order functions* have taken there proper place high ... Instead of using a special compile state we want to be able to refer to functions, including anonymous functions, which means blocks of code, as things in themselves. So taking this is into account lets look how aForth function would be translated to March.
+But return to present day, the *first-order functions* have taken there proper place high ... Instead of using a special compile state we want to be able to refer to functions, including anonymous functions, which means blocks of code, as things in themselves. So taking this is into account lets look how aForth function would be translated to March.
 
 Here we have simple function that returns the average of two numbers. While Forth uses a compile mode, March can encapsulate code so that will not be executed immediately, but simply held as thing itself. In other language these are called *blocks*. March uses parentheses for this purpose. So in our translation we can expect there to be a block of `(+ 2 /)` to encapsulate the definition.
 
@@ -32,6 +39,11 @@ Also notice the `(n n -- n)` portion of Forth's definition. It describes what th
 And so without further ado, here is the definition in March:
 
     avg: (n n -- n) (+ 2 /) ;
+
+    avg: ( n n -- n ) (
+      + 2 /
+    ) def.
+
 
 Perhaps unsurprisingly there isn't a great deal of difference from the original Forth. The most notable change is the lack of the initial `:`. This is no longer needed, since we no longer have to differentiate between interpretation and compile modes. Another distinction are the braces around the implementation code. These are needed to treat the code as a block. Also notice we still use `--`. This just serves as a marker to tell define where the input arguments end and the output arguments begin. Instead of `--` we can use `->` if we like, which, in this age of functional programming, will probably be the preferred choice.
 
