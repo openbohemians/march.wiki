@@ -141,3 +141,19 @@ One of the great benefits of types is that words can be polymorphic/overloaded, 
 
 
 
+## Stack Register Machine
+
+Say we have eight registers to work with, a program counter and a return counter.
+
+    main()
+      avg( 10e 20e )
+
+    avg( r1 r2 r4:2e )
+     + r1 r2 => r3
+     / r3 r4 => r1
+     = r1
+
+
+
+ 
+
