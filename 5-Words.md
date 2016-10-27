@@ -1,28 +1,59 @@
 ## Word Definitions
 
-March is a typed language, unlike Forth. When defining words in March some things about the word in addition to just its definition. This is the *type signature* of the word. The type signature of a word consists of three parts: the *inputs*, the *thruputs* and the *outputs*.
+March is a [statically typed]() language, unlike Forth which is an [untype]() language. 
 
-In the future, it would be fantastic if March could infer the type signatures from the definitions. With any luck we will have that, and then coding will be nicely simplified. But until (and if) then we must provide the type signatures manually.
+When defining words in March some things about the word in addition to just its definition. This is the *type signature* of the word. The type signature of a word consists of three parts: the *inputs*, the *thruputs* and the *outputs*.
 
 In Forth new words are defined using the `: name ... ;` syntax. For example the definition of the word `squared`.
 
-    : squared ( n -- n ) dup * ;
-
-Notice the parenthetical `( n n -- n )`. This is akin to a type signature, but for Forth it is simply a comment to help the programmer know what the word takes in input parameters from the stack and output parameters it returns to the stack. In Forth lingo they are called *stack effects*. In March we explicitly specify the effect for the compiler using a `::` clause before the word definition.
-
-    :: int32 -> int32 ;
-    :: int64 -> int64 ;
-    : squared dup * ;
-
-Notice that the name `squared` does appear in the type signature definition.
-
-    type: intop
-      { Int } -> Int ;
-
-    intop: squared
+```forth
+    : squared ( n -- n )
       dup * ;
+```
 
-...
+Notice the parenthetical `( n n -- n )`. This is akin to a type signature, but for Forth it is simply a comment to help the programmer know what the word takes in input parameters from the stack and output parameters it returns to the stack. In Forth lingo these are called *stack effects*. In March it is essentially the same.
+
+```
+    squared: (- n squared -> n -)
+      dup * ;
+```
+
+The astute programmer might now be wondering, *if March is a statically typed language, where are the type specifications*? And the answer is, March is smart enough to figure out the type signatures from the code. It is fully deterministic and we do not have to specify any parameter types. 
+
+When a March is compiled (or run directly), it starts out in an *analysis mode*. In this mode it runs through a program simply compiling information about the code. In particular, it collects the full type signature of every word, including the input parameter types, thruput parameter types and output parameter types. It also collects information on which variation of those type signatures are actually used by the program. In this way March will only compile word definitions that are actually used. 
+
+
+However, if we wish to explicitly limit the types a word will accept, we can do so.
+
+```
+    squared:
+      :: int64 -> int64 ;
+      :: int32 -> int32 ;
+      dup *
+    ;
+```
+
+In this example we have informed the March compiler that this word should only work for int64 or int32 and no other types. 
+
+
+```haskell
+    -- Calculate the average of two numbers. --
+    avg: -- n n -> n --
+      + 2 / .
+```
+
+
+
+
+      a <- 10
+
+
+
+
+    avg: intop (
+      + 2 /
+    ) ;
+
 
 First a label "avg" then a type signature which is instantiated by `::` and put on the stack. Yea weird, type signatures are first class things. Then the definition which is made by `;` word.
 
