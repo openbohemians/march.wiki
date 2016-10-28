@@ -1,8 +1,6 @@
 ## Word Definitions
 
-March is a [statically typed]() language, unlike Forth which is an [untype]() language. 
-
-When defining words in March some things about the word in addition to just its definition. This is the *type signature* of the word. The type signature of a word consists of three parts: the *inputs*, the *thruputs* and the *outputs*.
+March is a [statically typed]() language (unlike Forth which is an [untyped]() language). The advantages of static typing include compile time type checking, faster executables.... All significant advantages. But the main reason static typing was chosen for March is that allows [polymorphism]() -- words can vary behavior depending on the types of data handled.
 
 In Forth new words are defined using the `: name ... ;` syntax. For example the definition of the word `squared`.
 
@@ -11,34 +9,45 @@ In Forth new words are defined using the `: name ... ;` syntax. For example the 
       dup * ;
 ```
 
-Notice the parenthetical `( n n -- n )`. This is akin to a type signature, but for Forth it is simply a comment to help the programmer know what the word takes in input parameters from the stack and output parameters it returns to the stack. In Forth lingo these are called *stack effects*. In March it is essentially the same.
+Notice the parenthetical `( n -- n )`. This is akin to a type signature, but for Forth it is simply a comment to help the programmer know what a word expects to be on the stack when called and what it will put on the stack when it is finished. In Forth lingo these are called *stack effects*.
+
+In March the code looks very similar.
 
 ```
-    squared: (- n squared -> n -)
-      dup * ;
+    -- n squared -> n
+    squared:
+       dup * ;
 ```
 
-The astute programmer might now be wondering, *if March is a statically typed language, where are the type specifications*? And the answer is, March is smart enough to figure out the type signatures from the code. It is fully deterministic and we do not have to specify any parameter types. 
+The astute programmer might now be wondering, "if March is a statically typed language, where are the type specifications"? And the answer is, March is smart enough to figure out the type signatures from the code. It is fully deterministic and we do not have to specify any parameter types. 
 
-When a March is compiled (or run directly), it starts out in an *analysis mode*. In this mode it runs through a program simply compiling information about the code. In particular, it collects the full type signature of every word, including the input parameter types, thruput parameter types and output parameter types. It also collects information on which variation of those type signatures are actually used by the program. In this way March will only compile word definitions that are actually used. 
+When a March is compiled (or run directly), it starts first does an *analysis* of definitions. It runs through a program simply compiling information about the code. In particular, it collects the full type signature of every word, including the input parameter types, throughput parameters used and output parameter types. It also collects information on which variation of those type signatures are actually used by the program. In this way March will only compile word definitions that are actually used by the program.
 
+Let's consider how this works for our `squared` definition. First, March will see that squared expects the top of the stack to be dup-able. Since `dup` is something that effects the stack in general, regardless of data types, this has no baring to the type signature, except that there will be two of the same type on the top of the stack at this point. The March looks at the next operation `*`, and collect all the definitions of `*` that fit the current type pattern. As it turns out their are a few possible definitions for `*`. We will simplify things for this explanation by limiting are self to only three of them.
 
-However, if we wish to explicitly limit the types a word will accept, we can do so.
+    int int -> int
+    float float -> float
+    string int -> string
+
+Notice that the last one doesn't actually match the possible stack pattern, because `dup` will make the top two items the same type. So March can eliminate that entry. That leaves two type signatures that fit the bill. As March continues it's analysis it will note which of these definitions is actually used by the program, and only compile those which are.
+
+However, there are times when we might want to save the compiler the trouble, or save ourselves from using signatures we do not intend. So we can explicitly limit the types a word will accept.
 
 ```
     squared:
-      :: int64 -> int64 ;
-      :: int32 -> int32 ;
+      :: int -> int .
       dup *
     ;
 ```
 
-In this example we have informed the March compiler that this word should only work for int64 or int32 and no other types. 
+In this example we have informed the March compiler that this word should only work for integers and no other types. 
+
+
 
 
 ```haskell
-    -- Calculate the average of two numbers. --
-    avg: -- n n -> n --
+ -- Calculate the average of two numbers.
+    avg: -- n n -> n
       + 2 / .
 ```
 
@@ -97,6 +106,7 @@ This is how we typically write word definitions in March programs.
 
 A none about defining words. Since March is multi-dispatch the most significant argument should always be the last put on the stack. This argument is often referred to as the *subject* of a call. This helps reduce the possibility of signature clashing.
 
+
 ## Guards
 
 <i>When I was a child I stole a pair of safety guard badges from the principles office. (What I was doing in the principle's office to begin with is whole other story). The badges were silver and shiny and attached to bright orange shoulder bands. All I could imagine was how awesome it would be to wear such a glorious bit of bling. What eight year old child could resist? Of course, when the principle put out an all points bulletin over the intercom an hour or tow later, the friend I had confided my crime in began to panic. ...While taking a wiz wondering what the hell to do, I hit upon the most simplistic of answers. I would leave them right there, in the stall, divulging myself of any relationship with the stolen goods whatsoever. I knew the badges would be found in short order, returned to their proper place, and no one would be the wiser to who actually did the *transferring* from office to bathroom. .. school kids need cross-guards. Turns out programs benefit from guards too.</i>
@@ -143,9 +153,11 @@ Stack image comprehensions differ from other comprehensions in that the swap ope
      : foo (x y -- a b)
        x y + 2 / ;
 
-## Monadic Words
+## Adverbs 
 
-Monadic words do not do anything on their own. They just sit there waiting for some other word to act upon them. When that happens the monadic word is going to determine how that word gets applied, and what side effects might occur around it.
+Adverbs are *monadic*, though not quite in the same sense as Haskell.
+
+Abverbs effect the behavior of other words by determining how another word gets applied, and what side effects might occur around it.
 
 Let's look at the simplest of monadic words. We can call it the *identity monad* since it essentially does nothing at all --it simply takes the word puts it right back on the stack.
 
