@@ -13,7 +13,7 @@ Notice the parenthetical `( n -- n )`. This is akin to a type signature, but for
 
 In March the code looks very similar.
 
-```
+```Haskell
     -- n squared -> n
     squared:
        dup * ;
