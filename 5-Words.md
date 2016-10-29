@@ -34,9 +34,9 @@ Notice that the last one doesn't actually match the possible stack pattern, beca
 However, there are times when we might want to save the compiler the trouble, or save ourselves from using signatures we do not intend. So we can explicitly limit the types a word will accept.
 
 ```
-    squared:
-      :: int -> int .
-      dup *
+    squared: ( int int ) <#!
+      dup * 
+      => int!
     ;
 ```
 
@@ -46,8 +46,8 @@ In this example we have informed the March compiler that this word should only w
 
 
 ```haskell
- -- Calculate the average of two numbers.
-    avg: -- n n -> n
+-- Calculate the average of two numbers.
+   avg: -- n n -> n
       + 2 / .
 ```
 
