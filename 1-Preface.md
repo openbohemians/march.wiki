@@ -17,4 +17,7 @@ A careful analysis of the field of programming languages available to the modern
 The primary distinction between languages surrounds two features.
 
 Programming languages are often categorized by the degree to which they provide access to the underlying hardware. In this regard Forth is certainly the epitome, with C following close behind. In their day, of course, they were considered high-level languages simply because they weren't Assembly, which is the lowest practical. On the other end of the spectrum are what we might call *very-high-level* languages. Ironically a very-high-level language predates either Forth or C (though not quite the age of C's grandfather, Fortran). A very-high-level programming language abstracts away from the hardware. Early implementations of these language ran on computers of limited capability, so some concessions had to be made.  Today languages like Haskell and 
- 
+
+
+
+I hope you find March a productive and enjoyable language to code in inverse proportion to difficulty I had creating it.
