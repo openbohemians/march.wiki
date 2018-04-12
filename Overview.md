@@ -6,6 +6,37 @@ March Forth is a programming language in the heritage of Forth. It is a concaten
 
 Why a stack based language? Stack-based programming is the ... simplicity. By it's very nature is memory managements, scoping, naming, ... all moot.
 
+## 2 FEATURES
+
+### 2.1 Concatenative 
+
+Advantages...
+
+### 2.2 Auto-Optimizing
+
+In most programming languages the programmer either has a limited choice of data types available out-of-the-box (eg, lists, but no arrays), or the programmer has to make predetermined decisions about the best data type to use for a given problem up front. March alleviates both of these problems with an auto-optimizing compiler. It works by analyzing how data is used, and based on that usage determines optimal data types. For example, if we have a collection of integers on which we call `sum`, and that's all,
+
+    [ 1 2 3 ] sum
+
+March will notice that the collection is of a fixed-size, that summation is optimal on arrays, and that the data in the collection all fits an 8-bit unsigned integer. However, if we instead had inserted a new value into the collection,
+
+    [ 1 2 3 ] 1 0 ins
+
+March knows that `ins` is something that is sub-optimal for arrays, as it requires significant copying. It also knows that it's isn't particularly optimal for linked lists because of excessive traversal. So instead March might utilize a BST (binary search tree).
+
+This is of course a simplified example (ie, since the array is only three numbers long it might use an array anyway). In reality it can get quite a bit more complex.
+
+This functionality is also not hidden away, it is part of the compiler and like Forth, accessible and modifiable by the programmer.
+
+And, of course, the programmer can make an "executive decision" and force the use of particular data types, for either specific bits of data or for entire swaths of data types.
+
+The advantage of this is the more often than not, March uses the best data-type for the job, which makes the programmer's job much easier and also makes programs more readable, eliminating excessive type declarations, while still giving the programmer all the power to do so if and when they feel it is necessary.
+
+
+
+
+
+
 ## 2 THE STACK
 
 March programs, like Forth, revolve around the manipulation of a data stack. Data goes on the stack ... for example if you enter `1 2 +`, we are pushing the integer `1` on to the stack, then pushing the integer `2` and pushing the word `+`. When a word is pushed on to the stack March looks it up in a dictionary. In our case, if it finds a word `+` that takes two integers as input parameters it then executes the word and performs the procedure defined in `+` words definition. We will see the result, as you may have guessed, is `3`.
