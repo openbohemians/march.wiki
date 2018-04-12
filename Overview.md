@@ -44,14 +44,16 @@ Also common in Forth are the ternary operations `rot` and `-rot`.
     1 2 3 rot+    -> 3 1 2
     1 2 3 rot-    -> 2 3 1
 
-Idea 
+One of the most common grievences with concatinive languages is excessive need for stack manipulations. Consider the simple definition of ...
 
-    3 2 1 ><   -> 3 2
-    1 2 3 <>   -> 1 3 2    swap
-    1 2 3 >>   -> 3 1 2    rot
-    1 2 3 <<   -> 2 3 1    -rot
-    1 2 3 <<>  -> 3 2 1 
-    1 2 3 <>>  -> 2 1 3
+    [ 1 2 3 ] copy sum swap len div 
+
+March eliminates much of this with parallel execution.
+
+    [ 1 2 3 ] ( sum len ) pipe div 
+
+    [ 1 2 3 ] |: sum len :| div 
+
 
 Another idea `~`/`under` adverb to work below top item
 
