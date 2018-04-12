@@ -32,7 +32,7 @@ And, of course, the programmer can make an "executive decision" and force the us
 
 The advantage of this is the more often than not, March uses the best data-type for the job, which makes the programmer's job much easier and also makes programs more readable, eliminating excessive type declarations, while still giving the programmer all the power necessary when they decide it is necessary.
 
-# 2.3 Copious Data Structures
+### 2.3 Copious Data Structures
 
 March comes with many data structures right out of the box. The programmer will rarely need to turn to third-party libraries for ...
 
