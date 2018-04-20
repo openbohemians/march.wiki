@@ -32,17 +32,20 @@ And, of course, the programmer can make an "executive decision" and force the us
 
 The advantage of this is the more often than not, March uses the best data-type for the job, which makes the programmer's job much easier and also makes programs more readable, eliminating excessive type declarations, while still giving the programmer all the power necessary when they decide it is necessary.
 
-### 2.3 Copious Data Structures
+### 2.3 Copious Data Types
 
-March comes with many data structures right out of the box. The programmer will rarely need to turn to third-party libraries for ...
+March comes with many data structures right out of the box. The programmer will rarely need to turn to third-party libraries for most academically well establish structures.
+
+Moreover, March is unique in how it handles numbers. March distinguishes positive numbers from negative numbers as different types.
+
+March also distinguishes between a character, a string and a text, and fully dupportd various encoding.
 
 
 
 
 
 
-
-## 2 THE STACK
+## 3 THE STACK
 
 March programs, like Forth, revolve around the manipulation of a data stack. Data goes on the stack ... for example if you enter `1 2 +`, we are pushing the integer `1` on to the stack, then pushing the integer `2` and pushing the word `+`. When a word is pushed on to the stack March looks it up in a dictionary. In our case, if it finds a word `+` that takes two integers as input parameters it then executes the word and performs the procedure defined in `+` words definition. We will see the result, as you may have guessed, is `3`.
 
