@@ -30,6 +30,10 @@ This functionality is also not hidden away, it is part of the compiler and like 
 
 And, of course, the programmer can make an "executive decision" and force the use of a particular data type, for either specific types or for entire swaths of data types.
 
+    ©list [ 1 2 3 ]
+
+    ©array 3 i8 [ 1 2 3 ]
+
 The advantage of this is the more often than not, March uses the best data-type for the job, which makes the programmer's job much easier and also makes programs more readable, eliminating excessive type declarations, while still giving the programmer all the power necessary when they decide it is necessary.
 
 ### 2.3 Copious Data Types
