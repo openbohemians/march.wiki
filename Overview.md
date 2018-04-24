@@ -16,7 +16,7 @@ Advantages...
 
 In most programming languages the programmer either has a limited choice of data types available out-of-the-box (eg, lists, but no arrays), or the programmer has to make predetermined decisions about the best data type to use for a given problem up front. March alleviates both of these problems with an auto-optimizing compiler. It works by analyzing how data is used, and based on that usage determines optimal data types. For example, if we have a collection of integers on which we call `sum`, and that's all,
 
-    [ 1 2 3 ] :sum
+    { 1 2 3 } :sum
 
 March will notice that the collection is of a fixed-size, that summation is optimal on arrays, and that the data in the collection all fits an 8-bit unsigned integer. However, if we instead had inserted a new value into the collection,
 
@@ -30,9 +30,11 @@ This functionality is also not hidden away, it is part of the compiler and like 
 
 And, of course, the programmer can make an "executive decision" and force the use of a particular data type, for either specific types or for entire swaths of data types.
 
-    (list) [ 1 2 3 ]
+    list[ 1 2 3 ]
 
-    (array 3) [ (i32) 1 (i8) 2 (i16) 3 ]
+    set[ 0 2 3 ]
+
+    i8 array[ 1 2 3 ]
 
 The advantage of this is the more often than not, March uses the best data-type for the job, which makes the programmer's job much easier and also makes programs more readable, eliminating excessive type declarations, while still giving the programmer all the power necessary when they decide it is necessary.
 
