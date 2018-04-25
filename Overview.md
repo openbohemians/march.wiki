@@ -59,26 +59,28 @@ Where there was once a `1` and `2` on the stack, now there is only a `3`.
 Common to all concatenative programming languages are stack manipulation operations.
 Of these these three are essential, `swap`, `dup` and `drop`. 
 
-The primitive `swap` simply exchanges positions of the top two items.
+The primitive, known as *swap* in Forth simply exchanges positions of the top two items. In March we use a lozenge pseudo-symbol.
 
-    1 2 swap
+    1 2 <>
     2 1
 
-And `copy` simply duplicate the top item.
+To duplicate the object on top of the stack, `dup` in Forth, March uses `(c)`.
 
-    1 2 copy
+    1 2 (c)
     1 2 2
 
-And as you probably guessed, `drop` removes the top item.
+What about a reference copy vs a deep copy?
 
-    1 2 drop
+In Forth, `drop` is used to remove the object on the top of the stack. In March we use `(r)`.
+
+    1 2 (r)
     1
 
-Because these operations are so common, March provides short operator symbols for them.
+These might seem strange mnemonics, but they have a nice advantage in that translated to UTF8, they are:
 
-    ~ swap 
-    " copy
-    , drop
+    ◊  <>   swap 
+    ©  (C)  copy
+    ®  (R)  drop
  
 Also common in Forth are the ternary operations `rot` and `-rot`.
 
