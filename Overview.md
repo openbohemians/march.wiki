@@ -16,27 +16,23 @@ Advantages...
 
 In most programming languages the programmer either has a limited choice of data types available out-of-the-box (eg, lists, but no arrays), or the programmer has to make predetermined decisions about the best data type to use for a given problem up front. March alleviates both of these problems with an auto-optimizing compiler. It works by analyzing how data is used, and based on that usage determines optimal data types. For example, if we have a collection of integers on which we call `sum`, and that's all,
 
-    { 1 2 3 } :sum
+    { 1 2 3 } sum
 
 March will notice that the collection is of a fixed-size, that summation is optimal on arrays, and that the data in the collection all fits an 8-bit unsigned integer. However, if we instead had inserted a new value into the collection,
 
-    [ 1 2 3 ] 1 0 :ins
+    { 1 2 3 } 0 1 insert
 
-March "knows" that `ins` is something that is sub-optimal for arrays, as it requires significant copying. It also "knows" that it's isn't particularly optimal for linked lists because of excessive traversal. In fact, these collection types might not even have an `ins` word associated with it. So instead March would likely utilize a BST (binary search tree) instead. 
+March "knows" that `insert` is something that is sub-optimal for arrays, as it requires significant copying. It also "knows" that it's isn't particularly optimal for linked-lists either because of excessive traversal. In fact, these collection types might not even have an `insert` word associated with them for this reason (list do, arrays don't). So instead March would likely utilize a BST (binary search tree) instead. This is of course a simplified example. In reality it can get quite a bit more complex.
 
-This is of course a simplified example (ie, since the array is only three numbers long it might use an array anyway). In reality it can get quite a bit more complex.
+This functionality is also not hidden away, it is part of the compiler and like Forth, accessible and modifiable by the advanced programmer.
 
-This functionality is also not hidden away, it is part of the compiler and like Forth, accessible and modifiable by the programmer.
-
-And, of course, the programmer can make an "executive decision" and force the use of a particular data type, for either specific types or for entire swaths of data types.
-
-    list[ 1 2 3 ]
-
-    set[ 0 2 3 ]
-
-    i8 array[ 1 2 3 ]
+And, of course, the programmer can make an "executive decision" and force the use of a particular data type, for either specific instances or for entire swaths of instances.
 
 The advantage of this is the more often than not, March uses the best data-type for the job, which makes the programmer's job much easier and also makes programs more readable, eliminating excessive type declarations, while still giving the programmer all the power necessary when they decide it is necessary.
+
+Btw, March has a matrix type and a sugary syntax just for it.
+
+   {| 1 2 3 |}
 
 ### 2.3 Copious Data Types
 
