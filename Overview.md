@@ -32,7 +32,7 @@ The advantage of this is the more often than not, March uses the best data-type 
 
 Btw, March has a matrix type and a sugary syntax just for it.
 
-   {| 1 2 3 |}
+    {| 1 2 3 |}
 
 ### 2.3 Copious Data Types
 
@@ -78,9 +78,9 @@ In Forth, `drop` is used to remove the object on the top of the stack. In March 
 
 These might seem strange mnemonics, but they have a nice advantage in that translated to UTF8, they are:
 
-    ◊  <>   swap 
-    ©  (C)  copy
-    ®  (R)  drop
+    *◊*  <>   swap 
+    *©*  (C)  copy
+    *®*  (R)  drop
  
 Also common in Forth are the ternary operations `rot` and `-rot`.
 
