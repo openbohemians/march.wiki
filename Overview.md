@@ -78,25 +78,22 @@ In Forth, `drop` is used to remove the object on the top of the stack. In March 
 
 These might seem strange mnemonics, but they have a nice advantage in that translated to UTF8, they are:
 
-    *◊*  <>   swap 
-    *©*  (C)  copy
-    *®*  (R)  drop
- 
+| *◊* | <>  | swap  |
+| *©* | (c) | dup   |
+| *®* | (r) | drop  |
+
 Also common in Forth are the ternary operations `rot` and `-rot`.
 
     1 2 3 rot+    -> 3 1 2
     1 2 3 rot-    -> 2 3 1
 
-One of the most common grievences with concatinive languages is excessive need for stack manipulations. Consider the simple definition of ...
+One of the most common grievances with concatenative languages is excessive need for stack manipulations. Consider the simple definition of ...
 
-    [ 1 2 3 ] copy sum swap len div 
+    [ 1 2 3 ] (c) << + <> # %
 
 March eliminates much of this with parallel execution.
 
-    [ 1 2 3 ] ( sum len ) pipe div 
-
-    [ 1 2 3 ] |: sum len :| div 
-
+    [ 1 2 3 ] ( ( << + ) # ) :: %
 
 Another idea `~`/`under` adverb to work below top item
 
