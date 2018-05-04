@@ -10,11 +10,11 @@ Why a stack based language? Stack-based programming is the ... simplicity. By it
 
 ### 2.1 Concatenative 
 
-Advantages...
+March is a *concatenative* programming language, as is Forth. The primary advantage of concatenative syntax is composability. A valid program in a concatenative language can be split along any (atomically) syntactic boundary to produce two equally valid programs. Likewise, any two valid programs may be concatenated to form another valid program. Concatenative languages behave in a way which looks imperative (like C or Perl), but can be reasoned about in a functional manner (like ML or Haskell). 
 
 ### 2.2 Auto-Optimizing
 
-In most programming languages the programmer either has a limited choice of data types available out-of-the-box (eg, lists, but no arrays), or the programmer has to make predetermined decisions about the best data type to use for a given problem up front. March alleviates both of these problems with an auto-optimizing compiler. It works by analyzing how data is used, and based on that usage determines optimal data types. For example, if we have a collection of integers on which we call `sum`, and that's all,
+In most programming languages the programmer either has a limited choice of data types available out-of-the-box (eg, lists, but no arrays), or the programmer has to make predetermined decisions about the best data type to use for a given problem up front. March alleviates both of these problems with an *Analytical Compiler*. It works by analyzing how data is used, and based on that usage determines optimal data types. For example, if we have a collection of integers on which we call `sum`, and that's all,
 
     { 1 2 3 } sum
 
