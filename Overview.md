@@ -79,9 +79,9 @@ In Forth, `drop` is used to remove the object on the top of the stack. In March 
 
 These might seem strange mnemonics, but they have a nice advantage in that translated to UTF8, they are:
 
-* *◊*  <>   swap
-* *©*  (c)  dup
-* *®*  (r)  drop
+    ◊  <>   swap
+    ©  (c)  dup
+    ®  (r)  drop
 
 Also common in Forth are the ternary operations `rot` and `-rot`.
 
