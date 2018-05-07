@@ -10,7 +10,7 @@ Why a stack based language? Stack-based programming is the ... simplicity. By it
 
 ### 1.2 APL
 
-March also borrows from APL. Many of the most common functions are ... by a symbol. This does increase the learning curve somewhat, but the pay-off is substantial, allowing much greater concision of code.
+March also borrows from APL. Many of the most common functions are represented by a symbol. This does increase the learning curve somewhat, but the pay-off is substantial, allowing much greater concision of code.
 
 
 ## 2 FEATURES
@@ -27,6 +27,8 @@ March is also unique in how it handles numbers. March distinguishes positive num
 
 March also distinguishes between a character, a string and a text, and fully supports various encoding.
 
+In addition March has built-in data types for common such as phone numbers, addresses, etc.
+
 Although March supports so many built-in data types, it doesn't overly burden the programmer with deciding which data type is best for a particular problem and verbosely specifying those types in code -- a feature of the language covered in the next section.
 
 ### 2.3 Auto-Optimizing
@@ -37,9 +39,9 @@ In most programming languages the programmer either has a limited choice of data
 
 March will notice that the collection is of a fixed-size, that summation is optimal on arrays, and that the data in the collection all fits an 8-bit unsigned integer. However, if we instead had inserted a new value into the collection,
 
-    { 1 2 3 } 0 1 insert
+    { 1 2 3 } 0 1 ins
 
-March "knows" that `insert` is something that is sub-optimal for arrays, as it requires significant copying. It also "knows" that it's isn't particularly optimal for linked-lists either because of excessive traversal. In fact, these collection types might not even have an `insert` word associated with them for this reason (list do, arrays don't). So instead March would likely utilize a BST (binary search tree) instead. This is of course a simplified example. In reality it can get quite a bit more complex.
+March "knows" that `ins` (insert) is something that is sub-optimal for arrays, as it requires significant copying. It also "knows" that it's isn't particularly optimal for linked-lists either because of excessive traversal. In fact, these collection types might not even have an `insert` word associated with them for this reason (list do, arrays don't). So instead March would likely utilize a BST (binary search tree) instead. This is of course a simplified example. In reality it can get quite a bit more complex.
 
 This functionality is also not hidden away, it is part of the compiler and like Forth, accessible and modifiable by the advanced programmer. And, of course, the programmer can make an "executive decision" and force the use of a particular data type, for either specific instances or for entire swaths of instances.
 
@@ -77,9 +79,9 @@ In Forth, `drop` is used to remove the object on the top of the stack. In March 
 
 These might seem strange mnemonics, but they have a nice advantage in that translated to UTF8, they are:
 
-| *◊* | <>  | swap  |
-| *©* | (c) | dup   |
-| *®* | (r) | drop  |
+* *◊*  <>   swap
+* *©*  (c)  dup
+* *®*  (r)  drop
 
 Also common in Forth are the ternary operations `rot` and `-rot`.
 
