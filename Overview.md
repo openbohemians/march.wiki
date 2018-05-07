@@ -2,13 +2,15 @@
 
 ## 1 ORIGINS
 
-### 1.1 Forth
+### 1.1 Conception
+
+### 1.2 Forth
 
 March Forth is a programming language in the heritage of Forth. It is a concatenative language that is strongly typed and highly polymorphic, with built-in concurrency and reactive features.
 
 Why a stack based language? Stack-based programming is the ... simplicity. By it's very nature is memory managements, scoping, naming, ... all moot.
 
-### 1.2 APL
+### 1.3 Other Languages
 
 March also borrows from APL. Many of the most common functions are represented by a symbol. This does increase the learning curve somewhat, but the pay-off is substantial, allowing much greater concision of code.
 
