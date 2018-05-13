@@ -6,7 +6,7 @@
 
 ### 1.2 Forth
 
-March Forth is a programming language in the heritage of Forth. It is a concatenative language that is strongly typed and highly polymorphic, with built-in concurrency and reactive features.
+March Forth is a programming language in the heritage of Forth. In fact, March is a true Forth. It is a concatenative language that ... Howerever it differs from Forth in that it is strongly typed and highly polymorphic, with built-in concurrency.
 
 Why a stack based language? Stack-based programming is the ... simplicity. By it's very nature is memory managements, scoping, naming, ... all moot.
 
@@ -23,11 +23,11 @@ March is a *concatenative* programming language, like its predecessor Forth. The
 
 ### 2.2 Copious Data Types
 
-March comes with many built-in data structures. The programmer should rarely need to turn to third-party libraries for most academically well-establish structures.
+March comes with many built-in data structures. The programmer should rarely need to turn to third-party libraries for most well-establish structures.
 
 March is also unique in how it handles numbers. March distinguishes positive numbers from negative numbers as different types. By not utilizing a sign bit, integers, for instance full 64 bits.
 
-March also distinguishes between a character, a string and a text, and fully supports various encoding.
+March also distinguishes between a character, a string (character array) and a text (tree of characters) with support for various encodings.
 
 In addition March has built-in data types for common such as phone numbers, addresses, etc.
 
