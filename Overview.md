@@ -6,7 +6,7 @@
 
 ### 1.2 Forth
 
-March Forth is a programming language in the heritage of Forth. In fact, March is a true Forth. It is a concatenative language that ... Howerever it differs from Forth in that it is strongly typed and highly polymorphic, with built-in concurrency.
+March Forth is a programming language in the heritage of Forth. In fact, March is a true Forth. It is a concatenative stack-based language that ... Howerever it differs from Forth in that it is strongly typed and highly polymorphic, with built-in concurrency.
 
 Why a stack based language? Stack-based programming is the ... simplicity. By it's very nature is memory managements, scoping, naming, ... all moot.
 
