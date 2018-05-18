@@ -1,5 +1,5 @@
-: avg 
-  ( © { (+) } .= swap # % )
 
-: avg
-  (©) { (+) } (.=) (swap) (#) (%)
+: avg 
+  © { + } .= swap` # ÷ ;
+
+  male gender` ?
