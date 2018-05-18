@@ -1,5 +1,6 @@
-
+```
 : avg 
   © { + } .= swap` # ÷ ;
 
   male gender` ?
+```
