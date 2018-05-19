@@ -37,11 +37,11 @@ Although March supports so many built-in data types, it doesn't overly burden th
 
 In most programming languages the programmer either has a limited choice of data types available out-of-the-box (eg, lists, but no arrays), or the programmer has to make predetermined decisions about the best data type to use for a given problem up front. March alleviates both of these problems with an *Analytical Compiler*. It works by analyzing how data is used, and based on that usage determines optimal data types. For example, if we have a collection of integers on which we call `sum`, and that's all,
 
-    [ 1 2 3 ] sum
+    [ 1 2 3 ] sum`
 
 March will notice that the collection is of a fixed-size, that summation is optimal on arrays, and that the data in the collection all fits an 8-bit unsigned integer. However, if we instead had inserted a new value into the collection,
 
-    [ 1 2 3 ] 0 1 ins
+    [ 1 2 3 ] 0 1 ins`
 
 March "knows" that `ins` (insert) is something that is sub-optimal for arrays, as it requires significant copying. It also "knows" that it's isn't particularly optimal for linked-lists either because of excessive traversal. In fact, these collection types might not even have an `insert` word associated with them for this reason (list do, arrays don't). So instead March would likely utilize a BST (binary search tree) instead. This is of course a simplified example. In reality it can get quite a bit more complex.
 
