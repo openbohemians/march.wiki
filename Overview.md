@@ -49,23 +49,37 @@ This functionality is also not hidden away, it is part of the compiler and like 
 
 The advantage of this is the more often than not, March uses the best data-type for the job, which makes the programmer's job much easier and also makes programs more readable, eliminating excessive type declarations, while still giving the programmer all the power necessary when they decide it is necessary.
 
+## ???
 
-## 3 THE STACK
+### 3.1 The Stack
 
-March programs, like Forth, revolve around the manipulation of a data stack. Data goes on the stack ... for example if you enter `1 2 +`, we are pushing the integer `1` on to the stack, then pushing the integer `2` and pushing the word `+`. When a word is pushed on to the stack March looks it up in a dictionary. In our case, if it finds a word `+` that takes two integers as input parameters it then executes the word and performs the procedure defined in `+` words definition. We will see the result, as you may have guessed, is `3`.
+March programs, like Forth, revolve around the manipulation of a data stack. Data is *pushed* on to the top of the stack and is *popped* off the top of the stack. This is a LIFO (last in, first out) data structure.
+
+For example if we enter `1 2 +`, we are pushing the integer `1` on to the stack, then pushing the integer `2` and then pushing the word `+`. When a word is pushed on to the stack March looks it up in a dictionary. In our case, if it finds a word `+` that takes two integers as input parameters it then executes the word and performs the procedure defined in `+` word's definition. We will see the result, as you may have guessed, is `3`.
 
     1 2 +
     3
 
 Where there was once a `1` and `2` on the stack, now there is only a `3`.
 
-Common to all concatenative programming languages are stack manipulation operations.
-Of these these three are essential, `swap`, `dup` and `drop`. 
+Common to all stack-based programming languages are stack manipulation operations.
+The two most common are `drop` and `swap`. 
+
+    1 2 drop`
+    1
+
+    1 2 swap`
+    2 1
 
 The primitive, known as *swap* in Forth simply exchanges positions of the top two items. In March we use a lozenge pseudo-symbol.
 
     1 2 <>
     2 1
+
+Also common in Forth are the ternary operations `rot` and `-rot`.
+
+    1 2 3 rot+    -> 3 1 2
+    1 2 3 rot-    -> 2 3 1
 
 To duplicate the object on top of the stack, `dup` in Forth, March uses `(c)`.
 
@@ -85,14 +99,10 @@ These might seem strange mnemonics, but they have a nice advantage in that trans
     ©  (c)  dup
     ®  (r)  drop
 
-Also common in Forth are the ternary operations `rot` and `-rot`.
 
-    1 2 3 rot+    -> 3 1 2
-    1 2 3 rot-    -> 2 3 1
+One of the most common grievances with stack-based languages is excessive need for stack manipulations. Consider the simple definition of ...
 
-One of the most common grievances with concatenative languages is excessive need for stack manipulations. Consider the simple definition of ...
-
-    [ 1 2 3 ] (c) << + <> # %
+    [ 1 2 3 ] (c) [ + ] |= <> # %
 
 March eliminates much of this with parallel execution.
 
@@ -114,18 +124,18 @@ Actually all we need in `under` and `swap`,
 So if me make `_` mean `under` and `~` mean swap,
 
     3 2 1 ~
-    3 2 1 _~
-    3 2 1 ~_~
-    3 2 1 _~~
-    3 2 1 ~_~~
+    3 2 1 _ ~
+    3 2 1 ~ _ ~
+    3 2 1 _ ~ ~
+    3 2 1 ~ _ ~ ~
 
 Ideally we could use Unicode,
 
     3 2 1 ~
     3 2 1 ≃
-    3 2 1 ~≃
-    3 2 1 ≃~
-    3 2 1 ~≃~
+    3 2 1 ~ ≃
+    3 2 1 ≃ ~
+    3 2 1 ~ ≃ ~
 
 We can go further
 
@@ -147,9 +157,9 @@ TODO: Is there a way to treat a list like a stack?
     { 1 2 3 } enter swap leave
 
 
-In addition to the data stack, March provides us with a *scratch stack*. This is a separate stack that we can use to store values we do not need at the moment, but may need later. We can push a value onto the scratch stack with the `<` word and pull a value from the top of the scratch stack with the `>` word.
+In addition to the data stack, March provides us with a *scratch stack*. This is a separate stack that we can use to store values we do not need at the moment, but may need later. We can push a value onto the scratch stack with the `^` word and pull a value from the top of the scratch stack with the `>` word.
 
-    1 2 < 3 + > /
+    1 2 m+ 3 + m- div`
     2
 
 In this example, the `2` was moved to the scratch pad, so the stack was just `1 3` after the `<` was processed. Then `+` added the `1` and `3` to give us `4`. The `>` word brought the `2` back from the scratch stack, and we divided `4` by `2`.
@@ -180,6 +190,26 @@ Why are stack variable such a powerful abstraction? Stack variables make it simp
     A 10 ⇤ 20 ⇤ 30 ⇤
  
 If you have every programmed in Lisp, this might look somewhat familiar to you. It is essentially the same as `cons`.
+
+### 3.2 Control Structures
+
+#### 3.2.1 Boolean Conditions
+
+    { true | false }
+
+    { [ 0 = ] this | [ 1 = ] that | [ 2 = ] other }
+
+#### Switch Cases
+
+    [ = ] { [ 0 ] this | [ 1 ] that | [ 2 ] other }
+
+### Until and While Loops
+
+    0 [ 1 +  { [ 4 equal? ] break` } ] loop`
+
+    0 [ 1 + ] [ 4 less? ] while`
+
+    0 [ 1 + ] [ 4 equal? ] until`
 
 
 ## 4 TYPES
