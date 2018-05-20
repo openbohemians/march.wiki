@@ -203,13 +203,25 @@ If you have every programmed in Lisp, this might look somewhat familiar to you. 
 
     [ = ] { [ 0 ] this | [ 1 ] that | [ 2 ] other }
 
-### Until and While Loops
+### Loops
 
-    0 [ 1 +  { [ 4 equal? ] break` } ] loop`
+March has a single looping construct, that is actually reminiscent of old-school `goto`.
 
-    0 [ 1 + ] [ 4 less? ] while`
+Until
 
-    0 [ 1 + ] [ 4 equal? ] until`
+    0 { 4 eq? ⎇  1 + }
+
+First do `1 +` then ... This is loop-until.
+
+    0 { 1 +  4 eq? ⎇ }
+
+A *while-loop* is simply the inverse of an until-loop.
+
+    0 { 4 eq? ~ ♺  1 + }
+
+    0 { 1 +  4 lt? ~ ♺ }
+
+Hmm... we will have to copy the top of the stack to prevent `lt?` from removing the accumulator.
 
 
 ## 4 TYPES
