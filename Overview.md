@@ -191,7 +191,9 @@ Why are stack variable such a powerful abstraction? Stack variables make it simp
  
 If you have every programmed in Lisp, this might look somewhat familiar to you. It is essentially the same as `cons`.
 
-### Stack Projections
+### Commutations
+
+In a paper Why Cncatenative Programming Matters by ... notes how "sucks"
 
     f(x,y,z) = y^2 + x^2 − |y|
 
@@ -227,7 +229,27 @@ Still a bit of stack manipulation going on, but a whole lot easier to understand
 
     : f ( x y -- f ) dup <r hyp2 r> abs − ;
 
-In March,
+March simplifies this further with the concept of commutations.
+
+    ¦    swap    c b a -> c a b
+    ¦|           c b a -> b c a
+    ¦¦           
+
+    ①   c b a -> c a b   swap
+    ②   c b a -> a c b   rot
+    ③   c b a -> a b c   rot swap
+    ④   c b a -> b a c   rot-
+    ⑤   c b a -> b c a   swap rot
+
+    : f ( x y -- f ) dup ② hyp2 ① abs − ;
+
+Hmm... or keep it simpler ?
+
+    ①       b a  ->  a b
+    ②     c b a  ->  a c b
+    ③   d c b a  ->  a d c b
+
+...
 
     : f ( i i a -- f ) ② ② × ③ ③ × + ② abs − .
  
