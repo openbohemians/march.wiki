@@ -193,9 +193,18 @@ If you have every programmed in Lisp, this might look somewhat familiar to you. 
 
 ### Stack Projections
 
-    : avg ( set -> num )
-      dup size : + ; fold % ;
+    f(x,y,z) = y^2 + x^2 − |y|
 
+In Forth,
+
+    : f ( x y z -- f ) drop dup dup × swap abs rot3 dup × swap − +
+
+In March,
+
+    : f ( x y z -- f ) y y × x x × + y abs − ;
+
+    : f ( i i a -- f ) ② ② × ③ ③ × + ② abs − .
+ 
 In this case it is a single `dup`, and not a significant issue.
 
     : avg ( set -> num )
