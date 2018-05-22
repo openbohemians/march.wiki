@@ -197,25 +197,40 @@ If you have every programmed in Lisp, this might look somewhat familiar to you. 
 
 In Forth,
 
-    : f ( x y z -- f ) drop dup dup × swap abs rot3 dup × swap − +
+    : f ( x y z -- f ) drop dup dup × swap abs rot3 dup × swap + − ;
+
+Thing is, *thinking in forth* you just wouldn't do this. Firstly you would not include `z`. Dropping it would be left to the calling routine.
+
+    : f ( x y -- f ) dup dup × swap abs rot3 dup × swap + − ;
+
+Secondly you organize the stack to best suite the problem *before* computing it.
+
+    : f ( x y -- f ) dup rot3 dup × swap dup × + swap abs − ;
+
+Thirdly you would create additional words for meaningful subroutines.
+
+    : sqr ( x -- s ) dup × ;
+
+Giving us,
+
+    : f ( x y -- f ) dup rot3 sqr swap sqr + swap abs − ;
+
+And also,
+
+    : hyp2 ( x y ) sqr swap sqr + ;
+
+Giving us,
+
+    : f ( x y -- f ) dup rot3 hyp2 swap abs − ;
+
+Still a bit of stack manipulation going on, but a whole lot easier to understand. Also, one could memoize the duplicate y, and bring it back at the end, although this might be slightly less efficient.
+
+    : f ( x y -- f ) dup <r hyp2 r> abs − ;
 
 In March,
 
-    : f ( x y z -- f ) y y × x x × + y abs − ;
-
     : f ( i i a -- f ) ② ② × ③ ③ × + ② abs − .
  
-In this case it is a single `dup`, and not a significant issue.
-
-    : avg ( set -> num )
-      < 1 1 > # : + ; fold % ;
-
-This produces the same result using q *stack projection*. In this example the 1st position of the stack is duplicated. Stack projections can be used any where in code.
-
-    3 2 1 swap dup rot-
-    3 2 1 2
-
-    < 3 2 1 2 >
 
 
 
