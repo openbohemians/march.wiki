@@ -21,7 +21,7 @@ March also borrows from APL. Many of the most common functions are represented b
 
 March is a *concatenative* programming language, like its predecessor Forth. The primary advantage of concatenative syntax is composability. A valid program in a concatenative language can be split along any (atomically) syntactic boundary to produce two equally valid programs. Likewise, any two valid programs may be concatenated to form another valid program. Concatenative languages behave in a way which looks imperative (like C or Perl), but can be reasoned about in a functional manner (like ML or Haskell). 
 
-### 2.2 Copious Data Types
+### 2.2 Rich Data
 
 March comes with many built-in data structures. The programmer should rarely need to turn to third-party libraries for most well-establish structures.
 
@@ -37,11 +37,11 @@ Although March supports so many built-in data types, it doesn't overly burden th
 
 In most programming languages the programmer either has a limited choice of data types available out-of-the-box (eg, lists, but no arrays), or the programmer has to make predetermined decisions about the best data type to use for a given problem up front. March alleviates both of these problems with an *Analytical Compiler*. It works by analyzing how data is used, and based on that usage determines optimal data types. For example, if we have a collection of integers on which we call `sum`, and that's all,
 
-    [ 1 2 3 ] sum`
+    [ 1 2 3 ] sum
 
 March will notice that the collection is of a fixed-size, that summation is optimal on arrays, and that the data in the collection all fits an 8-bit unsigned integer. However, if we instead had inserted a new value into the collection,
 
-    [ 1 2 3 ] 0 1 ins`
+    [ 1 2 3 ] 0 1 ins
 
 March "knows" that `ins` (insert) is something that is sub-optimal for arrays, as it requires significant copying. It also "knows" that it's isn't particularly optimal for linked-lists either because of excessive traversal. In fact, these collection types might not even have an `insert` word associated with them for this reason (list do, arrays don't). So instead March would likely utilize a BST (binary search tree) instead. This is of course a simplified example. In reality it can get quite a bit more complex.
 
@@ -190,6 +190,25 @@ Why are stack variable such a powerful abstraction? Stack variables make it simp
     A 10 ⇤ 20 ⇤ 30 ⇤
  
 If you have every programmed in Lisp, this might look somewhat familiar to you. It is essentially the same as `cons`.
+
+### Stack Projections
+
+    : avg ( set -> num )
+      dup size : + ; fold % ;
+
+In this case it is a single `dup`, and not a significant issue.
+
+    : avg ( set -> num )
+      < 1 1 > # : + ; fold % ;
+
+This produces the same result using q *stack projection*. In this example the 1st position of the stack is duplicated. Stack projections can be used any where in code.
+
+    3 2 1 swap dup rot-
+    3 2 1 2
+
+    < 3 2 1 2 >
+
+
 
 ### 3.2 Control Structures
 
