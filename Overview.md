@@ -53,11 +53,11 @@ The advantage of this is the more often than not, March uses the best data-type 
 
 ### 3.1 The Stack
 
-March programs, like Forth, revolve around the manipulation of a data stack. Data is *pushed* on to the top of the stack and is *popped* off the top of the stack. This is a LIFO (last in, first out) data structure.
+March programs, like Forth, revolve around the manipulation of a data stack. Data is *pushed* on to the top of the stack and is *popped* off the top of the stack. This is a LIFO (last in, first out) data structure. But unlike Forth, March syntax is "reverse reverse Polish notation". That might seem an odd 
 
 For example if we enter `1 2 +`, we are pushing the integer `1` on to the stack, then pushing the integer `2` and then pushing the word `+`. When a word is pushed on to the stack March looks it up in a dictionary. In our case, if it finds a word `+` that takes two integers as input parameters it then executes the word and performs the procedure defined in `+` word's definition. We will see the result, as you may have guessed, is `3`.
 
-    1 2 +
+    + 1 2
     3
 
 Where there was once a `1` and `2` on the stack, now there is only a `3`.
@@ -65,11 +65,11 @@ Where there was once a `1` and `2` on the stack, now there is only a `3`.
 Common to all stack-based programming languages are stack manipulation operations.
 The two most common are `drop` and `swap`. 
 
-    1 2 drop`
-    1
+    drop 1 2 3
+    2 3
 
-    1 2 swap`
-    2 1
+    swap 1 2 3
+    2 1 3
 
 The primitive, known as *swap* in Forth simply exchanges positions of the top two items. In March we use a lozenge pseudo-symbol.
 
