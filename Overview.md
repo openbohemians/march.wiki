@@ -156,13 +156,26 @@ TODO: Is there a way to treat a list like a stack?
 
     { 1 2 3 } enter swap leave
 
+## Return Stack
 
-In addition to the data stack, March provides us with a *scratch stack*. This is a separate stack that we can use to store values we do not need at the moment, but may need later. We can push a value onto the scratch stack with the `^` word and pull a value from the top of the scratch stack with the `>` word.
+In addition to the data stack, March provides us with a *scratch stack*. This is a separate stack that we can use to store values we do not need at the moment, but may need later. We can push a value onto the scratch stack with the `^` word and pull a value from the top of the scratch stack with the `v` word.
 
-    1 2 m+ 3 + m- div`
+    1 2 ^ 3 + v div`
     2
 
-In this example, the `2` was moved to the scratch pad, so the stack was just `1 3` after the `<` was processed. Then `+` added the `1` and `3` to give us `4`. The `>` word brought the `2` back from the scratch stack, and we divided `4` by `2`.
+Or 
+
+    1 2 r+ 3 + r- div
+    2
+
+    m+  push top of stack to memo stack
+    m-  pop memo stack on to stack
+    m± 
+    m= dup top of stack to memo stack
+    m~ swap top of memo stack with top of stack
+    m  dup top of memo stack to stack
+
+In this example, the `2` was moved to the scratch pad, so the stack was just `1 3` after the `<` was processed. Then `+` added the `1` and `3` to give us `4`. The `v` word brought the `2` back from the scratch stack, and we divided `4` by `2`.
 
 In March the typical variable is a stack. This is quite different from other languages where variables are essentially synonymous with functions that return state. Or Forth, where a variable is simply a pointer to a cell in memory. March can, of course, do both of things too, but stack variables are much more flexible.
 
