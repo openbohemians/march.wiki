@@ -33,6 +33,22 @@ If you are familiar with Forth you will notice we moved the `-` on `rot` and `?`
 | `under` | `tuck`         |
 
 
+### Under Adverb
+
+March simplifies more complex stack manipulations with the *under adverb*. Adverbs are explained in .... For now ...
+
+    1 2 3 _ +     -->  3 3
+    1 2 3 _ swap  -->  2 1 3
+
+Where `_` places ..., we can go further down the stock by simply adding additional *under* adverbs.
+
+    1 2 3 4 _ _ swap  -->  2 1 3 4
+
+The underscores can be combined to save some white space.
+
+    1 2 3 4 __ swap  -->  2 1 3 4
+
+**TODO: Use `.` instead of `_`?**
 
 ### Local Variables
 
