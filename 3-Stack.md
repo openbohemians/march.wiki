@@ -50,6 +50,11 @@ The underscores can be combined to save some white space.
 
 **TODO: Use `.` instead of `_`?**
 
+Two special operators provided by March come in very handy here. `>|` moves to the top, and `|<` moves from the top.
+
+   1 2 3 4 _ _ >|  -->  1 3 4 2
+   1 2 3 4 _ _ |<  -->  1 4 2 3
+
 ### Local Variables
 
 **Haven't decided if you will support local variables yet.**
