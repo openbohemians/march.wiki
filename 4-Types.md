@@ -1,8 +1,18 @@
 FORTH is considered an *untyped language*. Even so, it does not mean the Forth programmer can simply forget about types. Instead the programmer has to decide what words to use that properly interpret the data sitting on the stack as the necessary type. For instance (in GForth), to add two integers together the word needed is `+`, but to add two floating-point numbers the word required is `f+`. In effect then, FORTH is a *statically typed* language, it just shifts the burden of specifying types from the function arguments to the function names. Forth's approach is very beneficial in terms of explicitness and for simplifying the code of the interpreter itself, but conversely the verbosity and readability of programs is negatively effected.
 
-March takes the opposite approach and embraces types. This feature more than any other sets March apart from Forth. And though it makes the interpretor itself more complicated, it so greatly expands the capabilities of the language while improving readability, it well worth the burden. By recognizing the types of arguments the language can be polymorphic, which is to say that word definitions are distinguished from one another not just by name, but also by the types of their arguments. These are called *type signatures* and are required for all March definitions.
+March takes the opposite approach and embraces types. This feature more than any other sets March apart from Forth. And though it makes the interpreter itself more complicated, it so greatly expands the capabilities of the language while improving readability, it well worth the burden. By recognizing the types of arguments the language can be polymorphic, which is to say that word definitions are distinguished from one another not just by name, but also by the types of their arguments. These are called *type signatures* and are required for all March definitions.
 
 **NOTE** *A type inference engine may be added to the language at a later time, which would make the type signatures optional. However even with an inference engine type signatures are not always optional. Moreover the help clarify the intent of a program, it's good to have them explicitly given in any case.*
+
+# The Cell
+
+The most fundamental data type in March is the *cell*. A cell is simply a chunk of memory of some specified size. Cells are relative -- larger cells can contain smaller cells. It is simply a matter to perspective. For instance, an array can be considered a cell, say of 100 bytes, which contains 50 cells of 16 bit integer values.
+
+One the most fundamental types of cells is a *reference cell*, sometimes called a *link cell* or *pointer cell*. Reference cells are 32 bits in size (in most systems) and store a memory pointer. Reference cells allow for the construction of *linked data types*. A *node* cell is a cell that contains one or more reference cells and a value cell.
+
+There are the elemental types that March works with. All other concrete types are built from these.
+
+## Concrete Types
 
 In March, like any typed language, there are *concrete types* and *abstract types*. 
 
@@ -14,14 +24,39 @@ In contrast to concrete types there are also *abstract types*. An abstract type 
 
 If you are like me, you prefer to get a quick overview of everything upfront, and then take in the details afterward. If so check out the [[A5 Cheetsheet]] before continuing.
 
+## Built-In Types
 
-# Elemental Types
+| Type          | Sub-Types        | Description       |
+|---------------|------------------|-------------------|
+| Z             | Z8 Z16 Z32 Z64   | +/- Integers      |
+| N             | N8 N16 N32 N64   | Integers 0..INF   |
+| W             | W8 W16 W32 W64   | Integers 1..INF   |
+| F             | F16 F32 F64 F128 | Floating Point    |
+| R             | R16 R32 R64 R128 | Rational Numbers  |
+| C             | C64              | Complex Numbers   |
 
-The most elemental data type in March is the *cell*. A cell is simply a chunk of memory of some specified size. Cells are relative -- larger cells can contain smaller cells. It is simply a matter to relevant perspective. For instance, an array can be considered a cell, say of 100 bytes, which contains 50 cells of 16 bit integer values.
+## Defining Dependent Types
 
-One the most fundamental types of cells is a *reference cell*, sometimes called a *link cell* or *pointer cell*. Reference cells are 32 bits in size (in most systems) and store a memory pointer. Reference cells allow for the construction of *linked data types*. A *node* cell is a cell that contains one or more reference cells and a value cell.
+New dependent types are often easily built from existing types.
 
-There are the elemental types that March works with. All other concrete types are built from these.
+    : TURN ( TYPE )
+      0 3 N= ;
+
+It is a simple word definition. The key distinction is in the *signature*, `( TYPE )`. This tells the March compiler that `TURN` is a new type.
+
+## Records and Structures
+
+    : PERSON ( TYPE )
+      { name` STR
+        age` N
+      } STRUCT ;
+
+    : PERSON ( TYPE )
+      { name` STR
+        age` N
+      } RECORD ;
+
+The difference between a structure and a record is that structures are stored as multi-arrays, where as records are stored as a single data cell.
 
 
 # Primitive Types
