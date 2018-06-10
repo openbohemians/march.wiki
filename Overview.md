@@ -53,7 +53,7 @@ The advantage of this is the more often than not, March uses the best data-type 
 
 ### 3.1 The Stack
 
-March programs, like Forth, revolve around the manipulation of a data stack. Data is *pushed* on to the top of the stack and is *popped* off the top of the stack. This is a LIFO (last in, first out) data structure. But unlike Forth, March syntax is "reverse reverse Polish notation". That might seem an odd 
+March programs, like Forth, revolve around the manipulation of a data stack. Data is *pushed* on to the top of the stack and is *popped* off the top of the stack. This is a LIFO (last in, first out) data structure. 
 
 For example if we enter `1 2 +`, we are pushing the integer `1` on to the stack, then pushing the integer `2` and then pushing the word `+`. When a word is pushed on to the stack March looks it up in a dictionary. In our case, if it finds a word `+` that takes two integers as input parameters it then executes the word and performs the procedure defined in `+` word's definition. We will see the result, as you may have guessed, is `3`.
 
@@ -71,32 +71,17 @@ The two most common are `drop` and `swap`.
     1 2 3 swap
     2 1 3
 
-The primitive, known as *swap* in Forth simply exchanges positions of the top two items. Also common in Forth are the ternary operations `rot` and `-rot`.
+The primitive, known as *swap* in Forth simply exchanges positions of the top two items. Also common in Forth are the ternary operations `rot` and `-rot`, but March does not have these. Instead it provides an *under adverb* and two special words `|<`, called move-to-here and `>|`, called move to top. 
 
-    1 2 3 rot+    -> 3 1 2
-    1 2 3 rot-    -> 2 3 1
+With these we can perform `rot` and `-rot` as follows:
 
-While March supports the tradition words (to ease porting of Forth code), it brings something new to the table. A sort of *Regular Expressions* of stack manipulation, if you will -- well then, let's call them *Stack Expressions*.
+    1 2 3 _2 |<-    -> 3 1 2
+    1 2 3 _2 ->|    -> 2 3 1
 
-Moving a lower stack element to the top of the stack, 
+When translated to Unicode:
 
-    1 2 (-1)
-    2 1
-
-    1 2 3 (-2)
-    2 3 1
-
-Moving the top of stack to a lower position, 
-
-    1 2 3 (+2⟩ 
-    3 1 2
-
-Instead of moving, we can also get a duplicate of the lower object and put it on the top of the stack.
-
-    1 2 3 (.2)⟩ 
-    1 2 3 1
-
-
+    1 2 3 ₂ ⇤ 
+    1 2 3 ₂ ⇥
 
 
 To duplicate the object on top of the stack, `dup` in Forth, March uses `(c)`.
