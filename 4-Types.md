@@ -4,7 +4,11 @@ March takes the opposite approach and embraces typed arguments. This feature mor
 
 **NOTE** *A type inference engine may be added to the language at a later time, which would make the type signatures optional. However even with an inference engine type signatures are not always optional. Moreover the help clarify the intent of a program, it's good to have them explicitly given in any case.*
 
-# The Cell
+## What is a Type?
+
+It may be surprising to learn that a type is little more than a tag label. It provides a name for what a piece of data is, but nothing more. Word definitions (i.e. functions) that use them in type signatures ... shape the actual functionality of a type.
+
+## The Cell
 
 The most fundamental data type in March is the *cell*. A cell is simply a chunk of memory of some specified size. Cells are relative -- larger cells can contain smaller cells. It is simply a matter to perspective. For instance, an array can be considered a cell, say of 100 bytes, which contains 50 cells of 16 bit integer values.
 
