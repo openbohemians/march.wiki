@@ -75,13 +75,13 @@ The primitive, known as *swap* in Forth simply exchanges positions of the top tw
 
 With these we can perform `rot` and `-rot` as follows:
 
-    1 2 3 _2 |<-    -> 3 1 2
-    1 2 3 _2 ->|    -> 2 3 1
+    1 2 3 _ _ |<    -> 3 1 2
+    1 2 3 _ _ >|    -> 2 3 1
 
-When translated to Unicode:
+This can be simplified to:
 
-    1 2 3 ₂ ⇤ 
-    1 2 3 ₂ ⇥
+    1 2 3 _2 |<    -> 3 1 2
+    1 2 3 _2 >|    -> 2 3 1
 
 
 To duplicate the object on top of the stack, `dup` in Forth, March uses `(c)`.
