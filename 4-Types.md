@@ -6,14 +6,14 @@ March takes the opposite approach and embraces typed arguments. This feature mor
 
 ## What is a Type?
 
-It may be surprising to learn that a type is little more than a tag label. It provides a name for what a piece of data is, but nothing more. It is only thru the implementation, in word definitions (ie, functions), does a type take on a semantic.
+It may be surprising to learn that a type is little more than a label, or a "tag" in compiler parlance. It provides a name for what a piece of data is, but nothing more. It is only through implementation, via word definitions (functions), does a type take on a semantic.
 
 ```forth
 : hour ( i8 )
-  dup 23 > { drop 0 } if ;
+  24 mod
 
 : minute ( i8 )
-  dup 59 > { drop 0 } if ;
+  60 mod
 
 : time ( hour minute )
   pair ;
