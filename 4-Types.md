@@ -10,10 +10,10 @@ It may be surprising to learn that a type is little more than a tag label. It pr
 
 ```forth
 : hour ( i8 )
-  dup { > 23 } { drop 0 } if ;
+  dup 23 > { drop 0 } if ;
 
 : minute ( i8 )
-  dup { > 59 } { drop 0 } if ;
+  dup 59 > { drop 0 } if ;
 
 : time ( hour minute )
   pair ;
