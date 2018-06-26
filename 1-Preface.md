@@ -1,8 +1,8 @@
 I have always thought FORTH to be a vastly under appreciated programming language. 
 
-Forth is one of the Great Languages, standing along side Lisp, APL and Fortran (from which C is descendant).
+Forth is one of the Great Languages, standing along side Fortran, Lisp, APL and C, among a few others.
 
-The purity, simplicity and power of its underlying concepts certainly put it on a par with LISP, APL and C as one of the Great Languages. Yet over the decades LISP still receives many accolades and new fully-capable modern implementations such as Scheme, Arc, and Clojure, whereas FORTH has largely languished.
+The purity, simplicity and power of its underlying concepts certainly put it on a par with LISP, APL and C as one of the Great Languages. Yet over the decades LISP still receives many accolades and new fully-capable modern implementations such as Scheme and Clojure, whereas FORTH has largely languished.
 
 I suppose the reasons are not so mysterious. FORTH has a rather terse syntax, and a very dated appearance. That it is still often written in all caps is the first and most obvious archaism. LISP by contrast, while forever suffering from parenthetical overload, seems as clean a syntax as ever. FORTH also holds on to a few arcane approaches, most notably it's handling of strings.
 
