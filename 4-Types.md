@@ -6,7 +6,18 @@ March takes the opposite approach and embraces typed arguments. This feature mor
 
 ## What is a Type?
 
-It may be surprising to learn that a type is little more than a tag label. It provides a name for what a piece of data is, but nothing more. Word definitions (i.e. functions) that use them in type signatures ... shape the actual functionality of a type.
+It may be surprising to learn that a type is little more than a tag label. It provides a name for what a piece of data is, but nothing more. It is only thru the implementation, in word definitions (ie, functions), does a type take on a semantic.
+
+```forth
+: hour ( i8 )
+  dup { > 23 } { drop 0 } if ;
+
+: minute ( i8 )
+  dup { > 59 } { drop 0 } if ;
+
+: time ( hour minute )
+  pair ;
+```
 
 ## The Cell
 
