@@ -33,6 +33,22 @@ If you are familiar with Forth you will notice we moved the `-` on `rot` and `?`
 | `under` | `tuck`         |
 
 
+### Function Concatenation
+
+March, like Forth, is inherently function composition.
+
+We introduce *function concatenation*
+
+    ] 2 3 4 5 * * +
+    2 3 20 * +
+    2 60 +
+    62
+
+    ] 2 3 4 5 *|* +
+    6 20 +
+    26
+
+
 ### Under Adverb
 
 March simplifies more complex stack manipulations with the *under adverb*. Adverbs are explained in .... For now ...
@@ -65,18 +81,22 @@ Now let's really get serious about "pronouns". The idea is actually quite simila
       (x y) <=
       x y + 2.0 / ;
 
-Local variables are great for handling complex cases, but that add a lot of unncessary weight to simple definitions, and as Chuck Moore would argue, if you are using them it's because your word definition needs to re-factored. But ultimately its best to do whatever works for you.
+Local variables are great for handling complex cases, but that add a lot of unnecessary weight to simple definitions, and as Chuck Moore would argue, if you are using them it's because your word definition needs to re-factored. But ultimately its best to do whatever works for you.
 
+### Infix Notation
 
+    : avg (int int -- int)
+      ( x y | x + y / 2.0 ) ;
 
 ### Processing multiple points on the stack,
 
-    : between-zero-and-one? (int)
-      | 1 lt?
-      | 0 gt?
-      and ;
+    : between-zero-and-one? (Z -- B)
+      1 lt? $ 0 gt? and ;
 
-The `|` represents the stack as it stand upon entry of the the method. It is *as if* the the whole local stack is copied there. These behave as separate threads of execution (light-weight threads) and run concurrently. When complete the results are joined into a single stack.
+    : between-zero-and-one? (Z -- B)
+      &( 1 lt? | 0 gt? )& ;
+
+The `$` represents the stack as it stand upon entry of the the method. It is *as if* the the whole local stack is copied there. These behave as separate threads of execution (light-weight threads) and run concurrently. When complete the results are joined into a single stack.
 
     : between-zero-and-one? (int)
       | do 
