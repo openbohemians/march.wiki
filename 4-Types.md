@@ -88,6 +88,27 @@ A name is an alphanumeric string of characters which has been assigned a number 
 
 Composite types are very similar to collections in that they contain instances of other types and partake of many the same type classes. But they are unlike collections they are *value types* rather then *reference types*.
 
+## Collections
+
+Array
+
+    [ 1 2 3 ]
+
+    [| 1 2 3 |]
+
+Linked list
+
+    [· 1 2 3 ·]
+
+Doubly-linked list 
+
+    [: 1 2 3 :]
+
+Binary Sort Tree
+
+    [> 1 2 3 <]
+
+
 
 ### Domain Language
 
