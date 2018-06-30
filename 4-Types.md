@@ -59,7 +59,13 @@ New dependent types are often easily built from existing types.
 
 It is a simple word definition. The key distinction is in the *signature*, `( TYPE )`. This tells the March compiler that `TURN` is a new type.
 
-## Records and Structures
+## Maps, Records and Structures
+
+Mappings, otherwise known as Hash Maps, have a literal notation of:
+
+    { name1` value1 name2` value2 ... }
+
+They are used to create Record/Struct types:
 
     : PERSON ( TYPE )
       { name` STR
@@ -71,7 +77,9 @@ It is a simple word definition. The key distinction is in the *signature*, `( TY
         age` N
       } RECORD ;
 
-The difference between a structure and a record is that structures are stored as multi-arrays, where as records are stored as a single data cell.
+When creating a collection of records, there are two options for memory layout. They can be stored as multi-arrays, where each field is in it's own indexed collection, or they can be stored whole, with all the data in a unified cell.
+
+    50 PERSON` ARRAY
 
 
 # Primitive Types
