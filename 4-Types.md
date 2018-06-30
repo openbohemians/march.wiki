@@ -21,7 +21,9 @@ It may be surprising to learn that a type is little more than a label, or a "tag
 
 ## The Cell
 
-The most fundamental data type in March is the *cell*. A cell is simply a chunk of memory of some specified size. Cells are relative -- larger cells can contain smaller cells. It is simply a matter to perspective. For instance, an array can be considered a cell, say of 100 bytes, which contains 50 cells of 16 bit integer values.
+The most fundamental data type in March is the *cell*. A cell is simply a *word* of memory. In Forth this is typically the CPU's word size, i.e. 32 bits on as 32-bit processor, 64 bits on a 64-bit processor, etc. Forth also has a the concept of a double-cell, for certain data that require twice the bit space. But March, being a strongly typed language, can handle any word size a CPU can support. On modern processors these are 8, 16, 32, 64 and 128 (limtedly). When targeting GPUs the cell sizes can be even larger. Essentially a cell is a unit of data with a size that the processor can handle per instruction call. Anything larger has to be handled over multiple instructions.
+
+Memory chunks larger than the given cell size used to process them, we call *blocks*. Blocks are relative. A larger block can contain smaller blocks and/or a block can be composed of cells. It is simply a matter to perspective. For instance, an array of 16-bit integers is a block which contains N cells of 16 bits. (Technically *block* is a more general term than *cell*, as a cell can be considered a block too sans the context of processor word size.)
 
 One the most fundamental types of cells is a *reference cell*, sometimes called a *link cell* or *pointer cell*. Reference cells are 32 bits in size (in most systems) and store a memory pointer. Reference cells allow for the construction of *linked data types*. A *node* cell is a cell that contains one or more reference cells and a value cell.
 
