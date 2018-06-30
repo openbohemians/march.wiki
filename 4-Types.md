@@ -77,9 +77,15 @@ They are used to create Record/Struct types:
         age` N
       } RECORD ;
 
-When creating a collection of records, there are two options for memory layout. They can be stored as multi-arrays, where each field is in it's own indexed collection, or they can be stored whole, with all the data in a unified cell.
+When creating a collection of records, there are two options for memory layout. They can be stored as multi-arrays, where each field is in it's own indexed collection, or they can be stored whole, with all the data in a unified cell. The later is straight forward.
 
-    50 PERSON` ARRAY
+    [( 50 PERSON )]
+ 
+The former, 
+
+    [( 50 PERSON )]
+
+???
 
 
 # Primitive Types
