@@ -44,14 +44,18 @@ There are the elemental types that March works with. All other concrete types ar
 
 ## Built-In Types
 
-| Type          | Sub-Types        | Description       |
-|---------------|------------------|-------------------|
-| Z             | Z8 Z16 Z32 Z64   | +/- Integers      |
-| N             | N8 N16 N32 N64   | Integers 0..INF   |
-| W             | W8 W16 W32 W64   | Integers 1..INF   |
-| F             | F16 F32 F64 F128 | Floating Point    |
-| R             | R16 R32 R64 R128 | Rational Numbers  |
-| C             | C64              | Complex Numbers   |
+### Numbers
+
+| Type          | Concrete Sub-Types       | Description                     |
+|---------------|--------------------------|---------------------------------|
+| Z             | Z8 Z16 Z32 Z64 Z00       | Integers            ( -∞, +∞ )  |
+| Z*            | Z8* Z16* Z32* Z64* Z00*  | Whole Numbers       [  0,  ∞ )  | 
+| Z+            | Z8+ Z16+ Z32+ Z64+ Z00+  | Positive Integers   [  1,  ∞ )  |
+| Z-            | Z8- Z16- Z32- Z64- Z00-  | Negative Integers   ( -∞, -1 ]  |
+| F             | F16 F32 F64 F128 F00     | Floating Point                  |
+| R             | R16 R32 R64 R128 R00     | Rational Numbers                |
+| C             | C64 C00                  | Complex Numbers                 |
+
 
 ## Defining Dependent Types
 
