@@ -55,15 +55,23 @@ There are the elemental types that March works with. All other concrete types ar
      R                R16 R32 R64 R128 R00        Rational Numbers           
      C                    C32 C64 C128 C00        Complex Numbers            
 
+### Symbols
 
-## Defining Dependent Types
+Symbols are used ... Any word ending in a back-tick is a symbol.
 
-New dependent types are often easily built from existing types.
+    f`
+    123`
+    a1`
+    RED`
+    I64`
 
-    : TURN ( TYPE )
-      0 3 N= ;
+Symbols are useful for naming ...
 
-It is a simple word definition. The key distinction is in the *signature*, `( TYPE )`. This tells the March compiler that `TURN` is a new type.
+March keeps a symbol table and assigns a unique number to each symbol upon first usage.
+
+
+
+
 
 ## Maps, Records and Structures
 
@@ -94,27 +102,23 @@ The former,
 ???
 
 
-# Primitive Types
 
-## Name (or Label?)
+## Pointers
 
 A name is an alphanumeric string of characters which has been assigned a number and stored in a global look-up table. They are used to name things such as arguments, variables and words. Labels are written as alphanumeric words followed or proceeded with a colon, `:`.
 
     10 :height jump
 
-**TODO: Do we really need labels?** Derived types might be enough. For instance in the example above, instead using a label `:height` which must accounted for as the type signature of jump, e.g.`: jump (int :height -- ) ... ;` the api could instead define a type called `height`, e.g. `: height (int) ;`, define the word as `: jump (height --) ... ;` and then call `10 height jump`.
+**TODO: Do we really need pointes labels?** Derived types might be enough. For instance in the example above, instead using a label `:height` which must accounted for as the type signature of jump, e.g.`: jump (int :height -- ) ... ;` the api could instead define a type called `height`, e.g. `: height (int) ;`, define the word as `: jump (height --) ... ;` and then call `10 height jump`.
 
-## Composite Types
-
-Composite types are very similar to collections in that they contain instances of other types and partake of many the same type classes. But they are unlike collections they are *value types* rather then *reference types*.
 
 ## Collections
 
-Array
+An Array is a fixed size 
+
+Literal notation...
 
     [ 1 2 3 ]
-
-    [| 1 2 3 |]
 
 Linked list
 
@@ -128,7 +132,29 @@ Binary Sort Tree
 
     [> 1 2 3 <]
 
+### Boolean
 
+True and false are handled uniquely by March. Like Forth 0 if false, and 1 is true,
+and in March this is true for any type of number. However, all primitive-types have
+true/false evaluations. This is generally called an objects falsey or truthy value.
+For example, a collection is falsey if it is empty and truthy if not empty. Likewise
+for String and Text types.
+
+As a convenience `#f` and `#t` are 8-bit unsigned integers of 0 and 1.
+
+
+## Dependent Types
+
+New dependent types are often easily built from existing types.
+
+    : TURN ( TYPE )
+      0 3 N= ;
+
+It is a simple word definition. The key distinction is in the *signature*, `( TYPE )`. This tells the March compiler that `TURN` is a new type.
+
+## Composite Types
+
+Composite types are very similar to collections in that they contain instances of other types and partake of many the same type classes. But they are unlike collections they are *value types* rather then *reference types*.
 
 ### Domain Language
 
