@@ -79,25 +79,21 @@ Mappings, otherwise known as Hash Maps, have a literal notation of:
 
     { name1` value1 name2` value2 ... }
 
-They are used to create Record/Struct types:
+They are used to create Structure types:
 
     : PERSON ( TYPE )
-      { name` STR
-        age` N
-      } STRUCT ;
+      ( name` STRING
+        age`  Z8
+      ) struct ;
 
-    : PERSON ( TYPE )
-      { name` STR
-        age` N
-      } RECORD ;
+When creating a collection of records, there are two options for memory layout. They can be stored as multi-arrays, where each field is in it's own indexed collection, or they can be stored whole, with all the data in a unified block. 
+The later notation is,
 
-When creating a collection of records, there are two options for memory layout. They can be stored as multi-arrays, where each field is in it's own indexed collection, or they can be stored whole, with all the data in a unified cell. The later is straight forward.
-
-    [( 50 PERSON )]
+    50 # PERSON
  
-The former, 
+To create an index-field,
 
-    [( 50 PERSON )]
+    50 # PERSON i
 
 ???
 
