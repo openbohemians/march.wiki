@@ -73,15 +73,15 @@ March keeps a symbol table and assigns a unique number to each symbol upon first
 
 
 
-## Maps, Records and Structures
+## Maps
 
 Mappings, otherwise known as Hash Maps, have a literal notation of:
 
     { name1` value1 name2` value2 ... }
 
-They are used to create Structure types:
+## Structures
 
-    : PERSON ( TYPE )
+    : person ( map -> struct )
       ( name` STRING
         age`  Z8
       ) struct ;
