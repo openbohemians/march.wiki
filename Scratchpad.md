@@ -1,11 +1,11 @@
 ```
-: avg 
-  © { + } .= swap` # ÷ ;
-
-  male gender` ?
+sum:
+  ( + ) @=
+avg:
+  sum+# ÷ .
 ```
 
 ```
-: hyp2
-  x 2 * y 2 * +
+hyp2:
+  sqr•sqr + .
 ```
