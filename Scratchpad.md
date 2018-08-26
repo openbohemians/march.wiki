@@ -2,7 +2,7 @@
 sum:
   ( + ) @=
 avg:
-  sum+count ÷ .
+  sum⊕count ÷ .
 ```
 
 ```
