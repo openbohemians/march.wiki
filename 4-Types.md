@@ -17,6 +17,9 @@ It may be surprising to learn that a type is little more than a label, or a "tag
 
 : time_ <- hour_ minute_ time
   pair ;
+
+13 45 time
+> time_ [ 13 14 ]
 ```
 
 Note `pair` returns a two element array or tuple.
