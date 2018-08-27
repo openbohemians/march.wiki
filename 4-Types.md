@@ -20,13 +20,13 @@ It may be surprising to learn that a type is little more than a label, or a "tag
 ```
 
 ```forth
-: .hour.   <- .int. hour
+: _hour_ <- _int_ hour
   24 mod
 
-: .minute. <- .int. minute
+: _minute_ <- _int_ minute
   60 mod
 
-: .time.   <- .hour. .minute. time
+: _time_ <- _hour_ _minute_ time
   pair ;
 ```
 
