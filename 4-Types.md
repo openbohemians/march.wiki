@@ -9,17 +9,17 @@ March takes the opposite approach and embraces typed arguments. This feature mor
 It may be surprising to learn that a type is little more than a label, or a "tag" in compiler parlance. It provides a name for what a piece of data is, but nothing more. It is only through implementation, via word definitions (functions), does a type take on a semantic significance and concrete substantiation.
 
 ```forth
-: hour_ <- int_ hour
+: [hour] <- [int] hour
   24 mod
 
-: minute_ <- int_ minute
+: [minute] <- [int] minute
   60 mod
 
-: time_ <- hour_ minute_ time
+: [time] <- [hour] [minute] time
   pair ;
 
 13 45 time
-> time_ [ 13 14 ]
+> [time] [ 13 14 ]
 ```
 
 Note `pair` returns a two element array or tuple.
