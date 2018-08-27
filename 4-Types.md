@@ -41,7 +41,7 @@ It may be surprising to learn that a type is little more than a label, or a "tag
 
 ```
 > 13 45 time
-[ 13 14 ] ( time )
+[ 13 14 ] :: time
 ```
 
 Note `pair` returns a two element array or tuple.
