@@ -22,6 +22,12 @@ However there is an important and subtle difference. The compositional form will
 
 Another form of composition that is useful in the reducing the use of `swap` and the use of the memo stack is sequential composition.
 
-    2 3 sqr'sqr + 2 √
+    2 3 sqr~sqr + 2 √
+
+    2 3 sqr swap sqr + 2 √
 
 ## Modality?
+
+    ~div
+
+    swap div
