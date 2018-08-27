@@ -20,24 +20,24 @@ It may be surprising to learn that a type is little more than a label, or a "tag
 ```
 
 ```
-:: hour
+:: hour ;
 : int hour
-  24 mod
+  24 mod ;
 
-:: minute
+:: minute ;
 : int minute
-  60 mod
+  60 mod ;
 
-:: time
-: hour minute time
-  pair ;
+:: time <- hour minute ;
+: time ( hour minute -- time )
+    pair ;
 ```
 
 
 
 ```
 > 13 45 time
-time' [ 13 14 ]
+[ 13 14 ] ( time )
 ```
 
 Note `pair` returns a two element array or tuple.
