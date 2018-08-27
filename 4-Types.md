@@ -19,6 +19,19 @@ It may be surprising to learn that a type is little more than a label, or a "tag
   pair ;
 ```
 
+```forth
+: _hour <- _int hour
+  24 mod
+
+: _minute <- _int minute
+  60 mod
+
+: _time <- _hour _minute time
+  pair ;
+```
+
+
+
 ```
 > 13 45 time
 time' [ 13 14 ]
