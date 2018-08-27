@@ -20,13 +20,16 @@ It may be surprising to learn that a type is little more than a label, or a "tag
 ```
 
 ```
-: Hour <- Int hour
+:: hour
+: int hour
   24 mod
 
-: Minute <- Int minute
+:: minute
+: int minute
   60 mod
 
-: Time <- Hour Minute time
+:: time
+: hour minute time
   pair ;
 ```
 
