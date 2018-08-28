@@ -69,6 +69,15 @@ One the most fundamental types of cells is a *reference cell*, sometimes called 
 
 There are the elemental types that March works with. All other concrete types are built from these.
 
+## Data Structures
+
+    struct person
+      name str50
+      age int8
+    ;
+
+
+
 ## Built-In Types
 
 ### Numbers
