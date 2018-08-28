@@ -23,17 +23,17 @@ It may be surprising to learn that a type is little more than a label, or a "tag
 :: hour <- int
  : hour
      24 mod ;
-;;
+
 
 :: minute <- int
  : minute
      60 mod ;
-;;
+
 
 :: time <- hour minute
  : time ( hour minute -- time )
      pair ;
-;;
+
 
 ```
 
