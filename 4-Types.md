@@ -51,7 +51,10 @@ Note `pair` returns a two element array or tuple.
 ...
 
 ```
-    int8' 3 array' [ 1 2 3 ]
+    3 Int8 Array [ 1 2 3 ]
+
+    Sym Str Map { name "Tom" }
+
 ```
 
 
