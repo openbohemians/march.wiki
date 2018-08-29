@@ -50,6 +50,13 @@ Note `pair` returns a two element array or tuple.
 
 ...
 
+```
+    int8' 3 array' [ 1 2 3 ]
+```
+
+
+...
+
 In March, like any typed language, there are *concrete types* and *abstract types*. 
 
 There are three kinds of *concrete types*. *Primitive types* are directly implemented in the host language, that is the language in which March is implemented. *Derived types* are defined as specific constraints or union sets of other types. And, *composite types* are defined as compositions of other types. In March the later are created from the *tuple* and *struct* (or *record*?) concrete types. 
