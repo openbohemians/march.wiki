@@ -10,12 +10,13 @@ Concative syntax allows for other forms of composition. In March these other for
 
 Duplicative composition is the application of two or more words on the same stack space. It is called duplicative because it generally helps avoid the use of `dup`.
 
-    [ 1 2 3 ] sum,size ÷
+    [ 1 2 3 ] sum/size ÷
     [ 1 2 3 ] sum&size ÷
 
 The result of this example is equivalent to,
 
    [ 1 2 3 ] dup sum size ÷
+   [ 1 2 3 ] ® sum size ÷
 
 However there is an important and subtle difference. The compositional form will make use of the same stack data without the creation of a duplicate as long as the data is not mutated. If it is mutated March utilizes a copy-on-write strategy (COW) to prevent race conditions etc.
 
@@ -24,9 +25,10 @@ However there is an important and subtle difference. The compositional form will
 Another form of composition that is useful in the reducing the use of `swap` and the use of the memo stack is sequential composition.
 
     2 3 sqr~sqr + 2 √
-    2 3 sqr;sqr + sqrt
+    2 3 sqr~sqr + sqrt
 
     2 3 sqr swap sqr + 2 √
+
 
 ## Modality?
 
