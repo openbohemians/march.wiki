@@ -15,8 +15,8 @@ Duplicative composition is the application of two or more words on the same stac
 
 The result of this example is equivalent to,
 
-   [ 1 2 3 ] dup sum size ÷
-   [ 1 2 3 ] ® sum size ÷
+    [ 1 2 3 ] dup sum size ÷
+    [ 1 2 3 ] ® sum size ÷
 
 However there is an important and subtle difference. The compositional form will make use of the same stack data without the creation of a duplicate as long as the data is not mutated. If it is mutated March utilizes a copy-on-write strategy (COW) to prevent race conditions etc.
 
