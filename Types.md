@@ -2,11 +2,15 @@ Due to the philosophy of letting the computer do the heavy lifting, the March ty
 
     TYPE-DEFINITIONS
 
-    : score 0 9999999 in? ;
+    : score 0 9999999 1 number ;
 
 
-    TYPE <: SCORE 
-      0 99999999 range ;
+    TYPE <- : SCORE 
+      0 0xFFFFFFFF INTEGER ;
+
+    SCORE <- SCORE 
+    : bonus
+      2 * ;
 
 
 ## Numbers
