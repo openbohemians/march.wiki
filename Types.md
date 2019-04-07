@@ -4,9 +4,8 @@ Due to the philosophy of letting the computer do the heavy lifting, the March ty
     : SCORE 
       0 0xFFFFFFFF INTEGER ;
 
-    SCORE <- [ SCORE ]
-    : double-bonus
-      2 * ;
+    [ SCORE <= SCORE double-bonus
+      : 2 * ] defn
 
 
 ## Numbers
