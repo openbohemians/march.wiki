@@ -1,15 +1,11 @@
 Due to the philosophy of letting the computer do the heavy lifting, the March type system is relatively simple.
 
-    TYPE-DEFINITIONS
-
-    : score 0 9999999 1 number ;
-
-
-    TYPE <- : SCORE 
+    [ TYPE ] 
+    : SCORE 
       0 0xFFFFFFFF INTEGER ;
 
-    SCORE <- SCORE 
-    : bonus
+    [ SCORE ] <- [ SCORE ]
+    : double-bonus
       2 * ;
 
 
