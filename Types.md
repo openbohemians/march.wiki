@@ -1,8 +1,9 @@
 Due to the philosophy of letting the computer do the heavy lifting, the March type system is relatively simple.
 
     TYPE.
-      SCORE.
-        0 0xFFFFFFFF INTEGER ;
+      NONE.
+        SCORE.
+          0 0xFFFFFFFF INTEGER ;
 
     SCORE.
       SCORE.
