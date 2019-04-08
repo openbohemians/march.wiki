@@ -1,13 +1,14 @@
 Due to the philosophy of letting the computer do the heavy lifting, the March type system is relatively simple.
 
     TYPE.
-      NONE.
-        SCORE.
-          0 0xFFFFFFFF INTEGER ;
+      SCORE
+        INTEGER subset
+        0 min
+        0xFFFFFFFF max
+        rotate overflow
 
     SCORE.
-      SCORE.
-        double-bonus.
+      SCORE double-bonus
           2 *
 
 
