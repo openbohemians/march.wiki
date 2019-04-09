@@ -2,8 +2,8 @@ Due to the philosophy of letting the computer do the heavy lifting, the March ty
 
     TYPE {= SCORE {= INTEGER < 0xFFFFFFFF 0 > ®
 
-    SCORE = SCORE double-bonus ;
-    double-bonus
+    :: SCORE <= SCORE double-bonus ;
+    : double-bonus
           2 * ;
 
 
