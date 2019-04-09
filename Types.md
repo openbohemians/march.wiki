@@ -1,10 +1,16 @@
 Due to the philosophy of letting the computer do the heavy lifting, the March type system is relatively simple.
 
-    TYPE {= SCORE {= INTEGER < 0xFFFFFFFF 0 > ®
+    :: TYPE
+    : SCORE
+        0 0xFFFFFFFF INTEGER ;
+
+    :: SCORE <= ogre-hp ;
+    : ogre-hp
+      100 ;
 
     :: SCORE <= SCORE double-bonus ;
     : double-bonus
-          2 * ;
+        2 * ;
 
 
 ## Numbers
