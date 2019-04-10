@@ -11,3 +11,12 @@ Else condition
       |
         "but this"
       }
+
+Loop
+
+    oo { "forever" }
+
+While
+
+    oo { i 4 = break? "four times" }
+
