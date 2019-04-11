@@ -18,5 +18,5 @@ Loop
 
 While
 
-    oo #( i 4 = ( "four times" ))
+    oo #( i 4 =/ ( "four times" ) )
 
