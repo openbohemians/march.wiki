@@ -1,22 +1,22 @@
 March has a single flow control syntax.
 
-    0 #{ "doesn't happen" print }
-    1 #{ "does happen" print }
-    2 #{ "happens twice" print }
+    0 #( "doesn't happen" print )
+    1 #( "does happen" print )
+    2 #( "happens twice" print )
 
 Else condition
 
-    0 #{
+    0 #(
         "not this"
       |
         "but this"
-      }
+      )
 
 Loop
 
-    oo #{ "forever" }
+    oo #( "forever" )
 
 While
 
-    oo #{ i 4 = break? "four times" }
+    oo #( i 4 = ( "four times" ) )
 
