@@ -8,7 +8,7 @@ Else condition
 
     0 #(
         "not this"
-      |
+      )(
         "but this"
       )
 
@@ -18,5 +18,5 @@ Loop
 
 While
 
-    oo #( i 4 = ( "four times" ) )
+    oo #( i 4 = ( "four times" ))
 
