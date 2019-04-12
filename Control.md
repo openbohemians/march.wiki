@@ -4,7 +4,15 @@ March has a single flow control syntax.
     1 #( "does happen" print )
     2 #( "happens twice" print )
 
-Else condition
+This is a shorthand for
+
+    1 ( "does happen" ) #
+
+The shorthand is simply for readability. When reading code it is immeditatly obvious the code block is a control block, even if the block is lengthy.
+
+Most interestingly, `#` is the map function. 
+
+If-Else
 
     0 #(
         "not this"
@@ -12,15 +20,17 @@ Else condition
         "but this"
        )
 
-For
+For loops 
 
-    5 #( I print )
+    5 #( i print )
     
-    4..9 #( I print )
+    4..9 #( i print )
 
 Loop
 
-    oo #( "forever" out )
+A continuous loop can be easily created by mapping over infinity, represented by `oo`.
+
+    oo #( "forever" out cr )
 
 While
 
