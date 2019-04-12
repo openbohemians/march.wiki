@@ -26,7 +26,7 @@ Most interestingly, `#` is the map function.
     
     4..9 #( i print )
 
-# Continous Loops
+## Continous Loops
 
 A continuous loop can be easily created by mapping over infinity, represented by `oo`.
 
