@@ -12,7 +12,7 @@ The shorthand is simply for readability. When reading code it is immeditatly obv
 
 Most interestingly, `#` is the map function. 
 
-If-Else
+## If and If Else
 
     0 #(
         "not this"
@@ -20,23 +20,25 @@ If-Else
         "but this"
        )
 
-For loops 
+## For Loops 
 
     5 #( i print )
     
     4..9 #( i print )
 
-Loop
+# Continous Loops
 
 A continuous loop can be easily created by mapping over infinity, represented by `oo`.
 
     oo #( "forever" out cr )
 
-While
+## While and Until
+
+While loops are simply contous loops with a *break* condition at the start of the loop code.
 
     oo #( i 4 = done? "four times" )
 
-Until
+Whereas an Until Loop has the condition at the end, so the loop code always runs at least once.
 
     oo #( "four times" i 4 = done? )
 
