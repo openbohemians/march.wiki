@@ -12,11 +12,20 @@ Else condition
         "but this"
       )
 
+For
+
+    5 #( I print )
+    
+    4..9 #( I print )
+
 Loop
 
     oo #( "forever" )
 
 While
 
-    oo #( i 4 =/ ( "four times" ) )
+    oo #( i 4 =/ "four times" )
 
+Until
+
+    oo #( "four times" i 4 =/ )
