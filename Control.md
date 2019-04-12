@@ -40,7 +40,9 @@ Until
 
     oo #( "four times" i 4 = done? )
 
-Conditionals
+## Conditional Calls
+
+Any function can be made conditional by appending a question mark to it (but only if the function's name isn't predefined with an appended question mark).
 
     1 2 3 0 +?
     1 2 3 (* or just 1 ? *)
