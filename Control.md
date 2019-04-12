@@ -39,3 +39,12 @@ While
 Until
 
     oo #( "four times" i 4 = done? )
+
+Conditionals
+
+    1 2 3 0 +?
+    1 2 3 (* or just 1 ? *)
+
+    1 2 3 1 +?
+    1 5
+
