@@ -1,4 +1,8 @@
-March has a single flow control syntax: `a #( ... )` where `a` is a parameter that shapes the flow of control over the code block. The simplest example is true and false conditions. In March `0` is false and `1` is true.
+March has a single flow control syntax.
+
+    a #( ... )
+
+Where `a` is a parameter that shapes the flow of control over the code block. The simplest example of this is true and false conditions. In March `0` is false and `1` is true.
 
     0 #( "doesn't happen" print )
     1 #( "does happen" print )
@@ -26,20 +30,24 @@ So from the example above we have our first form of control flow -- what is comm
 But what happens if the integer is greater than one?
 
     5 #( i print )
-    
+    > 12345
+
     4..9 #( i print )
+    > 456789
 
 ## Continous Loops
 
 A continuous loop can be easily created by mapping over infinity, represented by `oo`.
 
-    oo #( "forever" out cr )
+    oo #( "forever" print cr )
 
 ## While and Until
 
 While loops are simply continous loops with a *break* condition at the start of the loop code.
 
     oo #( i 4 = done? "four times" )
+
+    ( i 4 = yield ) #( ... )
 
 In the above example, we see `done?` is the conditional break work.
 
