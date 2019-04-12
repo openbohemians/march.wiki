@@ -1,26 +1,29 @@
-March has a single flow control syntax.
+March has a single flow control syntax: `a #( ... )` where `a` is a parameter that shapes the flow of control over the code block. The simplest example is true and false conditions. In March `0` is false and `1` is true.
 
     0 #( "doesn't happen" print )
     1 #( "does happen" print )
-    2 #( "happens twice" print )
 
-This is a shorthand for
+This is actually shorthand for
 
     1 ( "does happen" ) #
 
-The shorthand is simply for readability. When reading code it is immeditatly obvious the code block is a control block, even if the block is lengthy.
+The shorthand is simply for readability -- it is immeditatly obvious the block is a control flow block, even if the block is lengthy.
 
-Most interestingly, `#` is the map function. 
+Most interestingly, `#` is the iteration function and works on any type that is iterable.
 
 ## If and If Else
 
-    0 #(
-        "not this"
-       )(
-        "but this"
-       )
+So from the example above we have our first form of control flow -- what is commonly called an *if statement*.
+
+    0 #( "not this" )( "but this" )
+
+    a #( ... )( b #( ... )( ... ) )
+
+
 
 ## For Loops 
+
+But what happens if the integer is greater than one?
 
     5 #( i print )
     
@@ -34,11 +37,13 @@ A continuous loop can be easily created by mapping over infinity, represented by
 
 ## While and Until
 
-While loops are simply contous loops with a *break* condition at the start of the loop code.
+While loops are simply continous loops with a *break* condition at the start of the loop code.
 
     oo #( i 4 = done? "four times" )
 
-Whereas an Until Loop has the condition at the end, so the loop code always runs at least once.
+In the above example, we see `done?` is the conditional break work.
+
+Whereas an Until Loop has the condition at the end, so in this way the loop code always runs at least once.
 
     oo #( "four times" i 4 = done? )
 
