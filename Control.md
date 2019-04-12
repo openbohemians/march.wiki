@@ -8,9 +8,9 @@ Else condition
 
     0 #(
         "not this"
-      )(
+       )(
         "but this"
-      )
+       )
 
 For
 
@@ -20,12 +20,12 @@ For
 
 Loop
 
-    oo #( "forever" )
+    oo #( "forever" out )
 
 While
 
-    oo #( i 4 =/ "four times" )
+    oo #( i 4 = done? "four times" )
 
 Until
 
-    oo #( "four times" i 4 =/ )
+    oo #( "four times" i 4 = done? )
