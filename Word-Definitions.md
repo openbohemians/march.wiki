@@ -6,3 +6,8 @@ March avoids the complications of the stack gymnastics used in traditional Forth
 This rids the programmer of the need to name local variables, as with Forth, but makes it much simpler to formulate, and read, more complex algorithms.
 
 Implementaion wise it is fairly easy for the compiler to substitute references on a register machine. For a true stack machine the compiler has to translate the variables into the appropriate stack manipulations.
+
+   f x y z = y2 + x2 − |y|
+
+   f = drop dup dup × swap abs rot3 dup × swap − +
+
