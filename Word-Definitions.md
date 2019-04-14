@@ -7,14 +7,13 @@ This rids the programmer of the need to name local variables, as with Forth, but
 
 Implementaion wise it is fairly easy for the compiler to substitute references on a register machine. For a true stack machine the compiler has to translate the variables into the appropriate stack manipulations.
 
-   f x y z = y^2 + x^2 − |y|
+    f x y z = y^2 + x^2 − |y|
 
-   f = drop dup dup × swap abs rot3 dup × swap − +
+    f = drop dup dup × swap abs rot3 dup × swap − +
 
-   x y 
-  < dup × > dup dup × swap abs - +
+    < dup × > dup dup × swap abs - +
 
-  < dup × > • × abs - +
+    < dup × > • × abs - +
 
-  _ dup _ × • × abs - +
+    _ dup _ × • × abs - +
 
