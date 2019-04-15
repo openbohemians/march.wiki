@@ -11,16 +11,15 @@ Implementaion wise it is fairly easy for the compiler to substitute references o
 
     drop dup dup × swap abs rot3 dup × swap − +
 
-    < dup × > dup dup × swap abs - +
+    © © × , abs ,, © × , - +
 
     < © × > © © × >< abs - +
 
     , © × , © © × , abs - +
 
-    , sqr , © sqr , abs - +
+    ( © × ),( © × ).abs - +
 
     b b × a a × a abs - +
 
-    b × b a × a 
 
 
