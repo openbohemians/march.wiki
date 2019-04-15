@@ -19,6 +19,8 @@ Implementaion wise it is fairly easy for the compiler to substitute references o
 
     ( © × ),( © × ).abs - +
 
+    sqr` ( sqr` abs` • ) ∆ - + 
+
     b b × a a × a abs - +
 
 
