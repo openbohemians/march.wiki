@@ -9,18 +9,18 @@ Implementaion wise it is fairly easy for the compiler to substitute references o
 
     f x y z = y^2 + x^2 − |y|
 
-    f = drop dup dup × swap abs rot3 dup × swap − +
-
-    dup sqr 
+    drop dup dup × swap abs rot3 dup × swap − +
 
     < dup × > dup dup × swap abs - +
 
-    < dup × > • × abs - +
+    < © × > © © × >< abs - +
 
-    _ dup × 
-    _ dup ( _ dup × _ abs )
-    - +
+    , © × , © © × , abs - +
+
+    , sqr , © sqr , abs - +
 
     b b × a a × a abs - +
+
+    b × b a × a 
 
 
