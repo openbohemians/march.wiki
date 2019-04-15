@@ -11,9 +11,16 @@ Implementaion wise it is fairly easy for the compiler to substitute references o
 
     f = drop dup dup × swap abs rot3 dup × swap − +
 
+    dup sqr 
+
     < dup × > dup dup × swap abs - +
 
     < dup × > • × abs - +
 
-    _ dup _ × • × abs - +
+    _ dup × 
+    _ dup ( _ dup × _ abs )
+    - +
+
+    b b × a a × a abs - +
+
 
