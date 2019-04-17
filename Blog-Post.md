@@ -1,5 +1,7 @@
 To be honest Forth is a fairly barbaric language. Not only for its utter lack of types -- at least that merits simplicity, which is arguably it's prime principle. Worse is the inelegance of the symbols and names chosen, such as `,` as an address assignment operation. But this is fixable, though no one yet has set too astray tradition. Worst of all, however, is the disorientating mental gymnastic of stack manipulation. 
 
+This is because the stack is an implementation detail completely ... from the problem set.
+
 One of the goals of March is to find a better approach for aportioning parameters to functions.
 
 Jon Prudy's paper, "The Importance of Concatenative Language, ... but toward the end he ... a formula relatively easy to code in applicative mathematical notation. The concatenative "sucks".
