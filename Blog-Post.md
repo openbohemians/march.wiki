@@ -60,11 +60,13 @@ All of these "suck".
 
 It later occurred to my the *under* was very similar to using Forth's return stack as a temporary store.
 
-  drop dup r< r< dup * r> dup * r> abs - +
+    drop dup r< r< dup * r> dup * r> abs - +
 
 Forth's ruffian notation shows thru here. We can make it look much nicer by simply removing the `r`.
 
     drop dup < < dup * > dup * > abs - +
+
+    drop < dup * > dup dup * swap abs - +
 
 ... practical utility of the return stack.
 
@@ -86,12 +88,12 @@ Another possibility, again utilizing the return stack, is to change a state of t
 
 A caveat of this approach is that the most efficient and straightforward implementation would reverse the order of return parameters. Of course we could implement it to do otherwise, it would simply be a bit less efficient, at least when executed on a standard stack machine.
 
-    ⊖ ⊕ [( ⊕ × )( ⊕ × )( ABS )] * - +
+    ⊖ ⊕ [ ( ⊕ × ) ( ⊕ × ) ( abs ) ] * - +
 
 The most amazing thing to notice that these two utterly distinct conceptions for achieving the same effect are essentially syntactically identical, the former being a subset of the later easily discernable from the syntax alone.
 
-    [(   ->  |
-    )(   ->  _
-    )] * ->  |
+    [(    =>   |
+    )(    =>   _
+    )] *  =>   |
 
 The final entry would seem to ... but makes perfect sense when we consider that the first notation has no need for embedded recurrence, thus no need for a distinction between start and stop sentinels, and as the former represents but a single *slot-fill* procedure, the later, in effect, labels `*` 
