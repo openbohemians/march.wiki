@@ -102,6 +102,8 @@ Combinators ...
 
     ⊖ [ ( ⊕ × ) ( [ ( ⊕ × ) ( ABS ) ] ^ ) ] * - +
 
+    ⊖ [ ( ⊕ × , [ ( ⊕ × , ABS ) ] ^ ) ] * - +
+
 The most amazing thing to notice that these two utterly distinct conceptions for achieving the same effect are essentially syntactically identical, the former being a subset of the later easily discernible from the syntax alone.
 
     [(    =>   |
