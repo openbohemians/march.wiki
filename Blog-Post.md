@@ -1,24 +1,28 @@
-To be honest Forth is a fairly barbaric language. Not only for its utter lack of types -- at least that merits simplicity, which is arguably it's prime principle. Worse is the inelegance of the symbols and names chosen, such as `,` as an address assignment operation. But this is fixable, though no one yet has set too astray tradition. Worst of all, however, is the disorientating mental gymnastic of stack manipulation. 
+To be honest Forth is a fairly barbaric language. Not only for its utter lack of types (at least that merits simplicity, which is arguably Forth's prime principle), but worse is the inelegance of the symbols and names chosen for built-in words. Examples such as `,` as an address assignment operation and .... And yet this is largely fixable issue, though few have yet to venture too far from tradition. No, worst of all, is the disorientating mental gymnastics of stack manipulation. 
 
-This is because the stack is an implementation detail completely ... from the problem set.
+This is because the stack is an implementation detail completely removed from the problems we are actually trying to solve.
 
-One of the goals of March is to find a better approach for aportioning parameters to functions.
+One of the goals of March is to find a better approach for apportioning parameters to the words that operate on them in order to avoid, at least the most egregious ... of stack manipulations.
 
-Jon Prudy's paper, "The Importance of Concatenative Language, ... but toward the end he ... a formula relatively easy to code in applicative mathematical notation. The concatenative "sucks".
+Jon Prudy's paper, [The Importance of Concatenative Language](), ... but toward the end he ... a formula relatively easy to code in applicative mathematical notation. The concatenative "sucks".
 
     f(x,y,z) = x^2 + y^2 - |y|
 
 Purdy's solution.
 
+    ...
 
-This seemed as good an example of as any, so I set upon to use it as initial fodder for finding a better solution.
-
-
-Fairly it should be
+To be fair the original should be written
 
     f(x,y,z) = x*x + y*y - abs(y)
 
-My first notion was what I termed the *under* adverb. It was a metafunction that took the word that followed it and applied it to the stack parameters below the TOS (top of stack) , and could be compounded to operate further down the stack by repeat invocations.
+To be truly analogous, or Purdy's solutions should be written,
+
+    ...
+
+Nonetheless, this seemed as good a sample as any, so I set upon to use it as initial fodder for finding a better solution.
+
+My first notion was what I termed the *under* adverb. It was a *higher-order function* that took the word that followed it and applied it to the stack parameters below the TOS (top of stack). It could be compounded to operate further down the stack by repeat invocations.
 
     2 3 5 _ *
     6 5
@@ -31,6 +35,7 @@ Combined with swapping, which I notated `~`, any permutation of the stack can be
     EXAMPLE 
 
 Adding drop and dup, made it even less appealing. 
+
 Mentally conjuring up the actual permutations written as repetitions of four operations condensed into 64 or more single character logograms, stretched the boundaries of intuition.
 
 As it turns out the idea of *under* is not a new idea either. In advanced concatenative languages, like Factor and Joy, which have quotations and combinators, it is called `dip`, and is used in more ... manner as a verb.
