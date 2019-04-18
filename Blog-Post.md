@@ -18,7 +18,7 @@ Fairly it should be
 
     f(x,y,z) = x*x + y*y - abs(y)
 
-My first notion was what I termed the *under* adverb. It was a metafunction that took the function that followed it and applied it to the stack parameters below the top. These could further be compounded by repeat invocations.
+My first notion was what I termed the *under* adverb. It was a metafunction that took the word that followed it and applied it to the stack parameters below the TOS (top of stack) , and could be compounded to operate further down the stack by repeat invocations.
 
     2 3 5 _ *
     6 5
@@ -26,37 +26,57 @@ My first notion was what I termed the *under* adverb. It was a metafunction that
     2 3 4 5 _ _ *
     6 4 5
 
-Combined with swapping, Which I notated `~`, any permutation of the stack can be achieved.
+Combined with swapping, which I notated `~`, any permutation of the stack can be achieved. I originally thought this would be all that is needed to resolve the stack gymnastics issue, so much so that I conceived a neat little notation to condense consecutive calls to *under* and *swap* using Chinese hexagrams.
 
-With are fodder 
+    EXAMPLE 
+
+Adding drop and dup, made it even less appealing. 
+Mentally conjuring up the actual permutations written as repetitions of four operations condensed into 64 or more single character logograms, stretched the boundaries of intuition.
+
+As it turns out the idea of *under* is not a new idea either. In advanced concatenative languages, like Factor and Joy, which have quotations and combinators, it is called `dip`, and is used in more ... manner as a verb.
+
+    2 3 5 [ * ] dip
+    6 5
+
+Albeit a bit more awkward for double dipping.
+
+    2 3 4 5 [ [ * ] dip ] dip
+    6 4 5
+
+Languages that support this make considerable claims of its utility, but as it turns out it does little to help are prime test sample. Using under (`_`) we get
 
     drop dup _ _ dup _ _ * dup * ~ abs - +
 
-Adding drop and dup, made it even less appealing. 
+Or alternatively,
 
-Mentally conjuring up the actual permutations written as repitions of four operations condensed into 64 or more single character logograms, streched the boundaries of intuition.
+    drop _ dup _ * dup dup * ~ abs - +
 
-Worse it offered little help.
+With `dip`,
 
-It later occurred to my the *under* was essentially equivalent to the use Forth's return stack as a temporary store.
+    drop [ [ dup * ] dip dup dup * ] dip ~ abs - +
+
+All of these "suck".
+
+
+It later occurred to my the *under* was very similar to using Forth's return stack as a temporary store.
 
   drop dup r< r< dup * r> dup * r> abs - +
 
-Forth's ruffian ... shows thru here.
+Forth's ruffian notation shows thru here. We can make it look much nicer by simply removing the `r`.
 
     drop dup < < dup * > dup * > abs - +
 
-
+... practical utility of the return stack.
 
     ⊖ ⊕ < < ⊕ × > ⊕ × > || - +
 
-⊖ ⊕ ( ⊕ × , ⊕ × , ABS ) *** - +
+    ⊖ ⊕ ( ⊕ × , ⊕ × , ABS ) *** - +
 
-⊖ ( ⊕ × , ( ⊕ × , ABS ) ^^ ) ** - +
+    ⊖ ( ⊕ × , ( ⊕ × , ABS ) ^^ ) ** - +
 
-_ _ ⊖ ⊕
-_ ⊕ × _ ⊕ × _ abs
-_ _ + _ -
+    _ _ ⊖ ⊕
+    _ ⊕ × _ ⊕ × _ abs
+    _ _ + _ -
 
     ⊖ ⊕ | ⊕ × _ ⊕ × _ abs | - +
 
