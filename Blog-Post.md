@@ -72,25 +72,32 @@ Forth's ruffian notation shows thru here. We can make it look much nicer by simp
 
     ⊖ ⊕ < < ⊕ × > ⊕ × > || - +
 
-    ⊖ ⊕ ( ⊕ × , ⊕ × , ABS ) *** - +
-
-    ⊖ ( ⊕ × , ( ⊕ × , ABS ) ^^ ) ** - +
+Another possibility. I then considered an idea I call *slotting*. Instead of `_` being an under adverb, we use it as a slot to be filled in, conceptually sliding the stack into the slotted positions.
 
     _ _ ⊖ ⊕
     _ ⊕ × _ ⊕ × _ abs
     _ _ + _ -
 
+Rather then use carriage-return as a marker, we can use a word. We can also remove any leading slots as these essentially reference the rest of the stack as it is.
+
     ⊖ ⊕ | ⊕ × _ ⊕ × _ abs | - +
 
-Another possibility, again utilizing the return stack, is to change a state of the compiler such that all returned values are put on the return stack instead of the main stack. Another operation would flush the return stack back to the main stack, but only up to the point that the state was changed.
-
-    ⊖ ⊕ </ abs ⊕ × ⊕ × /> - +
+Now, at least, we finally have a fairly readable solution.
 
 A caveat of this approach is that the most efficient and straightforward implementation would reverse the order of return parameters. Of course we could implement it to do otherwise, it would simply be a bit less efficient, at least when executed on a standard stack machine.
 
+Combinators ...
+
+    ⊖ ⊕ ( ⊕ × , ⊕ × , ABS ) *** - +
+
+    ⊖ ( ⊕ × , ( ⊕ × , ABS ) ^^ ) ** - +
+
+
     ⊖ ⊕ [ ( ⊕ × ) ( ⊕ × ) ( abs ) ] * - +
 
-The most amazing thing to notice that these two utterly distinct conceptions for achieving the same effect are essentially syntactically identical, the former being a subset of the later easily discernable from the syntax alone.
+    ⊖ [ ( ⊕ × ) ( [ ( ⊕ × ) ( ABS ) ] ^ ) ] * - +
+
+The most amazing thing to notice that these two utterly distinct conceptions for achieving the same effect are essentially syntactically identical, the former being a subset of the later easily discernible from the syntax alone.
 
     [(    =>   |
     )(    =>   _
