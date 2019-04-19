@@ -99,7 +99,7 @@ A caveat of this approach is that the most efficient and straightforward impleme
 
 Combinators ...
 
-```clojure
+```lisp
     ⊖ ⊕ ( ⊕ × , ⊕ × , ABS ) *** - +
 
     ⊖ ( ⊕ × , ( ⊕ × , ABS ) ^^ ) ** - +
