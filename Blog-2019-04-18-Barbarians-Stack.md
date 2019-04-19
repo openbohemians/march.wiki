@@ -66,23 +66,30 @@ It later occurred to my the *under* was very similar to using Forth's return sta
 
     drop dup r< r< dup * r> dup * r> abs - +
 
-Forth's ruffian notation shows thru here. We can make it look much nicer by simply removing the `r`.
+Forth's barbarous notation stands out here unfortunately. But we can make it read much nicer by simply removing the `r`'s. Of course we sacrifice using `<` ans `>` as the typical less-than and great-than conditionals, but for our purposes we will not concern ourselves with that.
 
     drop dup < < dup * > dup * > abs - +
 
-    drop < dup * > dup dup * swap abs - +
+This is actually fairly nice representation.
 
-... practical utility of the return stack.
+A stickler might argue that it isn't "pure" in that it uses a second stack. Perhaps. But the practical utility of the return stack -- which is there regardless -- I am sure did not go unnoticed by Chuck Moore in the same way. So why not take advantage of it?
 
     ⊖ ⊕ < < ⊕ × > ⊕ × > || - +
 
-Another possibility. I then considered an idea I call *slotting*. Instead of `_` being an under adverb, we use it as a slot to be filled in, conceptually sliding the stack into the slotted positions.
+Another possibility. I then considered an idea I call *slotting*. Instead of `_` being an under adverb, we use it as a slot to be filled in, conceptually sliding the stack into the slotted positions. Let say we do this "sliding" process for each given line. Then,
+
+    _ _ drop dup
+    _ dup * _ dup * _ abs
+    _ _ + _ -
+
 
     _ _ ⊖ ⊕
     _ ⊕ × _ ⊕ × _ abs
     _ _ + _ -
 
-Rather then use carriage-return as a marker, we can use a word. We can also remove any leading slots as these essentially reference the rest of the stack as it is.
+A bit long-winded, but given a moment to digest it, it is very readable -- even obvious.
+
+Rather then use carriage-return as a marker, we can use a word. We can also remove any leading slots as these essentially reference the rest of the stack as it is. Also, for the last line, we can change it to `_ _ _ - +` which does the same thing, but allows us to further condense the representation.
 
     ⊖ ⊕ | ⊕ × _ ⊕ × _ abs | - +
 
