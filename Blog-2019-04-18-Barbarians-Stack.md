@@ -117,3 +117,6 @@ The most amazing thing to notice that these two utterly distinct conceptions for
     )] *  =>   |
 
 The final entry would seem to ... but makes perfect sense when we consider that the first notation has no need for embedded recurrence, thus no need for a distinction between start and stop sentinels, and as the former represents but a single *slot-fill* procedure, the later, in effect, labels `*` 
+
+    square = dup ×
+    f = drop [square] [abs] bi − [square] dip +
