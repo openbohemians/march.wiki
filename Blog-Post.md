@@ -4,21 +4,21 @@ This is because the stack is an implementation detail completely removed from th
 
 One of the goals of March is to find a better approach for apportioning parameters to the words that operate on them in order to avoid, at least the most egregious ... of stack manipulations.
 
-Jon Prudy's paper, [The Importance of Concatenative Language](), ... but toward the end he ... a formula relatively easy to code in applicative mathematical notation. The concatenative "sucks".
+Jon Prudy's paper, [The Importance of Concatenative Language](http://evincarofautumn.blogspot.com/2012/02/why-concatenative-programming-matters.html), ... but toward the end he ... a formula relatively easy to code in applicative mathematical notation. The concatenative "sucks".
 
     f(x,y,z) = x^2 + y^2 - |y|
 
 Purdy's solution.
 
-    ...
+    drop dup dup × swap abs rot3 dup × swap − +
 
-To be fair the original should be written
+To be completely fair comparison the original should be written,
 
     f(x,y,z) = x*x + y*y - abs(y)
 
-To be truly analogous, or Purdy's solutions should be written,
+Or Purdy's solutions should be written,
 
-    ...
+        drop dup 2 ^ swap abs rot3 2 ^ swap − +
 
 Nonetheless, this seemed as good a sample as any, so I set upon to use it as initial fodder for finding a better solution.
 
@@ -60,8 +60,7 @@ With `dip`,
 
     drop [ [ dup * ] dip dup dup * ] dip ~ abs - +
 
-All of these "suck".
-
+All of these "suck". They ... stack manipulation and do nothing to elucidate what we are actually trying to do.
 
 It later occurred to my the *under* was very similar to using Forth's return stack as a temporary store.
 
