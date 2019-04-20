@@ -1,28 +1,29 @@
-To be honest Forth is a fairly barbaric language. Not only for its utter lack of types (at least that merits simplicity, which is arguably Forth's prime principle), but worse for the inelegance of the symbols and names chosen for built-in words. Examples such as `,` used as an address assignment operation and .... Yet this is a fixable issue, though few have yet to venture too far from tradition. No, the worst barbarism is the disorientating mental gymnastics of stack manipulation. `swap`, `dup`, `drop`, `-rot`, `rot3`, &c. 
+To be honest Forth is a fairly barbaric language. Not only for its utter lack of types (at least that merits simplicity, which is arguably Forth's prime principle). Nor just the inelegance of many of the symbols and names chosen for built-in words, such as `,` used as an address assignment operation and .... No, the worst barbarism is the disorientating mental gymnastics of stack manipulation. Ever present words like `swap`, `dup`, `drop`, `-rot`, `rot3`, &c. obfuscate the ...
 
-This is because the stack is an implementation detail completely removed from the problems we are actually trying to solve. Yet to retain all the advantages of concatenativity we are forced to accustom ourselves to it.
+This is because the stack is an implementation detail completely removed from the problems we are actually trying to solve. Yet to retain all the advantages of concatenativity we are forced to deal with it.
 
 Jon Prudy's paper, [The Importance of Concatenative Language](http://evincarofautumn.blogspot.com/2012/02/why-concatenative-programming-matters.html) discusses these advantages, but toward the end he admits a formula relatively easy to represent in applicative mathematical notation,
 
     f(x,y,z) = x^2 + y^2 - |y|
 
-Purdy's stack-based solution is a mouthful.
+But far from elegant in concatenative form. Purdy's stack-based solution is a mouthful.
 
-    drop dup dup × swap abs rot3 dup × swap − +
+    drop dup dup * swap abs rot3 dup * swap − +
 
-Purdy says, "sucks".
+Purdy readily admits this "sucks".
 
-To be completely fair comparison the original should be written,
+To be completely fair, the original should be written,
 
     f(x,y,z) = x*x + y*y - abs(y)
 
-Or Purdy's solutions should be written,
+Or Purdy's solution should be written,
 
-        drop dup 2 ^ swap abs rot3 2 ^ swap − +
+    drop dup 2 ^ swap abs rot3 2 ^ swap − +
 
-Nonetheless, it a very clear example of ... 
+But it makes little difference.
+It a very clear example of the stack barbarism.
 
-One of the goals of March is to find a better approach for apportioning parameters to the words that operate on them, in order to avoid, at least the most egregious accounts of, stack manipulations.
+One of the goals of March is to find a better approach for apportioning parameters to the words that operate on them, in order to avoid excessive stack manipulations.
 
 Purdy's example seemed as good a sample as any, so I set upon to use it as initial fodder for finding a better solution.
 
@@ -34,15 +35,13 @@ My first notion was what I termed the *under* adverb. It was a *higher-order fun
     2 3 4 5 _ _ *
     6 4 5
 
-Combined with swapping, which I notated `~`, any permutation of the stack can be achieved. I originally thought this would be all that is needed to resolve the stack gymnastics issue, so much so that I conceived a neat little notation to condense consecutive calls to *under* and *swap* using Chinese hexagrams.
+Combined with swapping, which I notated `~`, any permutation of the stack can be achieved. I originally thought this would be all that is necessary to resolve the stack gymnastics issue, so much so, that I conceived a neat little notation to condense consecutive calls to *under* and *swap* using Chinese hexagrams.
 
-    EXAMPLE 
+    2 3 5 7 _ 
 
-Adding drop and dup, made it even less appealing. 
+But this proved a red haring. I realized that `drop` and `dup` would also be necessary to truly get all the permutations. And including those did not lend so easily to a snazzy Unicode representation. But more importantly, mentally conjuring up the actual permutations encoded as repetitions of four operations condensed into 64 or more single character logograms, stretched the boundaries of intuition.
 
-Mentally conjuring up the actual permutations written as repetitions of four operations condensed into 64 or more single character logograms, stretched the boundaries of intuition.
-
-As it turns out the idea of *under* is not a new idea either. In advanced concatenative languages, like Factor and Joy, which have quotations and combinators, it is called `dip`, and is used in more ... manner as a verb.
+As it turns out the idea of *under* is not a new idea either. More advanced concatenative languages, like Factor and Joy, have *quotations* and *combinators*. In these languages under is a combinator called `dip`.
 
     2 3 5 [ * ] dip
     6 5
@@ -52,21 +51,23 @@ Albeit a bit more awkward for double dipping.
     2 3 4 5 [ [ * ] dip ] dip
     6 4 5
 
-Languages that support this make considerable claims of its utility, but as it turns out it does little to help are prime test sample. Using under (`_`) we get
+Languages that support this make considerable claims of its utility, but as it turns out niether `dip` nor under do much to help Purdy's example. 
+
+Using under (`_`) we get,
 
     drop dup _ _ dup _ _ * dup * ~ abs - +
 
 Or alternatively,
 
-    drop _ dup _ * dup dup * ~ abs - +
+    drop _ dup _ * dup dup * swap abs - +
 
 With `dip`,
 
-    drop [ [ dup * ] dip dup dup * ] dip ~ abs - +
+    drop [ [ dup * ] dip dup dup * ] dip swap abs - +
 
-All of these "suck". They ... stack manipulation and do nothing to elucidate what we are actually trying to do.
+All of these "suck" too. They remain awash in stack manipulation and do nothing to elucidate what we are actually trying to do.
 
-It later occurred to my the *under* was very similar to using Forth's return stack as a temporary store.
+It later occurred to me that *under* was very similar to using Forth's return stack as a temporary store.
 
     drop dup r< r< dup * r> dup * r> abs - +
 
@@ -74,9 +75,12 @@ Forth's barbarous notation stands out here unfortunately. But we can make it rea
 
     drop dup < < dup * > dup * > abs - +
 
-This is actually fairly nice representation.
+This is actually a fairly nice representation! It ...
 
 A stickler might argue that it isn't "pure" in that it uses a second stack. Perhaps. But the practical utility of the return stack -- which is there regardless -- I am sure did not go unnoticed by Chuck Moore in the same way. So why not take advantage of it?
+
+Combinators ....
+
 
     ⊖ ⊕ < < ⊕ × > ⊕ × > || - +
 
