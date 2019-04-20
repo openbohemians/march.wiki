@@ -1,16 +1,16 @@
-To be honest Forth is a fairly barbaric language. Not only for its utter lack of types (at least that merits simplicity, which is arguably Forth's prime principle), but worse is the inelegance of the symbols and names chosen for built-in words. Examples such as `,` as an address assignment operation and .... And yet this is largely fixable issue, though few have yet to venture too far from tradition. No, worst of all, is the disorientating mental gymnastics of stack manipulation. 
+To be honest Forth is a fairly barbaric language. Not only for its utter lack of types (at least that merits simplicity, which is arguably Forth's prime principle), but worse for the inelegance of the symbols and names chosen for built-in words. Examples such as `,` used as an address assignment operation and .... Yet this is a fixable issue, though few have yet to venture too far from tradition. No, the worst barbarism is the disorientating mental gymnastics of stack manipulation. `swap`, `dup`, `drop`, `-rot`, `rot3`, &c. 
 
-This is because the stack is an implementation detail completely removed from the problems we are actually trying to solve.
+This is because the stack is an implementation detail completely removed from the problems we are actually trying to solve. Yet to retain all the advantages of concatenativity we are forced to accustom ourselves to it.
 
-One of the goals of March is to find a better approach for apportioning parameters to the words that operate on them in order to avoid, at least the most egregious ... of stack manipulations.
-
-Jon Prudy's paper, [The Importance of Concatenative Language](http://evincarofautumn.blogspot.com/2012/02/why-concatenative-programming-matters.html), ... but toward the end he ... a formula relatively easy to code in applicative mathematical notation. The concatenative "sucks".
+Jon Prudy's paper, [The Importance of Concatenative Language](http://evincarofautumn.blogspot.com/2012/02/why-concatenative-programming-matters.html) discusses these advantages, but toward the end he admits a formula relatively easy to represent in applicative mathematical notation,
 
     f(x,y,z) = x^2 + y^2 - |y|
 
-Purdy's solution.
+Purdy's stack-based solution is a mouthful.
 
     drop dup dup × swap abs rot3 dup × swap − +
+
+Purdy says, "sucks".
 
 To be completely fair comparison the original should be written,
 
@@ -20,7 +20,11 @@ Or Purdy's solutions should be written,
 
         drop dup 2 ^ swap abs rot3 2 ^ swap − +
 
-Nonetheless, this seemed as good a sample as any, so I set upon to use it as initial fodder for finding a better solution.
+Nonetheless, it a very clear example of ... 
+
+One of the goals of March is to find a better approach for apportioning parameters to the words that operate on them, in order to avoid, at least the most egregious accounts of, stack manipulations.
+
+Purdy's example seemed as good a sample as any, so I set upon to use it as initial fodder for finding a better solution.
 
 My first notion was what I termed the *under* adverb. It was a *higher-order function* that took the word that followed it and applied it to the stack parameters below the TOS (top of stack). It could be compounded to operate further down the stack by repeat invocations.
 
