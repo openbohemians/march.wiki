@@ -1,8 +1,8 @@
-To be honest Forth is a fairly barbaric language. Not only for its utter lack of types (at least that merits simplicity, which is arguably Forth's prime principle). Nor just the inelegance of many of the symbols and names chosen for built-in words, such as `,` used as an address assignment operation and .... No, the worst barbarism is the disorientating mental gymnastics of stack manipulation. Ever present words like `swap`, `dup`, `drop`, `-rot`, `rot3`, &c. obfuscate the ...
+To be honest Forth is a fairly barbaric language. Not only for its utter lack of types (at least that merits simplicity, which is arguably Forth's prime principle). Nor just the inelegance of many of the symbols and names chosen for built-in words, such as `,` used as an address assignment operation and .... No, the worst barbarism is the disorientating mental gymnastics of stack manipulation. Ever present words like `swap`, `dup`, `drop`, `-rot`, `rot3` obfuscate code.
 
 This is because the stack is an implementation detail completely removed from the problems we are actually trying to solve. Yet to retain all the advantages of concatenativity we are forced to deal with it.
 
-Jon Prudy's paper, [The Importance of Concatenative Language](http://evincarofautumn.blogspot.com/2012/02/why-concatenative-programming-matters.html) discusses these advantages, but toward the end he admits a formula relatively easy to represent in applicative mathematical notation,
+Jon Prudy's paper, [The Importance of Concatenative Language](http://evincarofautumn.blogspot.com/2012/02/why-concatenative-programming-matters.html) discusses these advantages, but toward the end he presentd a function relatively easy to represent in applicative mathematical notation,
 
     f(x,y,z) = x^2 + y^2 - |y|
 
@@ -25,9 +25,11 @@ It a very clear example of the stack barbarism.
 
 One of the goals of March is to find a better approach for apportioning parameters to the words that operate on them, in order to avoid excessive stack manipulations.
 
-Purdy's example seemed as good a sample as any, so I set upon to use it as initial fodder for finding a better solution.
+I had determined that if this could not be achieved to reasonable degree, then I would give up and rely on local vararibles.
 
-My first notion was what I termed the *under* adverb. It was a *higher-order function* that took the word that followed it and applied it to the stack parameters below the TOS (top of stack). It could be compounded to operate further down the stack by repeat invocations.
+Purdy's example seemed as good a sample as any, so I set upon to use it as initial litmus for finding a better solution.
+
+My first idea was what I termed the *under* adverb. It was a *higher-order function* that took the word that followed it and applied it to the stack parameters below the top of stack (TOS). It could be compounded to operate further down the stack by repeat invocations.
 
     2 3 5 _ *
     6 5
@@ -39,7 +41,9 @@ Combined with swapping, which I notated `~`, any permutation of the stack can be
 
     2 3 5 7 _ 
 
-But this proved a red haring. I realized that `drop` and `dup` would also be necessary to truly get all the permutations. And including those did not lend so easily to a snazzy Unicode representation. But more importantly, mentally conjuring up the actual permutations encoded as repetitions of four operations condensed into 64 or more single character logograms, stretched the boundaries of intuition.
+But this proved a red haring. First, I realized that `drop` and `dup` would also be necessary to truly get all the permutations, and including those did not lend so easily to a snazzy Unicode representation. But more importantly, mentally conjuring up the actual permutations encoded as repetitions of these four operations condensed into 64 or more single character logograms, stretched the boundaries of intuition.
+
+All that aside, it actually doesn't prove a very helpful solution.
 
 As it turns out the idea of *under* is not a new idea either. More advanced concatenative languages, like Factor and Joy, have *quotations* and *combinators*. In these languages under is a combinator called `dip`.
 
