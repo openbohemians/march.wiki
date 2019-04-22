@@ -79,13 +79,19 @@ Forth's barbarous notation stands out here unfortunately. But we can make it rea
 
     drop dup < < dup * > dup * > abs - +
 
+    ⊖ ⊕ < < ⊕ × > ⊕ × > || - +
+
 This is actually a fairly nice representation! It ...
 
 A stickler might argue that it isn't "pure" in that it uses a second stack. Perhaps. But the practical utility of the return stack -- which is there regardless -- I am sure did not go unnoticed by Chuck Moore in the same way. So why not take advantage of it?
 
-    ⊖ ⊕ < < ⊕ × > ⊕ × > || - +
+The `dip` combinator is not the only combinator ...
 
-Combinators ...
+    drop [dup *] [abs] bi − [dup *] dip +
+
+And if we can have `bi`, there's no reason we can't have a combinator that distributes three quotes across the stack. Let's call it `trip`.
+
+    drop dup [dup *] [dup *] [abs] trip − +
 
 ```
     ⊖ ⊕ ( ⊕ × , ⊕ × , ABS ) *** - +
@@ -100,9 +106,6 @@ Combinators ...
     ⊖ [ ( ⊕ × , [ ( ⊕ × , ABS ) ] ^ ) ] * - +
 ```
 
-
-    square = dup ×
-    f = drop [square] [abs] bi − [square] dip +
 
 Another possibility. I then considered an idea I call *slotting*. Instead of `_` being an under adverb, we use it as a slot to be filled in, conceptually sliding the stack into the slotted positions. Let say we do this "sliding" process for each given line. Then,
 
