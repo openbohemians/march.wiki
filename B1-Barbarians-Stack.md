@@ -91,11 +91,11 @@ The `dip` combinator is not the only combinator ...
 
 And if we can have `bi`, there's no reason we can't have a combinator that distributes three quotes across the stack. Let's call it `trip`.
 
-    drop dup [dup *] [dup *] [abs] trip − +
+    drop dup [ dup * ] [ dup * ] [ abs ] tri* − +
 
 ...
 
-    drop [ [dup *] [[dup *] [abs] bi]] bip − +
+    drop [ [dup * ] [ [ dup *] [ abs ] bi ] ] bi* − +
 
 ```
     ⊖ ⊕ ( ⊕ × , ⊕ × , ABS ) *** - +
