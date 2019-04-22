@@ -83,10 +83,26 @@ This is actually a fairly nice representation! It ...
 
 A stickler might argue that it isn't "pure" in that it uses a second stack. Perhaps. But the practical utility of the return stack -- which is there regardless -- I am sure did not go unnoticed by Chuck Moore in the same way. So why not take advantage of it?
 
-Combinators ....
-
-
     ⊖ ⊕ < < ⊕ × > ⊕ × > || - +
+
+Combinators ...
+
+```
+    ⊖ ⊕ ( ⊕ × , ⊕ × , ABS ) *** - +
+
+    ⊖ ( ⊕ × , ( ⊕ × , ABS ) ^^ ) ** - +
+
+
+    ⊖ ⊕ [ ( ⊕ × ) ( ⊕ × ) ( abs ) ] * - +
+
+    ⊖ [ ( ⊕ × ) ( [ ( ⊕ × ) ( ABS ) ] ^ ) ] * - +
+
+    ⊖ [ ( ⊕ × , [ ( ⊕ × , ABS ) ] ^ ) ] * - +
+```
+
+
+    square = dup ×
+    f = drop [square] [abs] bi − [square] dip +
 
 Another possibility. I then considered an idea I call *slotting*. Instead of `_` being an under adverb, we use it as a slot to be filled in, conceptually sliding the stack into the slotted positions. Let say we do this "sliding" process for each given line. Then,
 
@@ -109,28 +125,3 @@ Now, at least, we finally have a fairly readable solution.
 
 A caveat of this approach is that the most efficient and straightforward implementation would reverse the order of return parameters. Of course we could implement it to do otherwise, it would simply be a bit less efficient, at least when executed on a standard stack machine.
 
-Combinators ...
-
-```lisp
-    ⊖ ⊕ ( ⊕ × , ⊕ × , ABS ) *** - +
-
-    ⊖ ( ⊕ × , ( ⊕ × , ABS ) ^^ ) ** - +
-
-
-    ⊖ ⊕ [ ( ⊕ × ) ( ⊕ × ) ( abs ) ] * - +
-
-    ⊖ [ ( ⊕ × ) ( [ ( ⊕ × ) ( ABS ) ] ^ ) ] * - +
-
-    ⊖ [ ( ⊕ × , [ ( ⊕ × , ABS ) ] ^ ) ] * - +
-```
-
-The most amazing thing to notice that these two utterly distinct conceptions for achieving the same effect are essentially syntactically identical, the former being a subset of the later easily discernible from the syntax alone.
-
-    [(    =>   |
-    )(    =>   _
-    )] *  =>   |
-
-The final entry would seem to ... but makes perfect sense when we consider that the first notation has no need for embedded recurrence, thus no need for a distinction between start and stop sentinels, and as the former represents but a single *slot-fill* procedure, the later, in effect, labels `*` 
-
-    square = dup ×
-    f = drop [square] [abs] bi − [square] dip +
