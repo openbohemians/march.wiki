@@ -93,6 +93,10 @@ And if we can have `bi`, there's no reason we can't have a combinator that distr
 
     drop dup [dup *] [dup *] [abs] trip − +
 
+...
+
+    drop [ [dup *] [[dup *] [abs] bi]] bip − +
+
 ```
     ⊖ ⊕ ( ⊕ × , ⊕ × , ABS ) *** - +
 
