@@ -130,5 +130,20 @@ Rather then use carriage-return as a marker, we can use a word. We can also remo
 
 Now, at least, we finally have a fairly readable solution.
 
-A caveat of this approach is that the most efficient and straightforward implementation would reverse the order of return parameters. Of course we could implement it to do otherwise, it would simply be a bit less efficient, at least when executed on a standard stack machine.
+A slightly different, but similar approach. Imagine each space between stack items, including the space after the top of the stack, as targets. Then the functions given are applied to each of these targets in order.
 
+    dup drop
+    ( dup * ) ( dup * ) abs
+    + -
+
+To clarify let's insert data.
+
+    2 3 4
+    2 3 dup 4 drop
+    2 3 3
+    2 dup * 3 dup * 3 abs
+    4 9 3
+    4 9 + 3 -
+    10
+    
+A caveat of this approach is that the most efficient and straightforward implementation would reverse the order of return parameters. Of course we could implement it to do otherwise, it would simply be a bit less efficient, at least wh
