@@ -157,3 +157,5 @@ To clarify let's insert data.
     
 
 A caveat of this approach is that the most efficient and straightforward implementation would reverse the order of return parameters. Of course we could implement it to do otherwise, it would simply be a bit less efficient, at least wh
+
+    drop dup abs < :base 2 :pow ^ < :base 2 :pow ^ > + > - 
