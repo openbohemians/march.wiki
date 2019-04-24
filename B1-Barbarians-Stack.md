@@ -151,7 +151,7 @@ To clarify let's insert data.
     10
     
 
-    drop | dup * , dup * + ; abs -
+    drop | ( dup  * ) ( dup * + , abs - )
 
 
     
