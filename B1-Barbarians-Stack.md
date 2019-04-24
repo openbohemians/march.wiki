@@ -136,9 +136,9 @@ A slightly different, but similar approach. Imagine each space between stack ite
     ( dup * ) ( dup * ) abs
     + -
 
-    dup , drop
-    dup * , dup * , abs
-    + , -
+    dup,drop
+    dup *,dup *,abs
+    +,-
 
 To clarify let's insert data.
 
