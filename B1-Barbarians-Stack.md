@@ -2,7 +2,7 @@ To be honest Forth is a fairly barbaric language. Not only for its utter lack of
 
 This is because the stack is an implementation detail completely removed from the problems we are actually trying to solve. Yet to retain all the advantages of concatenativity we are forced to deal with it.
 
-Jon Prudy's paper, [The Importance of Concatenative Language](http://evincarofautumn.blogspot.com/2012/02/why-concatenative-programming-matters.html) discusses these advantages, but toward the end he presentd a function relatively easy to represent in applicative mathematical notation,
+Jon Prudy's paper, [Why Concatenative Programming Matters](http://evincarofautumn.blogspot.com/2012/02/why-concatenative-programming-matters.html) discusses these advantages, but toward the end he presentd a function relatively easy to represent in applicative mathematical notation,
 
     f(x,y,z) = x^2 + y^2 - |y|
 
@@ -136,9 +136,9 @@ A slightly different, but similar approach. Imagine each space between stack ite
     ( dup * ) ( dup * ) abs
     + -
 
-    dup,drop
-    dup *,dup *,abs
-    +,-
+    dup , drop
+    dup * , dup * , abs
+    + , -
 
 To clarify let's insert data.
 
@@ -153,12 +153,13 @@ To clarify let's insert data.
 
     drop | ( dup  * ) ( dup * + , abs - )
 
-    drop | dup * , dup * & abs | - +
-    
+    drop
+    dup * ; dup * , abs
+    - +
+
 
 A caveat of this approach is that the most efficient and straightforward implementation would reverse the order of return parameters. Of course we could implement it to do otherwise, it would simply be a bit less efficient, at least wh
 
-    drop dup abs < :base 2 :pow ^ < :base 2 :pow ^ > + > - 
+    drop ( dup * , ( dup * , abs ) bi ) bi* - +
 
 
-    drop bi* (dup *) (bi (dup *) abs) - +
