@@ -1,3 +1,4 @@
+```forth
 :: HelloWorld
 
 : hello-world
@@ -8,3 +9,4 @@
 
 : `str <- name`str hello-message
   "Hello " name` + ;
+```
