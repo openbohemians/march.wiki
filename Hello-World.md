@@ -8,5 +8,5 @@
   name' hello-message CLI.println ;
 
 : 'string <- name'string hello-message
-  "Hello " name' "." + + ;
+  "Hello, " name' "." + + ;
 ```
