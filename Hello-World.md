@@ -2,11 +2,11 @@
 ::: HelloWorld ;
 
 : hello-world
-  "Hello World!" Stdout.puts ;
+  "Hello World!" write ;
 
 :: String ;
 : name' hello
-  name' hello-message CLI.println ;
+  name' hello-message write ;
 
 :: String <= String ;
 : name' hello-message
