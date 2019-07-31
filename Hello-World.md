@@ -1,12 +1,14 @@
 ```forth
-:: HelloWorld
+::: HelloWorld ;
 
 : hello-world
-  "Hello World!" stdout.puts ;
+  "Hello World!" Stdout.puts ;
 
-: name'string hello
+:: String ;
+: name' hello
   name' hello-message CLI.println ;
 
-: 'string <- name'string hello-message
+:: String <= String ;
+: name' hello-message
   "Hello, " name' "." + + ;
 ```
