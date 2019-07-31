@@ -2,11 +2,11 @@
 :: HelloWorld
 
 : hello-world
-  "Hello World!" CLI.println ;
+  "Hello World!" stdout.puts ;
 
-: name`str hello
-  name` hello-message CLI.println ;
+: name'string hello
+  name' hello-message CLI.println ;
 
-: `str <- name`str hello-message
-  "Hello " name` + ;
+: 'string <- name'string hello-message
+  "Hello " name' "." + + ;
 ```
