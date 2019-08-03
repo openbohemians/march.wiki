@@ -2,8 +2,15 @@ Thus far, you may have noticed, There has been no means for shared state. March 
 
 The problem with state is two-fold.
 
-1. Parallel processes 
-2. Side-effects Reasoning
+The first is conflicts that can arise from parallel processes accessing the same data.
+
+The second is the difficulty of reasoning about state side-effects, as a programmer.
+
+In the first case, the problem is easy to envision. Imagine a group of accounts all looking at the same set of figures and each working on their own calculations based on those figures. If *all* the accountants are merly *reading* the figures, then there is no real issue. They can all merrily calculate away. But, if there is one, or more, accountants involved who's job is to update those figures, then serious issues arise.
+
+...
+
+
 
     : stage
       x real
