@@ -18,3 +18,6 @@ The problem with state is two-fold.
 1. Parallel processes 
 2. Side-effects 
 
+    : inc
+      stage.y' 1 + => stage.y
+      stage commit ;
