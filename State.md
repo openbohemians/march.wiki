@@ -1,6 +1,6 @@
 Thus far, you may have noticed, There has been no means for shared state. March is a *functional language*. Yet state is unavoidable. It is a fact of the real world. 
 
-  state stage
+    state stage
     : x real ;
     : y real ;
 
