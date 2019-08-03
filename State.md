@@ -12,3 +12,9 @@ Given the state such that stage-y is not between 0 and 100, throw an error.
 
      : stage-y
        stage.y ;
+
+The problem with state is two-fold.
+
+1. Parallel processes 
+2. Side-effects 
+
