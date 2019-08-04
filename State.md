@@ -6,11 +6,13 @@ First, is the difficulty of reasoning, as a programmer, about "side-effects" tha
 
 The second is due to conflicts that can arise from parallel processes mutating shared state.
 
-In the first case, let us consider a simple example.
+In the first case, let us consider a simple example using relatively obvious pseudocode.
 
-    f(x) = set(x, 0)
-    g(x) = f(x), print(x)
+    f(x) => x = 0
+    g(x) => f(x) print("x=",x)
+    g(5)
 
+In the typical programming
 
 
 In the second case, the problem is easy to envision. Imagine a group of accounts all looking at the same set of figures and each working on their own calculations based on those figures. If *all* the accountants are merly *reading* the figures, then there is no real issue. They can all merrily calculate away. But, if there is even one accountant involved who's job is to update those figures, then serious issues can arise. When that accountant grabs a pencil, erases an old figure and writes in a new one, all the other accoumtants have to decide how that change effects their calculations and what to do about it.
