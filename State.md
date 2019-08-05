@@ -2,7 +2,7 @@ Thus far, you may have noticed, There has been no means for shared state. March 
 
 The problem with state is two-fold.
 
-First, is the difficulty of reasoning, as a programmer, about "side-effects" that arise from mutatable state.
+First, as a programmer it can be difficult to reason about "side-effects" that arise from mutatable state.
 
 The second is due to conflicts that can arise from parallel processes mutating shared state.
 
