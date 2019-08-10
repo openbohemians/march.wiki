@@ -1,5 +1,8 @@
 Due to the philosophy of letting the computer do the heavy lifting, the March type system is relatively simple.
 
+# Cell / Binary
+
+This is the simpilist data type, and it is a concrete type.
 
 # Numbers
 
@@ -12,6 +15,8 @@ Due to the philosophy of letting the computer do the heavy lifting, the March ty
 Numbers may also be limited in range.
 
     5@[1,100]
+
+Concrete subtypes include z8, ...
 
 # Characters
 
@@ -32,10 +37,6 @@ Concrete forms of List are:
 * Linked List
 * Double Linked List
 * Search Tree (BST)
-
-# Cell / Binary
-
-This is the simpilist data type, and it is a concrete type.
 
 # Named
 
