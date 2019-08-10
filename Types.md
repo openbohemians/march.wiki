@@ -1,7 +1,7 @@
 Due to the philosophy of letting the computer do the heavy lifting, the March type system is relatively simple.
 
 
-## Numbers
+# Numbers
 
     1.200  ;; literal decimal precise to 1 in 1,000
 
@@ -15,9 +15,29 @@ Numbers may also be limited in range.
 
 # Characters
 
+A character (?-gram) is simply a 32-bit cell representing a Unicode codepoint.
+
+A text string is simply a list of characters.
+
+Representing strings as UTF-32 may not be the most efficient, but it is simple.
+
 # Lists
 
-# 
+Lists are the abstract data type... an ordered list of datum.
+
+Concrete forms of List are:
+
+* Array
+* Matrix (?)
+* Linked List
+* Double Linked List
+* Search Tree (BST)
+
+# Cell / Binary
+
+This is the simpilist data type, and it is a concrete type.
+
+# Named
 
 Three varieties, Records, Structures and Hash Maps.
 
