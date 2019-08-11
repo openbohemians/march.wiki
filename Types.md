@@ -10,14 +10,14 @@ Larger binaries called blocks?
 
 ... Erlang like binary ...
 
-    [] 10 +  47 +  96 +
+    [] 10 <+  47 <+  96 <+
 
     [ 10 47 96 ] binary
 
 
 ## Numbers
 
-    1.200  ;; literal decimal precise to 1 in 1,000
+    1.2%3  ;; literal decimal precise to 1 in 1,000
 
     1200e-3
 
@@ -30,7 +30,7 @@ Numbers may also be limited in range.
 
     1 100 1 %
 
-Concrete subtypes include z8, ...
+Concrete subtypes include `8 i`, ...
 
 ## Characters
 
