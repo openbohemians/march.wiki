@@ -46,11 +46,12 @@ Representing strings as UTF-32 may not be the most efficient, but it is simple.
 
 Lists are the abstract data type... an ordered list of datum.
 
-  { 1 2 3 }
+    { 1 2 3 }
 
 Concrete forms of List are:
 
 * Array
+* Tuple
 * Matrix (?)
 * Linked List
 * Double Linked List
@@ -60,13 +61,13 @@ Concrete forms of List are:
 
 Three varieties, Records, Structures and Hash Maps.
 
-  { x:10 y:20 }
+    { x:10 y:20 }
 
-  { x:10 y:20 } rec
+    { x:10 y:20 } rec
 
 ## Trees
 
-
+    TODO
 
 # Patterns
 
