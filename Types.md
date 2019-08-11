@@ -2,7 +2,13 @@ Due to the philosophy of letting the computer do the heavy lifting, the March ty
 
 # Cell / Binary
 
-This is the simpilist data type, and it is a concrete type.
+A *Cell* is simply a binary hunk of memory of specific size. It is the simpilist data type -- all other data types are, in essence, derivative of cells.
+
+CPU architectures operate only on specific cell sizes. Typically 8 bits (a byte), 16 bits, 32 bits and/or 64 bits. CPU architects call this the *word size*. Non-modulo sized cells must be rounded to the nearest greatest CPU word size.
+
+Larger binaries called blocks?
+
+... Erlang like binary ...
 
 # Numbers
 
