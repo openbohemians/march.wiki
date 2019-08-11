@@ -70,13 +70,25 @@ Three varieties, Records, Structures and Hash Maps.
 
 # Patterns
 
+## Numerical Patterns
+
+    1-100%1  ;; integer from 1 to 100
+
+
+## Textual Patterns
+
+March supports two types of textual patterns: *Pictures* and *Regular Expressins*.
+
+The first is inspired by Cobol.
+Pictures...
+
+    "999-AAA-XXXX" pic
+
 Regular Expressions
 
     "/[A-Z]?/" rx
 
-Pictures
 
-    "999-AAA-XXXX" pic
 
 
 One of the powers of patterns are their ability to define constraint types, i.e. type subsets.
