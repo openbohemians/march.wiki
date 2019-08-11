@@ -10,6 +10,11 @@ Larger binaries called blocks?
 
 ... Erlang like binary ...
 
+    [] 10 +  47 +  96 +
+
+    [ 10 47 96 ] to(binary)
+
+
 # Numbers
 
     1.200  ;; literal decimal precise to 1 in 1,000
@@ -19,8 +24,11 @@ Larger binaries called blocks?
     1.2p-3
 
 Numbers may also be limited in range.
-
+    
+    1-100%1
     5@[1,100]
+
+    1 100 1 %
 
 Concrete subtypes include z8, ...
 
