@@ -1,6 +1,6 @@
 Due to the philosophy of letting the computer do the heavy lifting, the March type system is relatively simple.
 
-# Cell / Binary
+## Cell / Binary
 
 A *Cell* is simply a binary hunk of memory of specific size. It is the simpilist data type -- all other data types are, in essence, derivative of cells.
 
@@ -12,10 +12,10 @@ Larger binaries called blocks?
 
     [] 10 +  47 +  96 +
 
-    [ 10 47 96 ] to(binary)
+    [ 10 47 96 ] binary
 
 
-# Numbers
+## Numbers
 
     1.200  ;; literal decimal precise to 1 in 1,000
 
@@ -32,17 +32,21 @@ Numbers may also be limited in range.
 
 Concrete subtypes include z8, ...
 
-# Characters
+## Characters
 
-A character (?-gram) is simply a 32-bit cell representing a Unicode codepoint.
+A character (?-gram) is a 32-bit cell representing a Unicode codepoint.
 
 A text string is simply a list of characters.
 
+    "Hello World"
+
 Representing strings as UTF-32 may not be the most efficient, but it is simple.
 
-# Lists
+## Lists
 
 Lists are the abstract data type... an ordered list of datum.
+
+  { 1 2 3 }
 
 Concrete forms of List are:
 
@@ -52,17 +56,30 @@ Concrete forms of List are:
 * Double Linked List
 * Search Tree (BST)
 
-# Named
+## Named
 
 Three varieties, Records, Structures and Hash Maps.
 
-# Trees
+  { x:10 y:20 }
+
+  { x:10 y:20 } rec
+
+## Trees
 
 
 
 # Patterns
 
-    NNN-AAA-XXXX
+Regular Expressions
+
+    "/[A-Z]?/" rx
+
+Pictures
+
+    "999-AAA-XXXX" pic
+
+
+One of the powers of patterns are their ability to define constraint types, i.e. type subsets.
 
 
 # Type Sets
