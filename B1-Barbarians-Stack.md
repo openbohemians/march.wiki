@@ -20,12 +20,30 @@ Or Purdy's solution should be written,
 
     drop dup 2 ^ swap abs rot3 2 ^ swap − +
 
-But it makes little difference.
-It a very clear example of the stack barbarism.
+But it makes little difference. It a very clear example of the stack barbarism.
+
+
+## Forth's Solution
+
+We might ask ourselves, "What would Chuck do"? Forth has a return stack that can be used for temporary storage.
+
+It later occurred to me that *under* was very similar to using Forth's return stack as a temporary store.
+
+    drop dup r< r< dup * r> dup * r> abs - +
+
+Forth's barbarous notation stands out here unfortunately. But we can make it read much nicer by simply removing the `r`'s. Of course, in doing so, we sacrifice using `<` and `>` as the typical less-than and great-than conditionals, but for our purposes we will not concern ourselves with that.
+
+    drop dup < < dup * > dup * > abs - +
+
+This is actually a fairly nice representation. It ...
+
+A stickler might argue that it isn't "pure" in that it uses a second stack. Perhaps. But the practical utility of the return stack -- which is there regardless -- I am sure did not go unnoticed by Chuck Moore in the same way. So why not take advantage of it?
+
+## 
 
 One of the goals of March is to find a better approach for apportioning parameters to the words that operate on them, in order to avoid excessive stack manipulations.
 
-I had determined that if this could not be achieved to reasonable degree, then I would give up and rely on local vararibles.
+I had determined that if this could not be achieved to reasonable degree, then I would give up and rely on local variables.
 
 Purdy's example seemed as good a sample as any, so I set upon to use it as initial litmus for finding a better solution.
 
@@ -71,19 +89,6 @@ With `dip`,
 
 All of these "suck" too. They remain awash in stack manipulation and do nothing to elucidate what we are actually trying to do.
 
-It later occurred to me that *under* was very similar to using Forth's return stack as a temporary store.
-
-    drop dup r< r< dup * r> dup * r> abs - +
-
-Forth's barbarous notation stands out here unfortunately. But we can make it read much nicer by simply removing the `r`'s. Of course we sacrifice using `<` ans `>` as the typical less-than and great-than conditionals, but for our purposes we will not concern ourselves with that.
-
-    drop dup < < dup * > dup * > abs - +
-
-    ⊖ ⊕ < < ⊕ × > ⊕ × > || - +
-
-This is actually a fairly nice representation! It ...
-
-A stickler might argue that it isn't "pure" in that it uses a second stack. Perhaps. But the practical utility of the return stack -- which is there regardless -- I am sure did not go unnoticed by Chuck Moore in the same way. So why not take advantage of it?
 
 The `dip` combinator is not the only combinator ...
 
