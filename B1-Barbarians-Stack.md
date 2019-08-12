@@ -1,12 +1,10 @@
-To be honest Forth is a fairly barbaric language. Not only for its utter lack of types (at least that merits simplicity, which is arguably Forth's prime principle). Nor just the inelegance of many of the symbols and names chosen for built-in words, such as `,` used as an address assignment operation and .... No, the worst barbarism is the disorientating mental gymnastics of stack manipulation. Ever present words like `swap`, `dup`, `drop`, `-rot`, `rot3` obfuscate code.
+To be honest Forth is a fairly barbaric language. Not only for its utter lack of types (at least that merits simplicity, which is arguably Forth's prime principle). Nor just the inelegance of many of the symbols and names chosen for built-in words, such as `,` used as an address assignment operation and .... No, the worst barbarism is the disorientating mental gymnastics of stack manipulation. Ever present words like `swap`, `dup`, `drop`, `-rot`, `rot3` tend to obfuscate code, not clarify it. And the reason is quite simple. The stack is an implementation detail completely removed from the problem to be solved. Yet to retain all the advantages of concatenativity, we are forced to deal with it.
 
-This is because the stack is an implementation detail completely removed from the problems we are actually trying to solve. Yet to retain all the advantages of concatenativity we are forced to deal with it.
-
-Jon Prudy's paper, [Why Concatenative Programming Matters](http://evincarofautumn.blogspot.com/2012/02/why-concatenative-programming-matters.html) discusses these advantages, but toward the end he presentd a function relatively easy to represent in applicative mathematical notation,
+Jon Prudy's paper, [Why Concatenative Programming Matters](http://evincarofautumn.blogspot.com/2012/02/why-concatenative-programming-matters.html) discusses these advantages, but toward the end he presents a function relatively easy to represent in applicative mathematical notation.
 
     f(x,y,z) = x^2 + y^2 - |y|
 
-But far from elegant in concatenative form. Purdy's stack-based solution is a mouthful.
+But proves far from elegant in concatenative form. Purdy's stack-based solution is a mouthful.
 
     drop dup dup * swap abs rot3 dup * swap − +
 
