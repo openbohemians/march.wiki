@@ -1,4 +1,4 @@
-To be honest Forth is a fairly barbaric language. Not only for its utter lack of types (at least that merits simplicity, which is arguably Forth's prime principle). Nor just the inelegance of many of the symbols and names chosen for built-in words, such as `,` used as an address assignment operation and .... No, the worst barbarism is the disorientating mental gymnastics of stack manipulation. Ever present words like `swap`, `dup`, `drop`, `-rot`, `rot3` tend to obfuscate code, not clarify it. And the reason is quite simple. The stack is an implementation detail completely removed from the problem to be solved. Yet to retain all the advantages of concatenativity, we are forced to deal with it.
+To be honest Forth is a fairly barbaric language. Not only for its utter lack of types (at least that merits simplicity, which is arguably Forth's prime principle). Nor just the inelegance of many of the symbols and names chosen for built-in words (such as `,` used as an address assignment operation). No, the worst barbarism is the disorientating mental gymnastics of stack manipulation. Ever present words like `swap`, `dup`, `drop`, `-rot`, `rot3` tend to obfuscate code, not clarify it. And the reason for this is quite simple. The stack is an implementation detail completely removed from the problem to be solved. Yet to retain all the advantages of concatenativity, we are forced to deal with it.
 
 Jon Prudy's paper, [Why Concatenative Programming Matters](http://evincarofautumn.blogspot.com/2012/02/why-concatenative-programming-matters.html) discusses these advantages, but toward the end he presents a function relatively easy to represent in applicative mathematical notation.
 
@@ -8,9 +8,7 @@ But proves far from elegant in concatenative form. Purdy's stack-based solution 
 
     drop dup dup * swap abs rot3 dup * swap − +
 
-Purdy readily admits this "sucks".
-
-To be completely fair, the original should be written,
+Purdy readily admits this "sucks". Although, to be completely fair, the original should be written,
 
     f(x,y,z) = x*x + y*y - abs(y)
 
@@ -37,7 +35,7 @@ This is actually a fairly nice representation. It ...
 
 A stickler might argue that it isn't "pure" in that it uses a second stack. Perhaps. But the practical utility of the return stack -- which is there regardless -- I am sure did not go unnoticed by Chuck Moore in the same way. So why not take advantage of it?
 
-## 
+## Going Further
 
 One of the goals of March is to find a better approach for apportioning parameters to the words that operate on them, in order to avoid excessive stack manipulations.
 
