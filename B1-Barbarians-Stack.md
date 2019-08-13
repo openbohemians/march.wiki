@@ -27,6 +27,10 @@ It later occurred to me that *under* was very similar to using Forth's return st
 
     drop dup r< r< dup * r> dup * r> abs - +
 
+or
+
+    drop r< dup * r> dup dup * swap abs - +
+
 Forth's barbarous notation stands out here unfortunately. But we can make it read much nicer by simply removing the `r`'s. Of course, in doing so, we sacrifice using `<` and `>` as the typical less-than and great-than conditionals, but for our purposes we will not concern ourselves with that.
 
     drop dup < < dup * > dup * > abs - +
