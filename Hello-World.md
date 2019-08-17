@@ -1,14 +1,15 @@
 ```forth
-::: HelloWorld ;
+::: HelloWorld
 
+:: Console hello-world
 : hello-world
-  "Hello World!" write ;
+  "Hello World!" write
 
-:: String ;
-: name' hello
-  name' hello-message write ;
+:: Console String hello
+: name hello =
+  name hello-message write
 
-:: String <= String ;
-: name' hello-message
-  "Hello, " name' "." + + ;
+:: String = String hello-message
+: name hello-message
+  "Hello, " name "." + + ;
 ```
