@@ -1,15 +1,17 @@
 ```forth
 ::: HelloWorld
 
-:: Console hello-world
+:: Console
 : hello-world
   "Hello World!" write ;
 
-:: Console String hello
-: name hello =
+:: Console 
+   name String ( a person's name )
+: hello
   name hello-message write ;
 
-:: String = String hello-message
-: name hello-message
+:: String =
+   name String ( a person's name )
+: hello-message
   "Hello, " name "." + + ;
 ```
