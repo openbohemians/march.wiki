@@ -3,11 +3,11 @@
 
 :: Console hello-world
 : hello-world
-  "Hello World!" write
+  "Hello World!" write ;
 
 :: Console String hello
 : name hello =
-  name hello-message write
+  name hello-message write ;
 
 :: String = String hello-message
 : name hello-message
