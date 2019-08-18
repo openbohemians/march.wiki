@@ -1,9 +1,8 @@
 ```forth
 ::: HelloWorld
 
-:: Console
 : hello-world
-  "Hello World!" write ;
+  "World" hello ;
 
 :: Console 
    name String ( a person's name )
