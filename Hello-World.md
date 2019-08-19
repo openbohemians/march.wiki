@@ -7,7 +7,7 @@
 :: Console 
    name String ( a person's name )
 : hello
-  name hello-message write ;
+  name :name hello-message write ;
 
 :: String =
    name String ( a person's name )
