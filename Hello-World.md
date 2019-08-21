@@ -4,8 +4,8 @@
 : hello-world
   "World" hello ;
 
-+ Console 
-+ name String ( a person's name )
+:: -Console 
+   oo string :name ( a person's name )
 : hello
   name :name hello-message write ;
 
