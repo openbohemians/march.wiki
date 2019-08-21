@@ -4,13 +4,11 @@
 : hello-world
   "World" hello ;
 
-:: -Console 
-   oo string :name ( a person's name )
+:: -Console String hello ;
 : hello
-  name :name hello-message write ;
+  hello-message write ;
 
-= String
-+ name String ( a person's name )
+:: String <= String hello-message ;
 : hello-message
-  "Hello, " name "." + + ;
+  "Hello, %s." format ;
 ```
