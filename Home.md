@@ -15,7 +15,7 @@
 ## Tutorials
 
 1. [[Hello World]]
-2. [[x^2+y^2-|y|]]
+2. [[x^2+y^2-abs(y)]]
 
 ## Appendix: Development Notes
 
