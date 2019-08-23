@@ -31,9 +31,11 @@ Interestingly, `|` is functionally equivalent to `_` from above, allowing us to 
 
 ```forth
 : x^2+y^2-abs(y)
-  dup * _ dup * & abs
+  dup * _ ( dup * ) & abs
   - + ;
 ```
+
+In this case the extra parenthetical isn't strictly necessary, but it clarifies the intent with `&`.
 
 ## Quotations
 
