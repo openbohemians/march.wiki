@@ -59,4 +59,13 @@ This is far too "parenthetical". But we can be simplified with a bit of syntax s
 
 This is much better.
 
+# Local Variables
+
+```forth
+:: num <= x::num y::num x^2+y^2-abs(y) ;
+: x^2+y^2-abs(y)
+  x dup * y dup * + y abs - ;
+```
+
+
 So which of these to support?
