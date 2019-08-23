@@ -62,8 +62,8 @@ This is much better.
 # Local Variables
 
 ```forth
-:: num = num = x num = y x^2+y^2-abs(y) ;
-: x^2+y^2-abs(y)
+:: num <= num num
+: x^2+y^2-abs(y) ( x y -- r )
   x dup * y dup * + y abs - ;
 ```
 
