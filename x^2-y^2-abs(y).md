@@ -59,6 +59,14 @@ This is far too "parenthetical". But we can be simplified with a bit of syntax s
 
 This is much better.
 
+```forth
+:: num <= num num x^2+y^2-abs(y) ;
+: x^2+y^2-abs(y)
+  $: dup * , ¶: dup * , abs ; ;
+  - + ;
+```
+
+
 # Local Variables
 
 ```forth
