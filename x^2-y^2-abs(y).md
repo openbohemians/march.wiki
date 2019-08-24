@@ -1,5 +1,5 @@
 ```forth
-:: num <= num num x^2+y^2-abs(y) ;
+:: n' <= n' n' x^2+y^2-abs(y) ;
 
 : x^2+y^2-abs(y)
   dup , 
@@ -62,8 +62,8 @@ This is much better.
 # Local Variables
 
 ```forth
-:: num <= num num
-: x^2+y^2-abs(y) ( x y -- r )
+:: n' <= x n' y n'
+: x^2+y^2-abs(y)
   x dup * y dup * + y abs - ;
 ```
 
