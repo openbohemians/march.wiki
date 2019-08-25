@@ -72,7 +72,7 @@ This is much better.
 ```forth
 :: num <= num num x^2+y^2-abs(y) ;
 : x^2+y^2-abs(y)
-  $: dup * , ¶: dup * , abs ; ;
+  $: dup * , ¶: dup * , abs ;¶ ;$
   - + ;
 ```
 
