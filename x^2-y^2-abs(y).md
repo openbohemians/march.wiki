@@ -78,7 +78,7 @@ This is much better.
 ```forth
 :: n' <= x n' y n'
 : x^2+y^2-abs(y)
-  x © * y © * + y abs - ;
+  x x * y y * + y abs - ;
 ```
 
 
