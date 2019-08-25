@@ -13,7 +13,7 @@
 
 : x^2+y^2-abs(y)
   dup , 
-  dup * _ dup * _ abs ,
+  dup * . dup * : abs ,
   + _ - ;
 ```
 
