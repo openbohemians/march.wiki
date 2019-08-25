@@ -2,6 +2,16 @@
 :: n' <= n' n' x^2+y^2-abs(y) ;
 
 : x^2+y^2-abs(y)
+  dup <r <r dup * r> dup * r> abs 
+  - + ;
+```
+
+
+
+```forth
+:: n' <= n' n' x^2+y^2-abs(y) ;
+
+: x^2+y^2-abs(y)
   dup , 
   dup * _ dup * _ abs ,
   + _ - ;
