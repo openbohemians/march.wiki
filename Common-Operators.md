@@ -1,5 +1,8 @@
 # Stack Operators
 
+         Copy (dup)
+         Drop
+
     <~   Swap
     ~>.  Rotate Left. (3)
          Rotate Right (3)
