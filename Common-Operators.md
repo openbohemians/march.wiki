@@ -15,10 +15,10 @@
 
 # List Operators
 
-    <]   Push to top (cons)
-    ]>.  Pop from top
+    [<]   Push to top (cons)
+    [-]  Pop from top
          Copy from top
          Push to bottom
          Pop from bottom
          Copy from bottom
-         Merge
+    [+]  Merge
