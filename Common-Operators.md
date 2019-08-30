@@ -38,3 +38,7 @@
     [|!] Drop bottom ( l' a' [|+] )
     [×]  Merge ( l' 2 × | l' z ×  z' )
     [÷]  Divide
+    @    Get
+    @=   Put
+    @^   Insert
+    @!
