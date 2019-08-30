@@ -1,24 +1,40 @@
+# Math Operators
+
+    +    Add
+         Subtract
+    -+   Left Subtract
+    ×    Multiply
+         Divide
+    ÷×   Left Divide
+         Power
+         Log
+         Exp
+
 # Stack Operators
 
-         Copy (dup)
-         Drop
+    .    Copy (dup)
+    !    Drop
 
-    <~   Swap
-    ~>.  Rotate Left. (3)
-         Rotate Right (3)
+    <>   Swap
+    <~   Rotate Left. (3)
+    ~>   Rotate Right (3)
 
 # Return Stack Operators
 
-    <    Push
-    >    Pop 
-    .>   Copy
+    <+>   Push
+    <->   Pop 
+    <.>   Copy
+    <!>   Drop
 
 # List Operators
 
-    [<]   Push to top (cons)
+    [+]  Push to top (cons)
     [-]  Pop from top
-         Copy from top
-         Push to bottom
-         Pop from bottom
-         Copy from bottom
-    [+]  Merge
+    [¢]  Copy from top
+    [!]  Drop top
+    [|+] Push to bottom
+    [|-] Pop from bottom
+    [|¢] Copy from bottom
+    [|!] Drop bottom ( l' a' [|+] )
+    [×]  Merge ( l' 2 × | l' z ×  z' )
+    [÷]  Divide
