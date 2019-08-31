@@ -1,6 +1,7 @@
 # Math Operators
 
-    N N -- N
+    N N -- N | L N -- L | N L -- L | L L -- L
+
     +    Add
          Subtract
     -+   Left Subtract
@@ -13,10 +14,14 @@
 
 # Stack Operators
 
+    A
     .    Copy (dup)
     !    Drop
 
+    A A
     <>   Swap
+
+    A A A -- A A A
     <~   Rotate Left. (3)
     ~>   Rotate Right (3)
 
