@@ -22,8 +22,8 @@
     <>   Swap
 
     A A A -- A A A
-    <~   Rotate Left. (3)
-    ~>   Rotate Right (3)
+    <<>   Rotate Left. (3)
+    <>>   Rotate Right (3)
 
 # Return Stack Operators
 
