@@ -6,6 +6,10 @@
     : 0 fib = 0 .
     : 1 fib = 1 .
 
-    : _ fib =
+    : z' z+'
+      dup z' -< , 
+          z 0 >= .
+
+    : z+' fib =
       dup 1 - fib 
           2 - fib + .
