@@ -1,10 +1,10 @@
 
 
-    Z = Z fib .
+    : z' fib = z' .
 
-    0 = 0 fib .
-    1 = 1 fib .
+    : 0 fib = 0 .
+    : 1 fib = 1 .
 
-    z' = z' fib
+    : z' fib =
       dup 1 - fib 
           2 - fib + .
