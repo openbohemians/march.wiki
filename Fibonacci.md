@@ -1,10 +1,11 @@
 
 
-    : z' fib = z' .
+    : z' fib = z' 
+      z 0 gte?
 
     : 0 fib = 0 .
     : 1 fib = 1 .
 
-    : z' fib =
+    : _ fib =
       dup 1 - fib 
           2 - fib + .
