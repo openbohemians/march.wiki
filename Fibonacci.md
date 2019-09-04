@@ -8,4 +8,3 @@
     z' = z' fib
       dup 1 - fib 
           2 - fib + .
-
