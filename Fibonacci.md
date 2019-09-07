@@ -1,13 +1,11 @@
 
-    : z' z+'
-      dup z' -< , 
-          z 0 >= .
+    : z' z+' =
+      0 >= .
 
     : z+' fib = z+' .
 
     : 0 fib = 0 .
     : 1 fib = 1 .
-
-    : z+' fib =
+    : _ fib =
       dup 1 - fib 
           2 - fib + .
