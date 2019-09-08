@@ -12,14 +12,16 @@
 
 
 
-
     : type:t' size:z+' v' =
-      case (compile time future?)
-        List
-        DblList
+        BST
+      indexable? if
         Array
         Matrix
-        BST
+      else
+        queueble? if
+          DblList
+        else ( stackable? )
+          List
 
 
     : v' = a' 0 v' .
