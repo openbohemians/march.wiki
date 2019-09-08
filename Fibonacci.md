@@ -23,6 +23,9 @@
         else ( stackable? )
           List
 
+    ( do we coerce or add trait? )
+    : V Z+ @ =
+      ( vi' z+' @ ) coerce
 
     : v' = a' 0 v' .
 
