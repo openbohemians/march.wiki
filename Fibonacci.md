@@ -24,7 +24,7 @@
           List
 
     ( do we coerce or add trait? )
-    : V Z+ @ = ~ subtype .
+    : [t] z+' @ = t .
     : V Z+ @ =
       ~ vi' coerce
       ~ @
