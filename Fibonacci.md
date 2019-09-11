@@ -1,8 +1,7 @@
 
-    : z' z+' =
-      0 >= .
+    :: z' z+' = 0 >= .
 
-    : z+' fib = z+' .
+    :: z+' fib = z+' .
 
     : 0 fib = 0 .
     : 1 fib = 1 .
@@ -24,7 +23,7 @@
           List
 
     ( do we coerce or add trait? )
-    : [t] z+' @ = t .
+    :: [t] z+' @ = t .
     : V Z+ @ =
       ~ vi' coerce
       ~ @
