@@ -27,6 +27,12 @@
       ~ vi' coerce
       ~ @
 
-    :: z+' t' v' = v' z #< t ' .
+    :: z+' t' v' = 
+      z 0 > {
+        v z ##
+        v t '
+      |
+        list' t '
+      } .
 
     : [] = 0 a' v' allot .
