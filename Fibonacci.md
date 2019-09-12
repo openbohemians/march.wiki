@@ -22,7 +22,7 @@
           List
 
     ( do we coerce or add trait? )
-    :: {v} {z+} @ = v z ++ ' .
+    :: V Z+ @ = v z @ .
     : {v} {z+} @ =
       ~ vi' coerce
       ~ @
