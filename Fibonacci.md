@@ -1,7 +1,7 @@
 
-    :: {z+} = {z} 0 >= .
-    :: {z+} fib = {z+} .
+    : {z+} = {z} 0 >= .
 
+    :: {z+} fib = {z+} .
     : 0 fib = 0 .
     : 1 fib = 1 .
     : _ fib =
@@ -22,8 +22,8 @@
           List
 
     ( do we coerce or add trait? )
-    :: v' z+' @ = v z ++ ' .
-    : v' z+' @ =
+    :: {v} {z+} @ = v z ++ ' .
+    : {v} {z+} @ =
       ~ vi' coerce
       ~ @
 
