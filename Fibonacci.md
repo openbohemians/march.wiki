@@ -7,32 +7,3 @@
     : _ fib =
       dup 1 - fib 
           2 - fib + .
-
-
-
-    : type:t' size:z+' v' =
-        BST
-      indexable? if
-        Array
-        Matrix
-      else
-        queueble? if
-          DblList
-        else ( stackable? )
-          List
-
-    ( do we coerce or add trait? )
-    :: V Z+ @ = v z @ .
-    : {v} {z+} @ =
-      ~ vi' coerce
-      ~ @
-
-    :: z+' t' v' = 
-      z 0 > {
-        v z ##
-        v t '
-      |
-        list' t '
-      } .
-
-    : [] = 0 a' v' allot .
