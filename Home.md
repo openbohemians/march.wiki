@@ -17,6 +17,7 @@
 1. [[Hello World]]
 2. [[x^2+y^2-abs(y)]]
 3. [[Fibonacci]]
+4. [[Pattern Matching]]
 
 ## Appendix: Development Notes
 
