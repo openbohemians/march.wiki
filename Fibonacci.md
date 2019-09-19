@@ -9,3 +9,17 @@
       z 1 - fib 
       z 2 - fib + 
     )
+
+
+Although
+
+    Z+ : Z 0 >= .
+
+    fib : Z+ -> Z+ .
+
+    fib : 0 => 0 .
+    fib : 1 => 1 .
+    fib : z =>
+      z 1 - fib 
+      z 2 - fib + 
+    .
