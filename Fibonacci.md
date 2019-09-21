@@ -1,7 +1,7 @@
 
-    : Z+ = Z 0 >= .
+    ( Z+ ) = Z 0 >= .
 
-    :: Z+ fib = Z+ .
+    ( Z+ fib ) = Z+ .
 
     ( 0 fib ) = 0 .
     ( 1 fib ) = 1 .
@@ -21,5 +21,16 @@ Although
     fib : 1 => 1 .
     fib : z =>
       z 1 - fib 
-      z 2 - fib + 
-    .
+      z 2 - fib + .
+
+Or 
+
+    Z+ : Z 0 >= .
+
+    Z+ fib : Z+ .
+
+    0 fib : 0 .
+    1 fib : 1 .
+    z fib :
+      z 1 - fib 
+      z 2 - fib + .
