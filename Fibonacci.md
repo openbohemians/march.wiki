@@ -13,6 +13,7 @@ Who, What, When, Why and How.
       z 2 - fib + 
     )
 
+Order matters here. All definitions of fib utilize the type definition of fib made prior. 
 
 Although
 
@@ -30,10 +31,10 @@ Or
 
     Z+ : Z 0 >= .
 
-    Z+ fib : Z+ .
-
+    Z+ <= Z+ fib :
     0 fib : 0 .
     1 fib : 1 .
     z fib :
       z 1 - fib 
       z 2 - fib + .
+    ;
