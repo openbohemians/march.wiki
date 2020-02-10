@@ -29,12 +29,10 @@ Although
 
 More Forthy?
 
-    : Z+ ( z --
-      z Z 0 >= ;
+    : Z+  Z 0 >= ;
 
-    : 0 fib ;
-    : 1 fib ;
-    : z+ fib 
-      © 1 - fib
-      ~ 2 - fib + ;
-
+    : 0 fib -- 0 ;
+    : 1 fib -- 1 ;
+    : Z+ fib --
+      dup 1 - fib
+      swp 2 - fib + ;
