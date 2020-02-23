@@ -33,6 +33,7 @@ More Forthy?
 
     : 0 fib -- 0 ;
     : 1 fib -- 1 ;
-    : Z+ fib --
-      dup 1 - fib
-      swp 2 - fib + ;
+    : z fib --
+      z Z+ !
+      z 1 - fib
+      z 2 - fib + ;
