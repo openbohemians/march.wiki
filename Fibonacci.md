@@ -3,9 +3,7 @@ Who, What, When, Why and How.
 
     :: Math
 
-    Z+ = Z 0 >= .
-
-    Z+ fib = Z+ .
+    N fib = N .
 
     0 fib = 0 .
     1 fib = 1 .
