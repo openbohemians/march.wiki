@@ -7,9 +7,9 @@ Who, What, When, Why and How.
 
     0 fib = 0 .
     1 fib = 1 .
-    z fib = 
-      z 1 - fib 
-      z 2 - fib + .
+    N fib = 
+      (c) 1 - fib 
+      (s) 2 - fib + .
 
 Order matters here. All definitions of fib utilize the type definition of fib made prior. 
 
