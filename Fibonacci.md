@@ -27,11 +27,8 @@ Although
 
 More Forthy?
 
-    : Z+  Z 0 >= ;
-
-    : 0 fib -- 0 ;
-    : 1 fib -- 1 ;
-    : z fib --
-      z Z+ !
-      z 1 - fib
-      z 2 - fib + ;
+    : 0 fib ; ( no-op )
+    : 1 fib ; ( no-op )
+    : N fib --
+      (c) 1 - fib
+      (s) 2 - fib + ;
