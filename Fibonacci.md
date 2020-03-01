@@ -32,3 +32,13 @@ More Forthy?
     : N fib --
       (c) 1 - fib
       (s) 2 - fib + ;
+
+Well...
+
+    : fib
+      0 -> ,
+      1 -> ,
+      N -> 
+        (c) 1 - fib
+        (s) 2 - fib + ;
+
