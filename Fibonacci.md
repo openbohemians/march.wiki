@@ -42,10 +42,23 @@ Well...
         (s) 2 - fib +
       ) ? ) ? ;
 
+
+Case...
+
     : fib
-      ( ( 0 ? ) ( 0 )
-        ( 1 ? ) ( 1 )
-        ( N ? ) ( 
+      ( ( 0 = ) ( 0 )
+        ( 1 = ) ( 1 )
+        ( N = ) ( 
           (c) 1 - fib
           (s) 2 - fib + )
-      ) case
+      ) case ;
+
+Sub-definitions?
+
+    : fib
+      : 0 0 ;
+      : 1 1 ;
+      : N 
+        (c) 1 - fib
+        (s) 2 - fib + ;
+    ;
