@@ -36,8 +36,9 @@ More Forthy?
 Well...
 
     : fib ( N -- N )
-      0 ( 0 ,
-      1 ( 1 ,
+      (c) 
+      0 = ( 0 ) (
+      1 = ( 1 ) (
         (c) 1 - fib
         (s) 2 - fib +
       ) ? ) ? ;
