@@ -54,12 +54,12 @@ Case...
           (s) 2 - fib + )
       ) case ;
 
-Sub-definitions?
+Quotations, use them!
 
-    : fib
-      : 0 0 ;
-      : 1 1 ;
-      : N 
-        (c) 1 - fib
-        (s) 2 - fib + ;
-    ;
+    ( 0 fib ) ( 0 ) .
+    ( 1 fib ) ( 1 ) .
+    ( z fib ) ( z 0∆1 ) (
+      (c) 1 - fib
+      (s) 2 - fib +
+    ) .
+  
