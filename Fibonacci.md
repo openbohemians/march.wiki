@@ -7,7 +7,7 @@ Who, What, When, Why and How.
 
     0 fib = 0 .
     1 fib = 1 .
-    N fib = 
+    N fib = N :
       (c) 1 - fib 
       (s) 2 - fib + .
 
