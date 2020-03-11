@@ -63,3 +63,9 @@ Quotations, use them!
       (s) 2 - fib +
     ) .
   
+Map reduce...
+
+    : fib
+      [ 1 2 ] -
+      ( fib ) ×
+      ( + ) + .
