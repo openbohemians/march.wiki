@@ -5,9 +5,9 @@ Who, What, When, Why and How.
 
     N fib = N .
 
-    0 fib = 0 .
-    1 fib = 1 .
-    N fib = N :
+    0 = 0 fib .
+    1 = 1 fib .
+    N = N fib :
       (c) 1 - fib 
       (s) 2 - fib + .
 
@@ -19,9 +19,9 @@ Although
 
     fib: Z+ -> Z+ .
 
-    fib: 0 => 0 .
-    fib: 1 => 1 .
-    fib: z =>
+    fib: 0 } 0 .
+    fib: 1 } 1 .
+    fib: z }
       z 1 - fib 
       z 2 - fib + .
 
