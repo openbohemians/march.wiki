@@ -54,13 +54,27 @@ Case...
           (s) 2 - fib + )
       ) case ;
 
-Quotations, use them!
+Or...
 
+    : fib ( N -- N )
+      0 = ( 0 ; )
+      1 = ( 1 ; )
+      N = ( 
+        (c) 1 - fib
+        (s) 2 - fib + ; )
+    ;
+
+
+Quotations, use them!
+ 
+    ( N ) ( 01∆ ) .
+
+    ( N fib ) ( N ) !
     ( 0 fib ) ( 0 ) .
     ( 1 fib ) ( 1 ) .
-    ( z fib ) ( z 0∆1 ) (
-      (c) 1 - fib
-      (s) 2 - fib +
+    ( z fib ) (
+      z 1 - fib
+      z 2 - fib +
     ) .
   
 Map reduce...
