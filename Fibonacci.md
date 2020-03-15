@@ -33,17 +33,6 @@ More Forthy?
       (c) 1 - fib
       (s) 2 - fib + ;
 
-Well...
-
-    : fib ( N -- N )
-      (c) 
-      0 = ( 0 ) (
-      1 = ( 1 ) (
-        (c) 1 - fib
-        (s) 2 - fib +
-      ) ? ) ? ;
-
-
 Case...
 
     : fib
