@@ -1,7 +1,17 @@
 Who, What, When, Why and How.
    
+For comparison a traditional Forth implementation might be written as follows.
 
-    :: Math
+    : fib ( n -- n' )
+      case
+        0 of 0 endof
+        1 of 1 endof
+        dup  1 - fib
+        swap 2 - fib + ;
+      endcase
+
+There is no type checking...
+
 
     N fib = N .
 
@@ -58,7 +68,7 @@ Or...
 
 Quotations, use them!
  
-    ( N ) ( 01∆ ) .
+    ( N ) ( 0∆1 ) .
 
     ( N fib ) ( N ) !
     ( 0 fib ) ( 0 ) .
@@ -70,7 +80,7 @@ Quotations, use them!
   
 Map reduce...
 
-    : fib
+    : _ fib
       [ 1 2 ] -
       ( fib ) ×
       ( + ) + .
