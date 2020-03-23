@@ -7,19 +7,18 @@ For comparison a traditional Forth implementation might be written as follows.
         0 of 0 endof
         1 of 1 endof
         dup  1 - fib
-        swap 2 - fib + ;
-      endcase
+        swap 2 - fib +
+      endcase ;
 
 There is no type checking...
 
-
     N fib = N .
 
-    0 = 0 fib .
-    1 = 1 fib .
-    N = N fib :
-      (c) 1 - fib 
-      (s) 2 - fib + .
+    0 fib = 0 .
+    1 fib = 1 .
+    z fib =
+      z 1 - fib 
+      z 2 - fib + .
 
 Order matters here. All definitions of fib utilize the type definition of fib made prior. 
 
