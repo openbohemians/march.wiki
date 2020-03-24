@@ -12,7 +12,10 @@ For comparison a traditional Forth implementation might be written as follows.
 
 There is no type checking...
 
-    N fib = N .
+    a N = Type .
+    a N = a Bits .
+
+    a N fib = a N .
 
     0 fib = 0 .
     1 fib = 1 .
