@@ -39,6 +39,14 @@ This is actually a fairly nice representation. It ...
 
 A stickler might argue that it isn't "pure" in that it uses a second stack. Perhaps. But the practical utility of the return stack -- which is there regardless -- I am sure did not go unnoticed by Chuck Moore in the same way. So why not take advantage of it?
 
+## Return Modes
+
+Alternative is to have return values go on to a separate stack.
+
+    dup dup * dup *
+    - +
+
+
 ## Going Further
 
 One of the goals of March is to find a better approach for apportioning parameters to the words that operate on them, in order to avoid excessive stack manipulations.
