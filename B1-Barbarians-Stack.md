@@ -43,8 +43,9 @@ A stickler might argue that it isn't "pure" in that it uses a second stack. Perh
 
 Alternative is to have return values go on to a separate stack.
 
-    dup dup * dup *
-    - +
+If we have a word that changes the *return mode* such that results of words don't go on the main stack, but rather a separate result stack, then the definition can be simplified.
+
+    drop dup * dup * - +
 
 
 ## Going Further
