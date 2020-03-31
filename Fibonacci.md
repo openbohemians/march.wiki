@@ -15,7 +15,7 @@ There is no type checking...
     a N = Type .
     a N = a Bits .
 
-    a N fib = a N .
+    a n' fib = a n' .
 
     0 fib = 0 .
     1 fib = 1 .
