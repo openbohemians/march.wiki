@@ -15,7 +15,7 @@ There is no type checking...
     a N = Type .
     a N = a Bits .
 
-    a n' fib = a n' .
+    z fib :: z nat = .
 
     0 fib = 0 .
     1 fib = 1 .
