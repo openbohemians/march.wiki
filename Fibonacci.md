@@ -14,7 +14,7 @@ There is no type checking...
 
     nat = num 0..00 ? .
 
-    z fib :: z nat .
+    nat <= nat .
 
     0 fib = 0 .
     1 fib = 1 .
