@@ -12,9 +12,9 @@ For comparison a traditional Forth implementation might be written as follows.
 
 There is no type checking...
 
-    nat = num 0..00 ? .
+    z ∈ Nat .
 
-    nat <= nat .
+    z <= z .
 
     0 fib = 0 .
     1 fib = 1 .
