@@ -13,13 +13,12 @@ For comparison a traditional Forth implementation might be written as follows.
 There is no type checking...
 
     z ∈ Nat .
-
-    z <= z .
+    z fib ∈ Nat .
 
     0 fib = 0 .
     1 fib = 1 .
-    fib nat = z 1 - fib 
-              z 2 - fib + .
+    z fib = z 1 - fib 
+            z 2 - fib + .
 
 Order matters here. All definitions of fib utilize the type definition of fib made prior. 
 
