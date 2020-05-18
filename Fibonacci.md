@@ -1,5 +1,7 @@
 Who, What, When, Why and How.
-   
+
+# Traditional Forth
+
 For comparison a traditional Forth implementation might be written as follows.
 
     : fib ( n -- n' )
@@ -10,13 +12,34 @@ For comparison a traditional Forth implementation might be written as follows.
         swap 2 - fib +
       endcase ;
 
+Note that many Forth implementations of `endcase` consume the TOS (top of stack), in which case the above example would require a "throw-away" value to be placed just before the `endcase` invocation.
+
 There is no type checking...
+
+# Adding Types
+
+    : fib ( int -- int )
+      (c) 1 - fib
+      (s) 2 - fib + ;
+    : fib ( 1 -- 1 ) ;  ( no-op )
+    : fib ( 0 -- 0 ) ;  ( no-op )
+
+#
+
+    int => int .
+
+    fib = (c) 1 - fib 
+          (s) 2 - fib + .
+    0 fib = 0 .
+    1 fib = 1 .
+
+# 
 
     z ∈ Nat .
     z fib ∈ Nat .
-    
-    z fib = z 1 - fib 
-            z 2 - fib + .
+    z fib = 
+      z 1 - fib 
+      z 2 - fib + .
     0 fib = 0 .
     1 fib = 1 .
 
@@ -26,13 +49,14 @@ Although
 
     Z+: Z 0 >= .
 
-    fib: Z+ -> Z+ .
+    fib: int -> int .
 
-    fib: 0 } 0 .
-    fib: 1 } 1 .
-    fib: z }
-      z 1 - fib 
-      z 2 - fib + .
+    fib: 
+      0 } 0 ,
+      1 } 1 ,
+      z }
+        z 1 - fib 
+        z 2 - fib + .
 
 More Forthy?
 
