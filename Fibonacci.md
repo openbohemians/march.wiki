@@ -24,7 +24,7 @@ There is no type checking...
     : fib ( 1 -- 1 ) ;  ( no-op )
     : fib ( 0 -- 0 ) ;  ( no-op )
 
-#
+# Shared Type Signature
 
     int => int .
 
@@ -33,7 +33,7 @@ There is no type checking...
     0 fib = 0 .
     1 fib = 1 .
 
-# 
+# Localizing Types
 
     z ∈ Nat .
     z fib ∈ Nat .
@@ -52,9 +52,9 @@ Although
     fib: int -> int .
 
     fib: 
-      0 } 0 ,
-      1 } 1 ,
-      z }
+      0 { 0 ,
+      1 { 1 ,
+      z {
         z 1 - fib 
         z 2 - fib + .
 
