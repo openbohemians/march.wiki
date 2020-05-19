@@ -26,8 +26,7 @@ There is no type checking...
 
 # Shared Type Signature
 
-    int => int .
-
+    nat => nat .
     fib = (c) 1 - fib 
           (s) 2 - fib + .
     0 fib = 0 .
