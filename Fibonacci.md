@@ -18,9 +18,16 @@ There is no type checking...
 
 # Adding Types
 
-    : fib ( int -- int )
-      (c) 1 - fib
-      (s) 2 - fib + ;
+    : fib ( nat -- nat )
+      case
+        0 of 0 endof
+        1 of 1 endof
+        (c) 1 - fib
+        (s) 2 - fib +
+      endcase ;
+
+# ?
+
     : fib ( 1 -- 1 ) ;  ( no-op )
     : fib ( 0 -- 0 ) ;  ( no-op )
 
