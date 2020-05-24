@@ -51,6 +51,12 @@ There is no type checking...
 
 Order matters...
 
+    fib z :
+        fib - 1 z
+      + fib - 2 z
+
+
+
 Although
 
     Z+: Z 0 >= .
