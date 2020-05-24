@@ -51,9 +51,12 @@ There is no type checking...
 
 Order matters...
 
-    fib z :
+    fib :
+      0 => 0 ,
+      1 => 1 ,
+      z ->
         fib - 1 z
-      + fib - 2 z
+      + fib - 2 z .
 
 
 
