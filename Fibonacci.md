@@ -103,6 +103,13 @@ Or...
       )
     ;
 
+Blah...
+
+    : fib         -- z
+      z 1 - fib   -- z1
+      z 2 - fib   -- z2
+      z1 z2 +
+
 
 Quotations, use them!
  
