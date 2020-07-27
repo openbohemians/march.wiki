@@ -129,3 +129,13 @@ Map reduce...
       [ 1 2 ] -
       ( fib ) ×
       ( + ) + .
+
+
+More shit...
+
+    <- Natural .
+    -> Natural .
+    : fib 
+      1 - fib
+      2 - fib + .
+
