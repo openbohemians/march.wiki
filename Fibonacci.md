@@ -34,8 +34,9 @@ There is no type checking...
 # Shared Type Signature
 
     nat <= nat .
-    fib = (c) 1 - fib 
-          (s) 2 - fib + .
+    z fib = 
+      z 1 - fib 
+      z 2 - fib + .
     0 fib = 0 .
     1 fib = 1 .
 
