@@ -30,6 +30,9 @@ There is no type checking...
 
     : fib ( 1 -- 1 ) ;  ( no-op )
     : fib ( 0 -- 0 ) ;  ( no-op )
+    : fib ( n -- n ) 
+        (c) 1 - fib
+        (s) 2 - fib + ;
 
 # Shared Type Signature
 
