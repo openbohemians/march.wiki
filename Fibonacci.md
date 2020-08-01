@@ -22,8 +22,8 @@ There is no type checking...
       case
         0 of 0 endof
         1 of 1 endof
-        (c) 1 - fib
-        (s) 2 - fib +
+        dup  1 - fib
+        swap 2 - fib +
       endcase ;
 
 # ?
@@ -31,8 +31,8 @@ There is no type checking...
     : fib ( 1 -- 1 ) ;  ( no-op )
     : fib ( 0 -- 0 ) ;  ( no-op )
     : fib ( n -- n ) 
-        (c) 1 - fib
-        (s) 2 - fib + ;
+        dup  1 - fib
+        swap 2 - fib + ;
 
 # Shared Type Signature
 
@@ -79,7 +79,7 @@ Although
 
 More Forthy?
 
-    : 0 fib ; ( no-op )
+    | 0 | fib ; ( no-op )•
     : 1 fib ; ( no-op )
     : N fib --
       (c) 1 - fib
