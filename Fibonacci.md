@@ -53,12 +53,12 @@ There is no type checking...
 Order matters...
 
     fib :
+      Nat -> Nat ?
       0 => 0 ,
       1 => 1 ,
       z ->
-        fib - 1 z
-      + fib - 2 z .
-
+        + fib - 2 z
+          fib - 1 z .
 
 
 Although
@@ -82,15 +82,14 @@ More Forthy?
       (c) 1 - fib
       (s) 2 - fib + ;
 
-Case...
+Sub-definitions
 
     : fib
-      ( 0 = ( 0 )
-        1 = ( 1 )
-        N = ( 
-          (c) 1 - fib
-          (s) 2 - fib + )
-      ) case ;
+      : 0` ;
+      : 1` ;
+      : N`
+        (c) 1 - fib
+        (s) 2 - fib + ; ;
 
 Or...
 
@@ -98,19 +97,17 @@ Or...
       ( 
         0 = ( ✓ ) ?
         1 = ( ✓ ) ?
-        _ = (
-          (c) 1 - fib
-          (s) 2 - fib + ) ?
+        (c) 1 - fib
+        (s) 2 - fib +
       )
     ;
 
 Blah...
 
-    : fib         -- z
-      z 1 - fib   -- z1
-      z 2 - fib   -- z2
-      z1 z2 +
-
+    : fib 
+      -> z
+      z 1 - fib
+      z 2 - fib + ;
 
 Quotations, use them!
  
