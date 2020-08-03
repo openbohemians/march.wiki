@@ -36,7 +36,6 @@ There is no type checking...
 
 # Shared Type Signature
 
-    nat <= nat .
     z fib = 
       z 1 - fib 
       z 2 - fib + .
@@ -54,15 +53,11 @@ There is no type checking...
     1 fib = 1 .
 
 Order matters...
-
-    fib :
-      Nat -> Nat ?
-      0 => 0 ,
-      1 => 1 ,
-      z ->
-        + fib - 2 z
-          fib - 1 z .
-
+    fib 0 : 0 .
+    fib 1 : 1 .
+    fib z : 
+      + fib - 2 z
+        fib - 1 z .
 
 Although
 
@@ -79,9 +74,9 @@ Although
 
 More Forthy?
 
-    | 0 | fib ; ( no-op )•
-    : 1 fib ; ( no-op )
-    : N fib --
+    | 0 | fib ; ( no-op )
+    | 1 | fib ; ( no-op )
+    | N | fib --
       (c) 1 - fib
       (s) 2 - fib + ;
 
@@ -107,8 +102,7 @@ Or...
 
 Blah...
 
-    : fib 
-      -> z
+    : fib -> z
       z 1 - fib
       z 2 - fib + ;
 
