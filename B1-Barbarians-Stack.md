@@ -39,11 +39,19 @@ This is actually a fairly nice representation. It ...
 
 A stickler might argue that it isn't "pure" in that it uses a second stack. Perhaps. But the practical utility of the return stack -- which is there regardless -- I am sure did not go unnoticed by Chuck Moore in the same way. So why not take advantage of it?
 
-## Return Modes
+## Result Stack
 
-Alternative is to have return values go on to a separate stack.
+Alternative is to have return values go on to a separate result stack, a special word would transfer the result stack back to the main stack (`®`). Stack manipulation words act the same as before.
 
-If we have a word that changes the *return mode* such that results of words don't go on the main stack, but rather a separate result stack, then the definition can be simplified.
+    drop dup dup * dup * ® + -
+
+We can take this further with a simple trick. When the local stack is empty the result stack automatically moves to the main stack. In this way it acts a bit like a FIFO.
+
+    drop dup dup * dup * + -
+
+We could even have a word that changes the *return mode* such that results of words can go on the main stack or the result stack, then the definition can be simplified.
+
+?
 
     drop dup * dup * - +
 
