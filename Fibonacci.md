@@ -28,11 +28,17 @@ There is no type checking...
 
 # ?
 
-    : fib ( 1 -- 1 ) ;  ( no-op )
-    : fib ( 0 -- 0 ) ;  ( no-op )
-    : fib ( n -- n ) 
-        dup  1 - fib
-        swap 2 - fib + ;
+    1 <- 1 : fib .
+    0 <- 0 : fib .
+    n <- n : fib
+         | 1 - fib
+         \ 2 - fib + .
+
+   r <- r r r : f
+            drop
+          | dup *
+          \ abs
+
 
 # Shared Type Signature
 
