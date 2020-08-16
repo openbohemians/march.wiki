@@ -26,19 +26,19 @@ There is no type checking...
         swap 2 - fib +
       endcase ;
 
-# ?
+# Without local variables
 
     1 <- 1 : fib .
     0 <- 0 : fib .
     n <- n : fib
-         | 1 - fib
-         \ 2 - fib + .
+       dup 1 - fib
+           2 - fib + .
 
-   r <- r r r : f
-            drop
-          | dup *
-          \ abs
-
+    r <- r r r : f
+      drop
+      dup abs
+          dup *
+      dup * + -
 
 # Shared Type Signature
 
