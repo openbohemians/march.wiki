@@ -5,12 +5,17 @@ Who, What, When, Why and How.
 For comparison a traditional Forth implementation might be written as follows.
 
     : fib ( n -- n' )
-      case
-        0 of 0 endof
-        1 of 1 endof
-        dup  1 - fib
-        swap 2 - fib +
-      endcase ;
+      dup 0 < if
+        error
+      else
+        case
+          0 of 0 endof
+          1 of 1 endof
+          dup  1 - fib
+          swap 2 - fib +
+        endcase 
+      endif
+
 
 Note that many Forth implementations of `endcase` consume the TOS (top of stack), in which case the above example would require a "throw-away" value to be placed just before the `endcase` invocation.
 
@@ -36,9 +41,11 @@ There is no type checking...
 
     r <- r r r : f
       drop
-      dup abs
-          dup *
-      dup * + -
+      ( = * , { = * , abs } )
+      + -
+
+      x x * y y * y abs + -
+
 
 # Shared Type Signature
 
