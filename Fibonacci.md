@@ -36,8 +36,9 @@ There is no type checking...
     1 <- 1 : fib .
     0 <- 0 : fib .
     n <- n : fib
-       dup 1 - fib
-           2 - fib + .
+       1 - fib ,
+       2 - fib
+       + .
 
     r <- r r r : f
       drop
