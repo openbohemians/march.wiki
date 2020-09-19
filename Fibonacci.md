@@ -41,11 +41,10 @@ There is no type checking...
        + .
 
     r <- r r r : f
-      drop
-      ( = * , { = * , abs } )
-      + -
+      # (= ×) (= ×) (abs) © ® + - .
 
-      x x * y y * y abs + -
+    r <- x/r y/r z/r : f
+      x x * y y * y abs + - .
 
 
 # Shared Type Signature
