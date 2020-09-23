@@ -44,8 +44,12 @@ There is no type checking...
       # (= ×) ((= ×) (abs) ©) ® + - .
 
     r <- x/r y/r z/r : f
-      x x * y y * y abs + - .
+      x x * y y * + y abs - .
 
+      _ = _ = = .
+      _ _ × _ _ × _ abs .
+      _ _ + _ - .
+      
 
 # Shared Type Signature
 
