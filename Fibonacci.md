@@ -40,6 +40,11 @@ There is no type checking...
        2 - fib
        + .
 
+    N <- N fib 
+      _ 1 - fib _ 2 - fib +
+
+
+
     r <- r r r : f
       # (= ×) ((= ×) (abs) ©) ® + - .
 
