@@ -43,7 +43,7 @@ There is no type checking...
 
 
     N <- N fib 
-      ‗ 1 - fib _ 2 - fib +
+      _ 1 - fib ‗ 2 - fib + .
 
 
 
