@@ -47,7 +47,7 @@ There is no type checking...
 
 
 
-    r <- r r r f :
+    r <- ( r r r ) f :
       _ ( = × ) ( ( = × ) ( abs ) © ) ® + - .
 
     r <- x/r y/r z/r : f
