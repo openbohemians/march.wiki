@@ -33,20 +33,22 @@ There is no type checking...
 
 # Without local variables
 
-    1 <- 1 : fib .
-    0 <- 0 : fib .
-    n <- n : fib
+    1 <- 1 fib .
+    0 <- 0 fib .
+    n <- n fib
        1 - fib ,
        2 - fib
        + .
+
+
 
     N <- N fib 
       ‗ 1 - fib _ 2 - fib +
 
 
 
-    r <- r r r : f
-      # (= ×) ((= ×) (abs) ©) ® + - .
+    r <- r r r f :
+      _ ( = × ) ( ( = × ) ( abs ) © ) ® + - .
 
     r <- x/r y/r z/r : f
       x x * y y * + y abs - .
