@@ -41,11 +41,16 @@ There is no type checking...
        n 2 - fib
        + .
 
-# Concurrency
+# Concurrently
 
     : fib
       ( 1 - fib )
       ( 2 - fib ) <> + ;
+      
+
+
+
+
 
 
     N <- N fib 
