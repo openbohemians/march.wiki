@@ -31,15 +31,21 @@ There is no type checking...
         swap 2 - fib +
       endcase ;
 
-# Without local variables
+# Using local variables
 
+    N <- N fib .
     1 <- 1 fib .
     0 <- 0 fib .
-    n <- n fib
-       1 - fib ,
-       2 - fib
+    n <- n fib :
+       n 1 - fib
+       n 2 - fib
        + .
 
+# Concurrency
+
+    : fib
+      ( 1 - fib )
+      ( 2 - fib ) <> + ;
 
 
     N <- N fib 
