@@ -40,8 +40,9 @@ There is no type checking...
        n 1 - fib
        n 2 - fib
        + .
-
 # Concurrently
+
+    | Natural <- Natural | ::
 
     : fib
       ( 1 - fib )
