@@ -36,10 +36,11 @@ There is no type checking...
     N <- N fib .
     1 <- 1 fib .
     0 <- 0 fib .
-    n <- n fib :
-       n 1 - fib
-       n 2 - fib
+    : fib ( n )
+       n" 1 - fib
+       n' 2 - fib
        + .
+
 # Concurrently
 
     | Natural <- Natural | ::
