@@ -31,15 +31,16 @@ There is no type checking...
         swap 2 - fib +
       endcase ;
 
-# Using local variables
+# Using Labels
 
-    N <- N fib .
-    1 <- 1 fib .
-    0 <- 0 fib .
+Labels look like local variables, but they are actually just referential names to objects on the stack. In Forth's tradition of using linguistic terminology, they can be thought of a *pronouns*.
+
+    :: Nat -> Nat ;
+    : fib ( 0 ) ;
+    : fib ( 1 ) ;
     : fib ( n )
        n" 1 - fib
-       n' 2 - fib
-       + .
+       n' 2 - fib + ;
 
 # Concurrently
 
