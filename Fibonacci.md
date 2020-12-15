@@ -23,7 +23,7 @@ There is no type checking...
 
 # Adding Types
 
-    :: n n' : natural
+    :: n n' : natural ;
 
     : fib ( n -- n' )
       case
@@ -36,19 +36,19 @@ There is no type checking...
 # Sigh
 
     :: Nat <- Nat ;
-    : fib ( 0 ) ;
-    : fib ( 1 ) ;
-    : fib ( n )
-       fib - 2 ~
-       fib - 1 = ;
+    n' = 0 fib ;
+    n' = 1 fib ;
+    n' = n fib :
+       : 1 - fib
+       ~ 2 - fib + ;
 
 # Concurrently
 
     | Natural <- Natural | ::
 
-    : fib ( 0 ) ;; no-op
-    : fib ( 1 ) ;; no-op
-    : fib ( n )
+    : fib 0 ;; no-op
+    : fib 1 ;; no-op
+    : fib n ->
       + <> ( fib - 1 , fib - 2 ) ;
       
 
