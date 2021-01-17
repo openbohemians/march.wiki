@@ -42,6 +42,20 @@ There is no type checking...
        : 1 - fib
        ~ 2 - fib + ;
 
+# More Thoughts
+
+    natural ?
+    0 equal ?
+    : fib ;
+
+    natural ?
+    1 equal ?
+    : fib ;
+
+    natural ?
+    : = 1 - fib
+      ~ 2 - fib + ;
+
 # Concurrently
 
     | Natural <- Natural | ::
