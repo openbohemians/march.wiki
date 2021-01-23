@@ -102,7 +102,9 @@ There is no type checking...
     z fib = 
       z 1 - fib 
       z 2 - fib + .
+    0 ∈ Nat .
     0 fib = 0 .
+    1 ∈ Nat .
     1 fib = 1 .
 
 Order matters...
