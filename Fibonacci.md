@@ -66,7 +66,11 @@ There is no type checking...
       + <> ( fib - 1 , fib - 2 ) ;
       
 
-
+    : f
+      drop
+      = * ; = * , abs
+      - + .
+      
 
 
 
