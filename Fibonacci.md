@@ -35,9 +35,9 @@ There is no type checking...
 
 # Sigh
 
-    :: Nat <- Nat ;
-    n' = 0 fib ;
-    n' = 1 fib ;
+    n = natural ;
+    0 = 0 fib ;
+    1 = 1 fib ;
     n' = n fib :
        : 1 - fib
        ~ 2 - fib + ;
