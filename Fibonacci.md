@@ -35,7 +35,11 @@ There is no type checking...
 
 # Sigh
 
-    n = natural ;
+    -n : 0 n - .
+
+    n0 d0 / n1 d1 / * :
+      n0 n1 * d0 d1 * / .
+    
     0 = 0 fib ;
     1 = 1 fib ;
     n' = n fib :
