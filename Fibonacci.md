@@ -26,12 +26,11 @@ There is no type checking...
     :: n n' : natural ;
 
     : fib ( n -- n' )
-      case
-        0 of 0 endof
-        1 of 1 endof
-        dup  1 - fib
-        swap 2 - fib +
-      endcase ;
+      ( 0 : 0 ;
+        1 : 1 ;
+          : = 1 - fib
+            ~ 2 - fib + ;
+      ) case ;
 
 # Sigh
 
