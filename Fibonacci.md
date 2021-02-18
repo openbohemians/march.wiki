@@ -26,11 +26,12 @@ There is no type checking...
     :: n n' : natural ;
 
     : fib ( n -- n' )
-      ( 0 : 0 ;
-        1 : 1 ;
-          : = 1 - fib
-            ~ 2 - fib + ;
-      ) case ;
+      2 max case [ 
+        ( 0 )
+        ( 1 )
+        ( = 1 - fib
+          ~ 2 - fib + )
+      ]
 
 # Sigh
 
