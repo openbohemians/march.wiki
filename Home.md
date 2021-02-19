@@ -8,18 +8,21 @@ March is a Forth. It is not a Forth-like language. Rather it is a language that 
 
 Here is a list of the primary features that March brings to the table that Forth does not support (out of the box at least).
 
-* Namespaces/Modules
 * Static Typing
+* Namespaces / Modules
 * Polymorphism via Multiple Dispatch
-* Quotations
+* Quotations (Lambdas)
 * Token Parsing Words
 * Simplified Stack Manipulation
 * Simplified Control Structures
+* Better String Handling
+* Parallelism / Concurrency Support
 
 Some features still under consideration:
 
 * Guards on word arguments
 * Guards on finite system state
+* Ma thematic Notation Blocks
 
 Note, originally a great deal of thought was given to making March less Forth and more an offspring of Joy, along the lines of Factor, Cat and Kitten. But after *far too much* deliberation it was decided to KISS and keep to the original Forth roots. Other ideas for a more "Joyful" language have been moved to a separate project.
 
