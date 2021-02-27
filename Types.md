@@ -1,5 +1,6 @@
 Due to the philosophy of letting the computer do the heavy lifting, the March type system is relatively simple.
 
+
 ## Cell / Binary
 
 In March a *cell* is simply a binary hunk of memory of *any* specific size. It is the simplist data type -- all other data types are, in essence, derivative of cells.
@@ -17,6 +18,12 @@ Larger binaries called blocks?
     [] 10 <+  47 <+  96 <+
 
     [ 10 47 96 ] binary
+
+## Usage
+
+    : n natural ;
+
+    : fib ( n -- n' )
 
 
 ## Numbers
