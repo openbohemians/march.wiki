@@ -11,7 +11,7 @@ CPU architectures operate only on specific cell sizes. Typically 8 bits (a byte)
 
 # Binary
 
-  00010001 bin be
+  00010001 bin
 
 Larger binaries called blocks?
 
@@ -29,6 +29,12 @@ Larger binaries called blocks?
 
 
 ## Numbers
+
+### Integers
+
+    16#FF 
+
+    0001
 
     1.2%3  ;; literal decimal precise to 1 in 1,000
 
