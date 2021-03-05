@@ -1,7 +1,7 @@
 Due to the philosophy of letting the computer do the heavy lifting, the March type system is relatively simple.
 
 
-## Cell / Binary
+## Cell
 
 In March a *cell* is simply a binary hunk of memory of *any* specific size. It is the simplist data type -- all other data types are, in essence, derivative of cells.
 
@@ -9,7 +9,9 @@ In contrast, for traditional Forth, a cell has a fixed size, usually 16 or 32 bi
 
 CPU architectures operate only on specific cell sizes. Typically 8 bits (a byte), 16 bits, 32 bits and/or 64 bits. CPU architects call this the *word size*. Non-modulo sized cells must be rounded to the nearest greatest CPU word size.
 
+# Binary
 
+  00010001 bin be
 
 Larger binaries called blocks?
 
