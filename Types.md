@@ -9,9 +9,15 @@ In contrast, for traditional Forth, a cell has a fixed size, usually 16 or 32 bi
 
 CPU architectures operate only on specific cell sizes. Typically 8 bits (a byte), 16 bits, 32 bits and/or 64 bits. CPU architects call this the *word size*. Non-modulo sized cells must be rounded to the nearest greatest CPU word size.
 
+## Usage
+
+    : n natural ;
+
+    : fib ( n -- n' )
+
 # Binary
 
-  00010001 bin
+  00010001b2 bin
 
 Larger binaries called blocks?
 
@@ -21,11 +27,6 @@ Larger binaries called blocks?
 
     [ 10 47 96 ] binary
 
-## Usage
-
-    : n natural ;
-
-    : fib ( n -- n' )
 
 
 ## Numbers
