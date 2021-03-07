@@ -27,8 +27,6 @@ Larger binaries called blocks?
 
     [ 10 47 96 ] binary
 
-
-
 ## Numbers
 
 ### Integers
@@ -37,11 +35,21 @@ Larger binaries called blocks?
 
     0001
 
+### Reals
+
     1.2%3  ;; literal decimal precise to 1 in 1,000
 
-    1200e-3
-
     1.2p-3
+
+### Floats
+
+On most systems the concrete floating point types are `Float16`, `Float32`, `Float64`,  and some systems support `Float128`. Float80?
+
+Because of the nature of floating point, floats can only be of the supported concrete sizes -- they cannot have arbitrary sizes. ?
+
+    1200e-3   ;; 1.2
+    1200e+3.  ;; 1200000
+    
 
 Numbers may also be limited in range.
     
