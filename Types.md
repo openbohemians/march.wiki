@@ -31,6 +31,9 @@ Larger binaries called blocks?
 
 ### Integers
 
+Concrete types of integers are `<8 int>`, `<16 int>`, `<32 int>`, `<64 int>` and in some cases `<128 int>`. All other integer sizes are rounded up to the nearest concrete size.
+
+
     16#FF 
 
     0001
