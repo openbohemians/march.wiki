@@ -1,5 +1,7 @@
 Due to the philosophy of letting the computer do the heavy lifting, the March type system is relatively simple.
 
+To understand the type system we must first understand the *stack* versus the *heap*. In March the stack can store and value with a maximum size of the underlying hardware, known as the *word* size. In most cases, this is 64 bits worth of data. However this can be larger using certain *sum types*, for example, emulating a 128 bit integer using two consecutive 64 bit integers on the stack. ...
+
 
 ## Cell
 
