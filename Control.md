@@ -55,6 +55,17 @@ Whereas an Until Loop has the condition at the end, so in this way the loop code
 
     oo #( "four times" i 4 = done? )
 
+## Enumerations
+
+    [ 3 2 3 ] #( print )
+    323
+
+    0 [ 1 2 3 ] #( + )
+    6
+
+Issue here is that enumerations may need to go in reverse order, si how to denote that?
+
+
 ## Conditional Calls
 
 Any function can be made conditional by appending a question mark to it (but only if the function's name isn't predefined with an appended question mark).
