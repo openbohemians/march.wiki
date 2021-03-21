@@ -3,12 +3,11 @@ Copyright (c) 2021
 
 # Introduction
 
-March is a Forth. It is not a Forth-like language. Rather it is a language that builds upon and attempts to improve upon the core designs of Forth itself. So more specifically March is a superset of Forth that sticks to the core principles that set Forth apart as a language
--- small foot-print, clear design, low-level, highly extensible. 
+March is a Forth. To be clear, it is **not** a Forth **like** language. Rather it is a language that builds upon and improves upon the core designs of Forth itself. So more specifically March is a superset of Forth that sticks to the core principles that sets Forth apart as a programming language -- small foot-print, clear design, low-level, highly extensible. 
 
 Here is a list of the primary features that March brings to the table that Forth does not support (out of the box at least).
 
-* Static Typing
+* Gradual Static Typing
 * Namespaces / Modules
 * Polymorphism via Multiple Dispatch
 * Quotations (Lambdas)
@@ -22,9 +21,9 @@ Some features still under consideration:
 
 * Guards on word arguments
 * Guards on finite system state
-* Ma thematic Notation Blocks
+* Mathematic Notation Blocks
 
-Note, originally a great deal of thought was given to making March less Forth and more an offspring of Joy, along the lines of Factor, Cat and Kitten. But after *far too much* deliberation it was decided to KISS and keep to the original Forth roots. Other ideas for a more "Joyful" language have been moved to a separate project.
+Note, originally a great deal of thought was given to making March less a Forth and more an offspring of Joy, along the lines of Factor, Cat and Kitten. But after *far too much* deliberation it was decided to KISS and keep to the original Forth roots. Other ideas for a more "Joyful" language have been moved to a separate project.
 
 # Overview
 
