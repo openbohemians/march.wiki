@@ -1,11 +1,17 @@
-Due to the philosophy of letting the computer do the heavy lifting, the March type system is relatively simple.
+Due to the philosophy of letting the computer do the heavy lifting, the March type system is relatively simple. While it is completely static, it is also gradual thanks to type inference. So it not always necessary to specify types.
 
-To understand the type system we must first understand the *stack* versus the *heap*. In March the stack can store and value with a maximum size of the underlying hardware, known as the *word* size. In most cases, this is 64 bits worth of data. However this can be larger using certain *sum types*, for example, emulating a 128 bit integer using two consecutive 64 bit integers on the stack. ...
+    : sqr ( a -- a' ) = * ;
+
+To understand the type system we must first understand the *stack* versus the *heap*. 
+
+... [explain breifly what a stack is and what the heap is]...
+
+In March the stack can store values with a maximum size supported by the underlying hardware, known as the *word size*. On most systems this is 64 bits worth of data. So types representing values less then this can be stored directly on the stack. Types representing values that are (or could be) larger than this a stored in the *heap* and only a reference pointer to them exists on the stack. However this is not a firm distinction. Exceptions can be made for minimal *sum types*, for example, emulating a 128 bit integer using two consecutive 64 bit integers on the stack. Technically there is no hard rule for this, rather it is made with the consideration that the stack is for computation and the heap is for memory. In fact, the exact choice of where a value resides can depend on the underlying hardware. For instance, a stack machine implemented in hardware may have a relatively small stack and thus it would not be prudent to store extra-large integers as wholes on it. Exactly where to draw the line is an implementation detail, and may even be adjustable bia compiler configuration parameters.
 
 
-## Cell
+## Cell & Block
 
-In March a *cell* is simply a binary hunk of memory of *any* specific size. It is the simplist data type -- all other data types are, in essence, derivative of cells.
+In March a *cell* is simply a binary hunk of memory of *any* specific size that holds a value on the stack. It is the simplist data type -- all other data types are, in essence, derivative of cells.
 
 In contrast, for traditional Forth, a cell has a fixed size, usually 16 or 32 bits, dependent on the underlying architecture and implementation.
 
