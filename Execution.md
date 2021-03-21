@@ -1,0 +1,3 @@
+Running a March program is similar to traditional Forth, however it entails a preprocess -- an initial pass over the code in order to resolve types. In addition March takes advantage of this preprocess to organize code so that words do not have to be defined prior to their usage (a mildly annoying aspect of traditional Forth's single pass operation).
+
+March comes with both an *interpretor* and an optimizing *compiler*. The interpretor is useful for running March program as scripts. They can be run immediately without any startup delay. However they run quite a bit slower than compiled code. Compiled code on the other hand is useful when execution speed is important and when distributing applications.
