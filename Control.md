@@ -74,6 +74,16 @@ Whereas an Until Loop has the condition at the end, so in this way the loop code
 Issue here is that enumerations may need to go in reverse order, si how to denote that?
 
 
+## Sugar
+
+...
+
+    1..3 ># say
+    1
+    2
+    3
+
+
 ## Case Switches
 
    1 ( "A" "B" "C" ) ~ @
