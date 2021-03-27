@@ -74,4 +74,22 @@ Whereas an Until Loop has the condition at the end, so in this way the loop code
 Issue here is that enumerations may need to go in reverse order, si how to denote that?
 
 
+## Case Switches
+
+   1 ( "A" "B" "C" ) ~ @
+   "B"
+
+Which is to say we swap the indexable and address it using `@`.
+
+   1 2 ( ( 9 + ) ( 8 + ) ( 7 +) ) ~ @ exec
+   8
+
+Now if we have multiple conditiins.
+
+   ( ( 1 < ) ( 2 < ) ) 
+   ( ( "A" ) ( "B" ) ) 
+
+? 🤔
+
+
 
