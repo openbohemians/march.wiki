@@ -1,11 +1,11 @@
 March has a single flow control syntax.
 
-    a #( ... )
+    a { ... }
 
 Where `a` is a parameter that shapes the flow of control over the code block. The simplest example of this is true and false conditions. In March `0` is false and `1` is true.
 
-    0 #( "doesn't happen" print )
-    1 #( "does happen" print )
+    0 #{ "doesn't happen" print }
+    1 #{ "does happen" print }
 
 This is actually shorthand for
 
@@ -66,13 +66,4 @@ Whereas an Until Loop has the condition at the end, so in this way the loop code
 Issue here is that enumerations may need to go in reverse order, si how to denote that?
 
 
-## Conditional Calls
-
-Any function can be made conditional by appending a question mark to it (but only if the function's name isn't predefined with an appended question mark).
-
-    1 2 3 0 +?
-    1 2 3 (* or just 1 ? *)
-
-    1 2 3 1 +?
-    1 5
 
