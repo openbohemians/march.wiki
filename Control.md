@@ -19,6 +19,14 @@ Most interestingly, `#` is the iteration function and works on any type that is 
 
 So from the example above we have our first form of control flow -- what is commonly called an *if statement*.
 
+    0 = ! ( "this" ) # ( "not this" ) #
+
+Equivalently,
+
+    0 = ( "this" ) # ! ( "not this" ) #
+
+Sugar?
+
     0 #( "not this" )( "but this" )
 
     a #( ... )( b #( ... )( ... ) )
