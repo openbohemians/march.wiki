@@ -4,7 +4,7 @@ March has a single flow control syntax.
 
 Where `a` is a parameter that shapes the flow of control over the code block. The simplest example of this is true and false conditions. In March `0` is false and `1` is true.
 
-    0 #{ "doesn't happen" print }
+    0 [ "doesn't happen" print ] #
     1 #{ "does happen" print }
 
 This is actually shorthand for
@@ -91,13 +91,15 @@ Issue here is that enumerations may need to go in reverse order, si how to denot
 
 Which is to say we swap the indexable and address it using `@`.
 
-   1 2 ( ( 9 + ) ( 8 + ) ( 7 +) ) ~ @ exec
+   1 2 ( ( 9 + ) ( 8 + ) ( 7 + ) ) ~ @ exec
    8
 
-Now if we have multiple conditiins.
+Now if we have multiple conditions.
 
-   ( ( 1 < ) ( 2 < ) ) 
-   ( ( "A" ) ( "B" ) ) 
+   v [ == ] [
+       1 "A"
+       2 "B"
+     ] #?
 
 ? 🤔
 
