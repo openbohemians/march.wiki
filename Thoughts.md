@@ -25,14 +25,11 @@ Notice that without reliable documentation we don't even know how many arguments
 
 Now instead lets create a mental model of the connectivity. To do this we will work backwords ... creating a tree like structure.
 
-         + 
-        / \
-           -
-          / \
-          swap
-           \/
-           /\
-          *
-         / \
-         dup
-          |
+    -drop               .-dup-*-. .--.
+    -dup-------. .----. |.  `-' swap - -.
+       `-dup-, swap.   `|-------' '--'  +--
+           `-*-' '-abs--|---------------'
+    --------------------'
+
+
+From this, albeit crude, depiction we can clearly see how the stack manipulation words simply facilitate the interconnectivity of the arguments.
