@@ -1,0 +1,38 @@
+Imagine a concatenative programming language that had no stack. Can you? Is it possible?
+
+Essentially, yes it is. Instead of stack manipulation words carrying a semantic of reorganizing data on a stack, we can imbue them with a new sematic of connectivity between outputs and inputs -- returns and arguments -- of functional word definitions.
+
+Let consider the Purdy example.
+
+    drop dup dup * swap abs rot3 dup * swap - +
+
+Our usual mental gymnastic for interpreting this muddy mess of words is to proceed one word at a time constructing a mental image of the data stack.
+
+    Z
+    Y Y
+    Y Y Y
+    Y Y^2
+    Y^2 Y
+    Y^2 |Y|
+    Y^2 |Y| X
+    Y^2 |Y| X X
+    Y^2 |Y| X^2
+    Y^2 X^2 |Y|
+    Y^2 X^2-|Y|
+    Y^2+X^2-|Y|
+   
+Notice that without reliable documentation we don't even know how many arguments we will need when we start. Hence we could not start with a mental notion of `X Y Z`.
+
+Now instead lets create a mental model of the connectivity. To do this we will work backwords ... creating a tree like structure.
+
+         + 
+        / \
+           -
+          / \
+          swap
+           \/
+           /\
+          *
+         / \
+         dup
+          |
