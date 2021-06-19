@@ -1,4 +1,4 @@
-Imagine a concatenative programming language that had no stack. Can you? Is it possible?
+Imagine a concatenative programming language that has no stack. Can you? Is it possible?
 
 Essentially, yes it is. Instead of stack manipulation words carrying a semantic of reorganizing data on a stack, we can imbue them with a new sematic of connectivity between outputs and inputs -- returns and arguments -- of functional word definitions.
 
@@ -31,5 +31,14 @@ Now instead lets create a mental model of the connectivity. To do this we will w
            `-*-' '-abs--|---------------'
     --------------------'
 
-
 From this, albeit crude, depiction we can clearly see how the stack manipulation words simply facilitate the interconnectivity of the arguments.
+
+```dot
+digraph {
+  x1 [Label="drop"]
+  d0 [Label="dup"]
+  d1 [Label="dup]
+  x1
+  d0 -> d1
+}
+```
