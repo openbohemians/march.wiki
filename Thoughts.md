@@ -34,7 +34,7 @@ Now instead lets create a mental model of the connectivity. To do this we will w
 From this, albeit crude, depiction we can clearly see how the stack manipulation words simply facilitate the interconnectivity of the arguments.
 
 ```dot
-digraph {
+digraph example {
   x1 [Label="drop"]
   d0 [Label="dup"]
   d1 [Label="dup]
