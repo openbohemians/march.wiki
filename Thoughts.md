@@ -35,9 +35,9 @@ From this, albeit crude, depiction we can clearly see how the stack manipulation
 
 ```dot
 digraph example {
-  x1 [Label="drop"];
-  d0 [Label="dup"];
-  d1 [Label="dup];
+  x1 [label="drop"];
+  d0 [label="dup"];
+  d1 [label="dup];
   x1;
   d0 -> d1;
 }
