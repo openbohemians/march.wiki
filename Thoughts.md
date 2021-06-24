@@ -4,7 +4,7 @@ Essentially, yes it is. Instead of stack manipulation words carrying a semantic 
 
 Let consider the Purdy example.
 
-    drop dup dup * swap abs rot3 dup * swap - +
+    drop dup dup * swap abs rot dup * swap - +
 
 Our usual mental gymnastic for interpreting this muddy mess of words is to proceed one word at a time constructing a mental image of the data stack.
 
@@ -26,19 +26,15 @@ Notice that without reliable documentation we don't even know how many arguments
 Now instead lets create a mental model of the connectivity. To do this we will work backwords ... creating a tree like structure.
 
     -drop               .-dup-*-. .--.
-    -dup-------. .----. |.  `-' swap - -.
+    -dup-------. .----. |   `-' swap - -.
        `-dup-, swap.   `|-------' '--'  +--
            `-*-' '-abs--|---------------'
-    --------------------'
+    --------------------'rot
 
 From this, albeit crude, depiction we can clearly see how the stack manipulation words simply facilitate the interconnectivity of the arguments.
 
-```dot
-digraph example {
-  x1 [label="drop"];
-  d0 [label="dup"];
-  d1 [label="dup];
-  x1;
-  d0 -> d1;
-}
-```
+    ( ( dup * ) ( ( ( dup * ) ( abs ) ) ¶ ) ) € - +
+
+    ( dup * )+( ( dup * )×( abs ) ) - +
+
+    
