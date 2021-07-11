@@ -33,15 +33,21 @@ Now instead lets create a mental model of the connectivity. To do this we will w
 
 From this, albeit crude, depiction we can clearly see how the stack manipulation words simply facilitate the interconnectivity of the arguments.
 
-    ( ( dup * ) ( ( ( dup * ) ( abs ) ) ¶ ) ) € - +
+    ( ( 2 ^ ) ( ( ( 2 ^ ) ( || ) ) ¶ ) ) € - +
 
-    ( dup * , ( dup * , abs ) ¶ ) § - +
+    ( 2 ^ , ( 2 ^ , || ) ¶ ) § - +
 
-    ~ 2 ^ ~ = 2 ^ ~ | - +
+    ( 2 ^ ; ( 2 ^ , || ) ) - +
 
-    < 2 ^ > = < 2 ^ > | - +
+But is this really necessary?
 
-    = 2 ^ ~ | - ~ 2 ^ +
+    ~ 2 ^ ~ = 2 ^ ~ || - +
+
+    = 2 ^ ~ || - ~ 2 ^ +
+
+    < 2 ^ > = < 2 ^ > || - +
+
+
 
 
     
