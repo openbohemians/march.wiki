@@ -37,6 +37,6 @@ From this, albeit crude, depiction we can clearly see how the stack manipulation
 
     ( dup * , ( dup * , abs ) ¶ ) § - +
 
-     § dup * , ¶ dup * , abs ; ; - +
+    $• dup * , &• dup * , abs • • - +
 
     
