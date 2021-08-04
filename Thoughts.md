@@ -35,6 +35,8 @@ From this, albeit crude, depiction we can clearly see how the stack manipulation
 
     ( ( 2 ^ ) ( ( ( 2 ^ ) ( || ) ) ¶ ) ) € - +
 
+    ( 2 ^ ) ( ( 2 ^ ) ( || ) ¶2 ) €2 - +
+
     ( 2 ^ , ( 2 ^ , || ) ¶ ) § - +
 
     ( 2 ^ ; ( 2 ^ , || ) ) - +
