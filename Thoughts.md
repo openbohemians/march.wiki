@@ -50,6 +50,21 @@ But is this really necessary?
     < 2 ^ > = < 2 ^ > || - +
 
 
+# Arguments
 
+In Forth we *document* arguments.
+
+    : foo ( x y z ) ... ;
+
+Should we follow the same pattern in March?
+
+    : ( x y z ) foo ... ;
+
+...
+
+    : ( x y z )
+    foo ... ;
+
+But...
 
     
