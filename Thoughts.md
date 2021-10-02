@@ -67,4 +67,10 @@ Should we follow the same pattern in March?
 
 But...
 
-    
+    X succ
+      1 +
+    X Y succ
+      +
+
+    1 2 succ
+
