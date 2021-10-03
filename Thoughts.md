@@ -62,15 +62,22 @@ Should we follow the same pattern in March?
 
 ...
 
-    : ( x y z )
+    : ( x y z ) 
     foo ... ;
 
 But...
 
-    X succ
+    X succ :
       1 +
-    X Y succ
+    X Y succ :
       +
 
-    1 2 succ
+This has to be an error, unless we have a way to specify arity. Not sure I want to do that but will consider it. 
+
+One thing we can do though is define compound *phrases*. For example,
+
+    N succ N pred :
+      N
+
+This is very useful for creating optimizations.
 
