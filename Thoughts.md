@@ -83,11 +83,11 @@ This is very useful for creating optimizations.
 
 # Tag Arguments
 
-    : ( principle rate term )
+    : ( principal rate term )
     payment
        ...
 
-    100000 .05 180 payment
+    100000 0.05 180 payment
 
-    100000 :principle .05 :rate 180 :term payment
+    100000 :principal 0.05 :rate 180 :term payment
 
