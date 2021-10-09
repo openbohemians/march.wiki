@@ -81,3 +81,13 @@ One thing we can do though is define compound *phrases*. For example,
 
 This is very useful for creating optimizations.
 
+# Tag Arguments
+
+    : ( principle rate term )
+    payment
+       ...
+
+    100000 .05 180 payment
+
+    100000 :principle .05 :rate 180 :term payment
+
