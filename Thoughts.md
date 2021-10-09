@@ -93,3 +93,17 @@ This is very useful for creating optimizations.
 
     100000 :principal 0.05 12 ÷ :rate 180 :term payment
 
+    : ( term rate ) 
+    payment-growth
+      1 - ~ ^
+
+    : ( term rate )
+    payment-factor
+      = < payment-growth = > * ~ 1 - ÷
+
+    : ( principal term rate )
+    payment
+      payment-factor *
+
+      
+      
