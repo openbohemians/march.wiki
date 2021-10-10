@@ -106,4 +106,20 @@ This is very useful for creating optimizations.
       payment-factor *
 
       
-      
+# ?
+
+    : rate @ number
+
+    : term @ number
+
+    : principal @ number
+
+    : growth
+      rate 1 - term *
+
+    : factor
+      growth growth 1 - ÷ rate ×
+
+    : payment
+      principal factor ×
+
