@@ -123,3 +123,17 @@ This is very useful for creating optimizations.
     : payment
       principal factor ×
 
+# ?
+
+    : n @ number ;
+
+    :? n 2 > ;
+    : fib
+      n 1 - {| n | fib }
+      n 2 - {| n | fib } +
+
+    :: n 0? ;
+    : fib 0 ;
+
+    :: n 1? ;
+    : fib 1 ;
