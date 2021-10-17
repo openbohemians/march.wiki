@@ -83,23 +83,26 @@ This is very useful for creating optimizations.
 
 # Tag Arguments
 
-    -- p(r(r-1)^t)/((r-1)^t-1)
+    -- p(r(r+1)^t)/((r+1)^t-1)
     : ( principal term rate )
     payment
-       = < 1 - ~ ^ = >
+       = < 1 + ~ ^ = >
        * ~ 1 - ÷ * ;
 
     100000 180 0.05 12 ÷ payment
 
     100000 :principal 0.05 12 ÷ :rate 180 :term payment
 
+
+# ?
+
     : ( term rate ) 
     payment-growth
-      1 - ~ ^
+      1 + ~ ^
 
     : ( term rate )
     payment-factor
-      = < payment-growth = > * ~ 1 - ÷
+      = <• payment-growth = 1 - ÷ •> ×
 
     : ( principal term rate )
     payment
