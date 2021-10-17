@@ -100,6 +100,10 @@ This is very useful for creating optimizations.
     payment-growth
       1 + ~ ^
 
+    : ( principal rate )
+    payment-interest
+      ×
+
     : ( term rate )
     payment-factor
       = <• payment-growth = 1 - ÷ •> ×
@@ -128,9 +132,9 @@ This is very useful for creating optimizations.
 
 # ?
 
-    : n @ number ;
+    : n @ integer ;
 
-    :? n 2 > ;
+    :: n 1 > ;
     : fib
       n 1 - {| n | fib }
       n 2 - {| n | fib } +
