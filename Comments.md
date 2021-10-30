@@ -11,6 +11,15 @@ Line Comments are comments that starts with a line comment token and ends when t
 Multiline comments start with a multiline comment token and end with the same comment token.
 
     ---
-    This is a block comment.
+    This is a multiline comment.
     ---
+
+These are most often used to document word definitions.
+
+# Interline Comments
+
+Interline comments are most often used to comment out sections of code.
+
+   dosomething (- log -)
+
 
