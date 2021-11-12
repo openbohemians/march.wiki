@@ -28,8 +28,8 @@ There is no type checking...
     fib ( 0 -- 0 ) ;
     fib ( 1 -- 1 ) ;
     fib ( n -- n' ) :
-      = 1 - fib
-      ~ 2 - fib + ;
+      = 1 - fib₁
+      ~ 2 - fib₁ + ;
 
 # Sigh
 
