@@ -25,11 +25,11 @@ There is no type checking...
 
     :: n n' : natural ;
 
-    fib ( 0 -- 0 ) ;
-    fib ( 1 -- 1 ) ;
-    fib ( n -- n' ) :
-      =¹ 1 -² fib¹
-      ~² 2 -² fib¹ +² ;
+    : fib ( 0 -- 0 ) ;
+    : fib ( 1 -- 1 ) ;
+    : fib ( n -- n' ) :
+      = 1 - fib
+      ~ 2 - fib + ;
 
 # Sigh
 
