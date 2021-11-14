@@ -54,7 +54,9 @@ There is no type checking...
 
 # More Thoughts
 
-    :: natural -> natural : 0 ? ;
+    :+ natural -> natural ;
+
+    :- 0 ? ;
     : fib ;
 
     ? dup natural? ~ 1 equal? and ;
@@ -67,20 +69,12 @@ There is no type checking...
 
 # Concurrently
 
-    | Natural <- Natural | ::
+    Natural <- Natural ::
 
     : fib 0 ;; no-op
     : fib 1 ;; no-op
     : fib n ->
       + <> ( fib - 1 , fib - 2 ) ;
-      
-
-    : f
-      drop
-      = * ; = * , abs
-      - + .
-      
-
 
 
 
