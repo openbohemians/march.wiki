@@ -54,16 +54,15 @@ There is no type checking...
 
 # More Thoughts
 
-    natural ?
-    0 equal ?
+    ? dup natural 0 equal and ;
     : fib ;
 
-    natural ?
-    1 equal ?
+    ? dup natural 1 equal and ;
     : fib ;
 
-    natural ?
-    : = 1 - fib
+    ? natural ;
+    : fib
+      = 1 - fib
       ~ 2 - fib + ;
 
 # Concurrently
