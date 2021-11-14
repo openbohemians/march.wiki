@@ -54,10 +54,10 @@ There is no type checking...
 
 # More Thoughts
 
-    ? dup natural 0 equal and ;
+    :: natural -> natural : 0 ? ;
     : fib ;
 
-    ? dup natural 1 equal and ;
+    ? dup natural? ~ 1 equal? and ;
     : fib ;
 
     ? natural ;
