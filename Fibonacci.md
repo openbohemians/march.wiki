@@ -23,11 +23,11 @@ There is no type checking...
 
 # Adding Types
 
-    :: n n' : natural ;
+    : n as natural ;
 
     : fib ( 0 -- 0 ) ;
     : fib ( 1 -- 1 ) ;
-    : fib ( n -- n' ) :
+    : fib ( n -- n' )
       = 1 - fib
       ~ 2 - fib + ;
 
@@ -46,17 +46,11 @@ There is no type checking...
        ~ 2 - fib + ;
 
 
-    f :
-      _ _ drop
-      dup ( dup dup )
-      * * _
-      + -
-
 # More Thoughts
 
-    :+ natural -> natural ;
+    :: natural -> natural ;
 
-    :- 0 ? ;
+    :+ 0 ;
     : fib ;
 
     ? dup natural? ~ 1 equal? and ;
