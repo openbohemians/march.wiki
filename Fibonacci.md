@@ -39,24 +39,23 @@ There is no type checking...
       n0 n1 * d0 d1 * / .
     
 
-    0 = 0 fib ;
-    1 = 1 fib ;
-    n' = n fib :
+    0  = 0 fib ;
+    1  = 1 fib ;
+    n' <- n fib :
        : 1 - fib
        ~ 2 - fib + ;
-
 
 # More Thoughts
 
     :: natural -> natural ;
 
-    :+ 0 ;
+    :- 0 ;
     : fib ;
 
-    ? dup natural? ~ 1 equal? and ;
+    :- 1 equal? ;
     : fib ;
 
-    ? natural ;
+    :- ;
     : fib
       = 1 - fib
       ~ 2 - fib + ;
