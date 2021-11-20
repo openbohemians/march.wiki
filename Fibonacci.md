@@ -47,15 +47,15 @@ There is no type checking...
 
 # More Thoughts
 
-    :: natural -> natural ;
+    :: n {: u* ;
 
-    :- 0 ;
+    :- 0 -> 0 ;
     : fib ;
 
-    :- 1 equal? ;
+    :- 1 -> 1 ;
     : fib ;
 
-    :- u* ;
+    :- n -> n' ;
     : fib
       = 1 - fib
       ~ 2 - fib + ;
