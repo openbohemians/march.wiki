@@ -49,13 +49,13 @@ There is no type checking...
 
     :: n {: u* ;
 
-    :- 0 -> 0 ;
+    :- ( 0 -> 0 ) ;
     : fib ;
 
-    :- 1 -> 1 ;
+    :- ( 1 -> 1 ) ;
     : fib ;
 
-    :- n -> n' ;
+    :- ( n -> n' ) -:
     : fib
       = 1 - fib
       ~ 2 - fib + ;
