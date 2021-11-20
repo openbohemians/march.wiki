@@ -23,7 +23,7 @@ There is no type checking...
 
 # Adding Types
 
-    : n as natural ;
+    : n as u0 ;
 
     : fib ( 0 -- 0 ) ;
     : fib ( 1 -- 1 ) ;
@@ -55,7 +55,7 @@ There is no type checking...
     :- 1 equal? ;
     : fib ;
 
-    :- ;
+    :- u* ;
     : fib
       = 1 - fib
       ~ 2 - fib + ;
