@@ -55,10 +55,15 @@ There is no type checking...
     :- ( 1 -> 1 ) ;
     : fib ;
 
-    :- ( n -> n' ) -:
-    : fib
+    u* <- u* fib .
+
+    _ fib :
       = 1 - fib
       ~ 2 - fib + ;
+
+    1 <- 1 fib ;
+
+    0
 
 # Concurrently
 
