@@ -49,11 +49,19 @@ There is no type checking...
 
     :: n {: u* ;
 
-    :- ( 0 -> 0 ) ;
+    :- 0 .
     : fib ;
 
-    :- ( 1 -> 1 ) ;
+    :- 1 .
     : fib ;
+
+    :- u* .
+    : fib
+      = 1 - fib
+      ~ 2 - fib + ;
+
+# Another Idea
+
 
     u* <- u* fib .
 
