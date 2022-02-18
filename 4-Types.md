@@ -11,8 +11,8 @@ Fundamentally a type is a name given to a data structure which itself is defined
 It may be surprising to learn that a type is little more than a label, or a "tag" in compiler parlance. It provides a name for what a piece of data is, but nothing more. It is only through implementation, via word definitions (functions), does a type take on a semantic significance and concrete substantiation.
 
 ```
-: hour` <- int` hour
-  24 mod
+: hour ( int )
+  24 mod ;
 
 : minute` <- int` minute
   60 mod
