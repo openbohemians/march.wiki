@@ -1,8 +1,11 @@
-
-  : a as pic 9.99 ;
-  : b as text ;
+```
+: a pic 9.99 ;
+: b text ;
 
 : foo
   | a b -> b a |
+```
 
+```
     [ _ * ]
+```
