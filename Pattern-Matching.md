@@ -1,9 +1,10 @@
 ```
-: a pic 9.99 ;
-: b text ;
+: mo3 3 mod 0? :- nat ;
+: mo5 5 mod 0? :- nat ;
 
-: foo
-  | a b -> b a |
+: euler1 + :- int mo3 ;
+: euler1 + :- int mo5 ;
+
 ```
 
 ```
