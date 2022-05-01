@@ -1,4 +1,10 @@
 ```
+:- [ int nat ] ?
+  dup 3 mod ~ 5 mod or 
+  [ + ] [ drop ] ifte ;
+```
+
+```
 :- [ nat ] ? ;
 : mo3 3 mod 0? ;
 : mo5 5 mod 0? ;
