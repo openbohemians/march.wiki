@@ -5,17 +5,17 @@
 ```
 
 ```
-:- [ nat ] ? ;
+:= nat ;
 : mo3 3 mod 0? ;
 : mo5 5 mod 0? ;
 
-:- [ int mo3 ] ? ;
+:= int mo3 ;
 : euler1 + ;
 
-:- [ int mo5 ] ? ;
+:= int mo5 ;
 : euler1 + ;
 
-:- [ int nat ] ? ;
+:= int nat ;
 : euler1 drop ;
 ```
 
