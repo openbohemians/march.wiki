@@ -1,7 +1,12 @@
 ```
+nat => bool .
+mo3 == 3 mod 0? .
+mo5 == 5 mod 0? .
 int nat => int .
 euler == drop .
-int [ 3 mod 0? ] => int .
+int mo3 => int .
+euler1 == + .
+int mo5 => int .
 euler1 == + .
 ```
 
