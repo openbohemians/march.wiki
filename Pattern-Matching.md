@@ -21,9 +21,15 @@ int nat euler1 —> int : drop ;
 
 ```
 
-[ Persone name ]
-  10 + @ ;
-  
+=> struct .
+Person == {
+  name: 40 String
+  dob: Date
+}
+
+{ dob } => int .
+age == dob year today year - .
+
 
     [ _ * ]
 ```
