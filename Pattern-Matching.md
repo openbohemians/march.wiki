@@ -22,10 +22,11 @@ int nat euler1 —> int : drop ;
 ```
 
 => struct .
-Person == {
-  name: 40 String
-  dob: Date
-}
+:: Person
+new : {
+  name: 40 String,
+  dob: 2022-10-12
+} struct
 
 { dob } => int .
 age == dob year today year - .
