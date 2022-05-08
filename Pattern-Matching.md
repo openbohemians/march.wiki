@@ -51,6 +51,7 @@ Structural matching is very flexible…
 > 'Tom'
 ```
 
+```
 => struct .
 :: Person
 new : {
@@ -69,7 +70,7 @@ Array patterns
     [ _ * ]
 ```
 
-Q: Do we really need pattern matching (as such)? Is it not enough to use normal words to do the same things? For instance
+Structural pattern matching is a readability convenience. The same functionality can be achieved using normal words.
 
     { name: Tom }
     { name } keys?
