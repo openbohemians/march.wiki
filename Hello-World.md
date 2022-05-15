@@ -20,3 +20,18 @@ But...
 : hello-message
   "Hello, %s." format ;
 ```
+
+```
+:: Hello
+
+Name =< Text .
+
+hello =
+  greeting print .
+
+greeting =
+  Name “Hello, %s” format .
+
+“Tom” :Name hello .
+```
+  
