@@ -7,17 +7,17 @@ The simpilist...
 But...
 
 ```forth
-::: HelloWorld
+:: Hello
 
 : hello-world
   "World" hello ;
 
 :: -Console String hello ;
 : hello
-  hello-message write ;
+  greeting write ;
 
-:: String <= String hello-message ;
-: hello-message
+:: String <= String greeting ;
+: greeting
   "Hello, %s." format ;
 ```
 
