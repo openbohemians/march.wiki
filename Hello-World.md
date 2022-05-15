@@ -30,7 +30,7 @@ hello =
   greeting print .
 
 greeting =
-  Name “Hello, %s” format .
+  Name “Hello, %s.” format .
 
 “Tom” :Name hello .
 ```
