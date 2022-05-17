@@ -1,10 +1,10 @@
-The simpilist...
+Ah, yes… the venerable Hello World example. Of course the simplest solution is the REPL line of code.
 
 ```forth
 "Hello, World!" print
 ```
 
-But let’s make it a little more interesting and allow us to greet anyone.
+But that’s not very interesting. Let’s go a little further with a module for displaying specialized greetings.
 
 ```forth
 :: Hello
