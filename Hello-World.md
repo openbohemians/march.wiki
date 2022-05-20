@@ -11,16 +11,18 @@ But that’s not very interesting. Let’s go a little further with a module for
 
 Name =< Text .
 
-+IO <= String
-: hello
-  greeting write ;
-
 Text <= Name
 : greeting
   "Hello, %s." format ;
 
-+IO
-: hello-world
++IO <= Name
+: hello
+  greeting print ;
+```
+
+Usage…
+
+```
   "World" hello ;
 ```
 
@@ -36,7 +38,11 @@ hello
 
 greeting
   Name “Hello, %s.” format
+```
 
+Usage…
+
+```
 “Tom” :Name hello .
 ```
   
