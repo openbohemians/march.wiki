@@ -37,12 +37,12 @@ hello
   greeting print
 
 greeting
-  Name “Hello, %s.” format
+  Name @ “Hello, %s.” format
 ```
 
 Usage…
 
 ```
-“Tom” :Name hello .
+“Tom” Name ! hello .
 ```
   
