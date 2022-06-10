@@ -9,7 +9,7 @@ But that’s not very interesting. Let’s go a little further with a module for
 ```forth
 :: Hello
 
-Name =< Text .
+: Name ( Text —- Text ) ;
 
 Text <= Name
 : greeting
