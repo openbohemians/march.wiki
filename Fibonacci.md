@@ -60,6 +60,14 @@ There is no type checking...
       = 1 - fib
       ~ 2 - fib + ;
 
+# 
+
+    When laser on? Then
+
+    : foo ( a b | .: )
+
+    EndWhen
+    
 # Case like?
 
     : fib
