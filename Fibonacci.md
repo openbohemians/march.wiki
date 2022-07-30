@@ -62,11 +62,12 @@ There is no type checking...
 
 # 
 
-    When laser on? Then
+    ? laser on? 
+    ? .: 
+    : foo ( a b )
+    ? ::
+    : foo “equal” 
 
-    : foo ( a b | .: )
-
-    EndWhen
     
 # Case like?
 
