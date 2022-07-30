@@ -55,21 +55,28 @@ There is no type checking...
     :- 1 .
     : fib ;
 
-    :- u* .
+    :- n .
     : fib
       = 1 - fib
       ~ 2 - fib + ;
 
+# Case like?
+
+    : fib
+      0 -> 0 ;
+      1 -> 1 ;
+      n => n 1 - fib
+           n 2 - fib + .
+
 # Another Idea
 
-
-    u* <- u* fib .
+    u* fib -> u* .
 
     _ fib :
       = 1 - fib
-      ~ 2 - fib + ;
+      ~ 2 - fib + .
 
-    1 <- 1 fib ;
+    1 <- 1 fib .
 
     0
 
