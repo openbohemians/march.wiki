@@ -67,6 +67,13 @@ There is no type checking...
     : foo ( a b )
     ? ::
     : foo “equal” 
+    
+
+    context laser-on-get
+      .: laser-on and ;
+
+    laser-on-gt foo
+      … ;
 
     
 # Case like?
