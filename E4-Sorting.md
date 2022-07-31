@@ -25,11 +25,22 @@ fn QuickSort[T:! Comparable & Movable](s: Slice(T)) {
 ```
 
 ```
-@ T type ;
+
+
+@ sortee slice movable comparable ;
+
+: swap ( slice i j )
+  i :index get
+  j :index get
+  :value i :index set
+  :value j :index set ;
+
+: partition ( s )
+  s ( s last .:: ( 1 + 
 
 ? subtype Movable €
 ? subtype Comparable €
-? Slice
+? s
 : Quicksortable ;
 
 ? size 1 .::
