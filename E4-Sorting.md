@@ -27,12 +27,12 @@ fn QuickSort[T:! Comparable & Movable](s: Slice(T)) {
 ```
 @ T type ;
 
-? T Movable
-? T Comparable
-? T Slice
+? subtype Movable €
+? subtype Comparable €
+? Slice
 : Quicksortable ;
 
-? size 1 .:
+? size 1 .::
 : quicksort ; — no-op
 
 ? Quicksortable
