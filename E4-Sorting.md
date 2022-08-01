@@ -30,10 +30,13 @@ fn QuickSort[T:! Comparable & Movable](s: Slice(T)) {
 @ sortee slice movable comparable ;
 
 : swap ( slice i j )
-  i :index get
-  j :index get
-  :value i :index set
-  :value j :index set ;
+  keep pair get reverse
+  -> value set ;
+
+  slice i get
+  slice j get
+  slice i set
+  slice j set ;
 
 : partition ( s )
   s ( s last .:: ( 1 + 
