@@ -29,21 +29,20 @@ fn QuickSort[T:! Comparable & Movable](s: Slice(T)) {
 
 @ sortee slice movable comparable ;
 
-: swap ( slice i j )
-  pair 2dup get reverse
-  value->set ;
+: swap! ( slice i j )
+  3dup both get swap both value->set ;
+  -- or, pair 2dup get reverse value->set ;
 
-: swap ( slice i j )
+-- Alternative using local variables.
+: swap (> slice i j -- index )
   slice i get
   slice j get
   slice i set
   slice j set ;
 
-: swaps ( slice )
+: swaps (> slice -- list )
   0  -- accumulator
-  slice with-index (
-    slice last .: { drop 1 + } 
-  ) map ;
+  slice with-index ( slice last gt? { drop 1 + } ) map ;
   
 : partition ( slice )
   dup dup index ~ swaps swap ;
