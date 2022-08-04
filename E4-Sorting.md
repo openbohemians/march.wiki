@@ -33,12 +33,12 @@ fn QuickSort[T:! Comparable & Movable](s: Slice(T)) {
   3dup both get swap both value->set ;
   -- or, pair 2dup get reverse value->set ;
 
--- Alternative using local variables.
-: swap (> slice i j -- index )
-  slice i get
-  slice j get
-  slice i set
-  slice j set ;
+-- Alternative using let
+: swap ( i j slice -- index )
+  with slice in 
+    both get
+    2by2 value->set
+  end ;
 
 : swaps (> slice -- list )
   0  -- accumulator
