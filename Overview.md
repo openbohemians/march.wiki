@@ -71,17 +71,12 @@ The two most common are `drop` and `swap`.
     1 2 3 swap
     2 1 3
 
-The primitive, known as *swap* in Forth simply exchanges positions of the top two items. Also common in Forth are the ternary operations `rot` and `-rot`, but March does not have these. Instead it provides an *under adverb* and two special words `|<`, called move-to-here and `>|`, called move to top. 
+The primitive, known as *swap* in Forth simply exchanges positions of the top two items. Also common in Forth are the ternary operations `rot` and `-rot`. To remove the left-vs-right memorization March renames these.
 
-With these we can perform `rot` and `-rot` as follows:
+    1 2 3 <•    -> 3 1 2
+    1 2 3 •>    -> 2 3 1
 
-    1 2 3 _ _ |<    -> 3 1 2
-    1 2 3 _ _ >|    -> 2 3 1
-
-This can be simplified to:
-
-    1 2 3 _2 |<    -> 3 1 2
-    1 2 3 _2 >|    -> 2 3 1
+    1 2 3 <<
 
 
 To duplicate the object on top of the stack, `dup` in Forth, March uses `(c)`.
@@ -148,6 +143,9 @@ Another operation is `dip` which takes a block and applies it to the stack just 
 
     1 2 3 ( swap ) dip    -> 2 1 3
 
+Dip is a combinator.
+
+However, as it turns out, March mitigates the need for these *stack gymnastics* by supporting vectors.
 
 In addition to moving data around on the stack, we can also copy and remove items.
 
